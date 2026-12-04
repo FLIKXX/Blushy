@@ -1768,7 +1768,6 @@ select option {
         <div class="card sk-am-card" id="skam"></div>
         <div class="card sk-pm-card" id="skpm"></div>
         <div class="card sk-wk-card" id="skweekly"></div>
-        <div class="card" id="skother" style="display:none"></div>
         <button class="add" data-a="skAdd">＋ Add skincare step 🌸</button>
         <div class="card" id="skwk"></div>
       </section>
@@ -3239,18 +3238,16 @@ function renderSkin() {
     <div class="rt-big"><div class="rt-bic">${dn === total && total ? '✨' : '🧴'}</div><div class="nm"><b>${esc(msg)}</b><small>${esc(subTxt)}</small></div></div>
     ${total ? `<div class="m-bar" style="margin-top:12px"><i style="width:${pct}%;background:linear-gradient(90deg,var(--ac2),var(--ok))"></i></div>` : ''}`;
 
-  const rows = (r, showChk = true) => {
+  const rows = r => {
     const on = done.includes(r.id), dl = rtDayLbl(r.d);
-    const whenLbl = !showChk ? (r.t === 'am' ? '☀️ Morning' : '🌙 Night') : '';
-    const sub = [whenLbl, dl].filter(Boolean).join(' · ');
     return `<div class="row"><span class="rt-ic">${esc(r.ic || '🧴')}</span>
-      <div class="nm" data-a="skEdit" data-id="${r.id}" style="cursor:pointer"><span class="${showChk && on ? 'fin' : ''}" style="font-weight:700">${esc(r.n)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>
-      ${showChk ? `<button class="chk ${on ? 'on' : ''}" data-a="skChk" data-id="${r.id}" aria-label="Mark done">${on ? '✓' : ''}</button>` : ''}
+      <div class="nm" data-a="skEdit" data-id="${r.id}" style="cursor:pointer"><span class="${on ? 'fin' : ''}" style="font-weight:700">${esc(r.n)}</span>${dl ? `<small>${esc(dl)}</small>` : ''}</div>
+      <button class="chk ${on ? 'on' : ''}" data-a="skChk" data-id="${r.id}" aria-label="Mark done">${on ? '✓' : ''}</button>
       <button class="x" data-a="skDelRow" data-id="${r.id}" aria-label="Remove skincare step" style="margin-left:0">✕</button></div>`;
   };
   const card = (t, title) => {
     const l = L.filter(r => r.t === t);
-    return `<h3><span>${title}</span><span>${l.filter(r => done.includes(r.id)).length} / ${l.length}</span></h3>` + (l.length ? l.map(r => rows(r, true)).join('') : '<p class="hint">Nothing scheduled today.</p>');
+    return `<h3><span>${title}</span><span>${l.filter(r => done.includes(r.id)).length} / ${l.length}</span></h3>` + (l.length ? l.map(rows).join('') : '<p class="hint">Nothing scheduled today.</p>');
   };
   $('#skam').innerHTML = card('am', '☀️ Morning Glow');
   $('#skpm').innerHTML = card('pm', '🌙 Night Care');
@@ -3267,16 +3264,6 @@ function renderSkin() {
   $('#skweekly').innerHTML = `<h3><span>🌸 Weekly Care</span><span style="display:flex;align-items:center;gap:6px">${wkTot ? wkDn + ' / ' + wkTot : ''}<button type="button" class="note-pill has" data-a="skAddWk" style="height:25px;padding:0 9px;font-size:11px">＋ Add</button></span></h3>` +
     (wkTot ? `<div class="m-bar" style="margin:4px 0 6px"><i style="width:${Math.round(wkDn / wkTot * 100)}%;background:linear-gradient(90deg,#6cd9bc,var(--ac))"></i></div>` + wkRows
       : '<p class="hint">Add weekly pamper steps like face masks, exfoliation, or lip scrubs ✨</p>');
-
-  const other = S.skin.filter(r => skOk(r) && (r.t === 'am' || r.t === 'pm') && !r.d.includes(td));
-  const othEl = $('#skother');
-  if (other.length) {
-    othEl.style.display = 'block';
-    othEl.innerHTML = `<h3><span>📅 Other days</span><span>${other.length}</span></h3>` + other.map(r => rows(r, false)).join('');
-  } else {
-    othEl.style.display = 'none';
-    othEl.innerHTML = '';
-  }
 
   $('#skwk').innerHTML = `<h3><span>💖 This week</span></h3><div class="wk-grid">${Array.from({ length: 7 }, (_, i) => {
     const l = skFor(i), dd = S.skdone[skKey(i)] || [], ok = l.length && l.every(r => dd.includes(r.id));
