@@ -7,8 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Blushy">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#fff4f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#190e22" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fff3f7">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
@@ -19,192 +18,66 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   BLUSHY — "Strawberry Milk, Ribbon & Cloud-Dream" Design System
+   BLUSHY — "Strawberry Milk, Satin Ribbon & Kawaii Cloud" Design System
    ========================================================================== */
 :root {
-  --bg: #fff4f8;
+  --bg: #fff3f7;
   --card: #ffffff;
-  --tx: #4a2545;
-  --mu: #a67c9e;
+  --tx: #472242;
+  --mu: #a47a9e;
   --ac: #ff5c93;
   --ac2: #ff94b8;
-  --ok: #b185ff;
-  --peach: #ffaa85;
-  --mint: #6cd9bc;
-  --glass: rgba(255, 255, 255, 0.80);
-  --glass-strong: rgba(255, 255, 255, 0.92);
-  --sep: rgba(186, 118, 178, 0.16);
-  --fill: rgba(255, 130, 175, 0.11);
-  --edge: rgba(255, 255, 255, 0.94);
-  --edge-pink: rgba(255, 160, 198, 0.36);
-  --sh: 0 14px 34px rgba(255, 92, 147, 0.13), 0 3px 10px rgba(177, 133, 255, 0.08), inset 0 1.5px 0 var(--edge);
-  --sh-soft: 0 8px 22px rgba(255, 92, 147, 0.11), inset 0 1px 0 var(--edge);
-  --g1: rgba(255, 168, 205, 0.48);
-  --g2: rgba(202, 170, 255, 0.42);
-  --g3: rgba(255, 206, 170, 0.44);
-  --g4: rgba(165, 238, 220, 0.26);
-  --morning-bg: linear-gradient(145deg, rgba(255, 245, 228, 0.90), rgba(255, 232, 242, 0.84));
+  --ok: #b07cff;
+  --glass: rgba(255, 255, 255, 0.82);
+  --glass-strong: rgba(255, 255, 255, 0.94);
+  --sep: rgba(186, 114, 178, 0.16);
+  --fill: rgba(255, 126, 174, 0.11);
+  --edge: rgba(255, 255, 255, 0.95);
+  --edge-ac: rgba(255, 152, 192, 0.38);
+  --sh: 0 14px 34px rgba(255, 92, 147, 0.13), 0 3px 10px rgba(176, 124, 255, 0.08), inset 0 1.5px 0 var(--edge);
+  --sh-soft: 0 8px 20px rgba(255, 92, 147, 0.11), inset 0 1px 0 var(--edge);
+  --g1: rgba(255, 162, 202, 0.48);
+  --g2: rgba(198, 164, 255, 0.42);
+  --g3: rgba(255, 204, 168, 0.44);
+  --g4: rgba(162, 236, 218, 0.28);
+  --dot: rgba(255, 120, 170, 0.14);
+  --morning-bg: linear-gradient(145deg, rgba(255, 244, 226, 0.90), rgba(255, 232, 242, 0.84));
   --night-bg: linear-gradient(145deg, rgba(242, 234, 255, 0.90), rgba(255, 235, 248, 0.84));
-  --dot-col: rgba(255, 130, 175, 0.14);
-  --btn-grad: linear-gradient(135deg, #ff99be 0%, #ff5c93 54%, #b985ff 100%);
-  --pill-grad: linear-gradient(145deg, #ff99be, #ff5c93);
+  --weekly-bg: linear-gradient(145deg, rgba(232, 252, 246, 0.90), rgba(255, 236, 248, 0.86));
   color-scheme: light;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* 4 Switchable Kawaii Pastel Palettes (Light) */
+/* 3 Switchable Kawaii Pastel Palettes */
 :root[data-palette="peach"] {
   --bg: #fff6f0;
-  --tx: #4d2926;
-  --mu: #b0827a;
-  --ac: #ff7369;
-  --ac2: #ffa65c;
-  --ok: #ffa65c;
-  --fill: rgba(255, 145, 125, 0.12);
-  --edge-pink: rgba(255, 160, 140, 0.38);
-  --g1: rgba(255, 178, 155, 0.50);
-  --g2: rgba(255, 210, 145, 0.44);
+  --tx: #4d2822;
+  --mu: #b08074;
+  --ac: #ff785a;
+  --ac2: #ffae63;
+  --ok: #ffae63;
+  --fill: rgba(255, 138, 108, 0.12);
+  --edge-ac: rgba(255, 152, 124, 0.40);
+  --g1: rgba(255, 178, 148, 0.50);
+  --g2: rgba(255, 210, 142, 0.44);
   --g3: rgba(255, 160, 185, 0.38);
-  --dot-col: rgba(255, 140, 120, 0.14);
-  --btn-grad: linear-gradient(135deg, #ffb199 0%, #ff7369 54%, #ffa65c 100%);
-  --pill-grad: linear-gradient(145deg, #ffb199, #ff7369);
+  --dot: rgba(255, 132, 102, 0.14);
 }
 :root[data-palette="lavender"] {
   --bg: #f8f4ff;
-  --tx: #35234d;
-  --mu: #8e78ad;
-  --ac: #9a6bff;
-  --ac2: #ff7ab6;
-  --ok: #ff7ab6;
-  --fill: rgba(154, 107, 255, 0.11);
-  --edge-pink: rgba(175, 140, 255, 0.38);
-  --g1: rgba(195, 165, 255, 0.48);
-  --g2: rgba(255, 170, 215, 0.42);
-  --g3: rgba(175, 215, 255, 0.38);
-  --dot-col: rgba(154, 107, 255, 0.14);
-  --btn-grad: linear-gradient(135deg, #c2a0ff 0%, #9a6bff 54%, #ff7ab6 100%);
-  --pill-grad: linear-gradient(145deg, #c2a0ff, #9a6bff);
-}
-:root[data-palette="matcha"] {
-  --bg: #f3fbf6;
-  --tx: #254032;
-  --mu: #6f947f;
-  --ac: #4db884;
-  --ac2: #ff6b9d;
-  --ok: #ff6b9d;
-  --fill: rgba(77, 184, 132, 0.12);
-  --edge-pink: rgba(77, 184, 132, 0.34);
-  --g1: rgba(162, 232, 192, 0.48);
-  --g2: rgba(255, 190, 212, 0.40);
-  --g3: rgba(255, 240, 195, 0.45);
-  --dot-col: rgba(77, 184, 132, 0.15);
-  --btn-grad: linear-gradient(135deg, #7cd9a8 0%, #4db884 54%, #ff7ea8 100%);
-  --pill-grad: linear-gradient(145deg, #7cd9a8, #4db884);
-}
-
-/* Cozy Dark Mode Variants */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #190e22;
-    --card: #281836;
-    --tx: #fdeef7;
-    --mu: #c3a1c9;
-    --ac: #ff7eb3;
-    --ac2: #ff9ec7;
-    --ok: #c59eff;
-    --glass: rgba(48, 28, 64, 0.78);
-    --glass-strong: rgba(56, 32, 74, 0.92);
-    --sep: rgba(255, 205, 240, 0.15);
-    --fill: rgba(255, 190, 225, 0.10);
-    --edge: rgba(255, 225, 245, 0.16);
-    --edge-pink: rgba(255, 126, 179, 0.30);
-    --sh: 0 14px 36px rgba(0, 0, 0, 0.46), inset 0 1px 0 var(--edge);
-    --sh-soft: 0 8px 22px rgba(0, 0, 0, 0.34), inset 0 1px 0 var(--edge);
-    --g1: rgba(255, 110, 170, 0.28);
-    --g2: rgba(168, 120, 255, 0.28);
-    --g3: rgba(255, 165, 130, 0.16);
-    --g4: rgba(110, 210, 190, 0.12);
-    --morning-bg: linear-gradient(145deg, rgba(84, 50, 72, 0.76), rgba(56, 32, 70, 0.78));
-    --night-bg: linear-gradient(145deg, rgba(56, 36, 86, 0.80), rgba(52, 30, 68, 0.78));
-    --dot-col: rgba(255, 220, 255, 0.13);
-    color-scheme: dark;
-  }
-  :root:not([data-theme="light"])[data-palette="peach"] {
-    --bg: #201214;
-    --card: #301c1f;
-    --ac: #ff8c82;
-    --ok: #ffbd80;
-    --glass: rgba(56, 32, 36, 0.80);
-    --glass-strong: rgba(66, 38, 42, 0.92);
-  }
-  :root:not([data-theme="light"])[data-palette="lavender"] {
-    --bg: #161026;
-    --card: #241b3d;
-    --ac: #b591ff;
-    --ok: #ff94c4;
-    --glass: rgba(42, 32, 72, 0.80);
-    --glass-strong: rgba(50, 38, 84, 0.92);
-  }
-  :root:not([data-theme="light"])[data-palette="matcha"] {
-    --bg: #0f1f18;
-    --card: #1a3026;
-    --ac: #6cd9a5;
-    --ok: #ff8cb4;
-    --glass: rgba(28, 52, 41, 0.80);
-    --glass-strong: rgba(34, 62, 50, 0.92);
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #190e22;
-  --card: #281836;
-  --tx: #fdeef7;
-  --mu: #c3a1c9;
-  --ac: #ff7eb3;
-  --ac2: #ff9ec7;
-  --ok: #c59eff;
-  --glass: rgba(48, 28, 64, 0.78);
-  --glass-strong: rgba(56, 32, 74, 0.92);
-  --sep: rgba(255, 205, 240, 0.15);
-  --fill: rgba(255, 190, 225, 0.10);
-  --edge: rgba(255, 225, 245, 0.16);
-  --edge-pink: rgba(255, 126, 179, 0.30);
-  --sh: 0 14px 36px rgba(0, 0, 0, 0.46), inset 0 1px 0 var(--edge);
-  --sh-soft: 0 8px 22px rgba(0, 0, 0, 0.34), inset 0 1px 0 var(--edge);
-  --g1: rgba(255, 110, 170, 0.28);
-  --g2: rgba(168, 120, 255, 0.28);
-  --g3: rgba(255, 165, 130, 0.16);
-  --g4: rgba(110, 210, 190, 0.12);
-  --morning-bg: linear-gradient(145deg, rgba(84, 50, 72, 0.76), rgba(56, 32, 70, 0.78));
-  --night-bg: linear-gradient(145deg, rgba(56, 36, 86, 0.80), rgba(52, 30, 68, 0.78));
-  --dot-col: rgba(255, 220, 255, 0.13);
-  color-scheme: dark;
-}
-:root[data-theme="dark"][data-palette="peach"] {
-  --bg: #201214;
-  --card: #301c1f;
-  --ac: #ff8c82;
-  --ok: #ffbd80;
-  --glass: rgba(56, 32, 36, 0.80);
-  --glass-strong: rgba(66, 38, 42, 0.92);
-}
-:root[data-theme="dark"][data-palette="lavender"] {
-  --bg: #161026;
-  --card: #241b3d;
-  --ac: #b591ff;
-  --ok: #ff94c4;
-  --glass: rgba(42, 32, 72, 0.80);
-  --glass-strong: rgba(50, 38, 84, 0.92);
-}
-:root[data-theme="dark"][data-palette="matcha"] {
-  --bg: #0f1f18;
-  --card: #1a3026;
-  --ac: #6cd9a5;
-  --ok: #ff8cb4;
-  --glass: rgba(28, 52, 41, 0.80);
-  --glass-strong: rgba(34, 62, 50, 0.92);
+  --tx: #34214d;
+  --mu: #8e76ad;
+  --ac: #9b6bff;
+  --ac2: #f06aa8;
+  --ok: #f06aa8;
+  --fill: rgba(155, 107, 255, 0.11);
+  --edge-ac: rgba(176, 136, 255, 0.40);
+  --g1: rgba(196, 162, 255, 0.50);
+  --g2: rgba(255, 168, 214, 0.42);
+  --g3: rgba(176, 214, 255, 0.38);
+  --dot: rgba(155, 107, 255, 0.14);
 }
 
 * {
@@ -220,52 +93,49 @@ body {
   font: 15.5px/1.38 "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--tx);
   background:
-    radial-gradient(circle, var(--dot-col) 1.1px, transparent 1.1px) 0 0 / 22px 22px,
+    radial-gradient(circle, var(--dot) 1.1px, transparent 1.1px) 0 0 / 22px 22px,
     radial-gradient(62% 40% at 8% 0%, var(--g1), transparent 70%),
     radial-gradient(56% 40% at 98% 16%, var(--g2), transparent 70%),
     radial-gradient(70% 45% at 38% 100%, var(--g3), transparent 70%),
     radial-gradient(45% 35% at 90% 85%, var(--g4), transparent 70%),
     var(--bg);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.3s ease;
 }
 button {
   font: inherit;
   color: inherit;
   cursor: pointer;
 }
-h1, h2, h3, .rc b, .hi-lbl, .brand, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
+h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
   font-family: "Fredoka", "Nunito", sans-serif;
 }
 
-/* ==========================================================================
-   Ambient Floating Sparkles & Hearts (z-index: 0, pointer-events: none)
-   ========================================================================== */
-.bg-float {
+/* Ambient Drifting Sparkles & Hearts */
+.bg-sparkles {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
 }
-.bg-float svg {
+.bg-sparkles svg {
   position: absolute;
   opacity: 0.42;
   animation: driftFloat 12s ease-in-out infinite;
 }
-.bg-float svg:nth-child(1) { top: 8%; left: 6%; width: 22px; animation-duration: 11s; animation-delay: 0s; }
-.bg-float svg:nth-child(2) { top: 22%; right: 8%; width: 18px; animation-duration: 14s; animation-delay: -3s; }
-.bg-float svg:nth-child(3) { top: 52%; left: 4%; width: 16px; animation-duration: 13s; animation-delay: -6s; }
-.bg-float svg:nth-child(4) { top: 68%; right: 6%; width: 24px; animation-duration: 15s; animation-delay: -2s; }
-.bg-float svg:nth-child(5) { top: 84%; left: 16%; width: 15px; animation-duration: 10s; animation-delay: -5s; }
-.bg-float svg:nth-child(6) { top: 36%; right: 16%; width: 14px; animation-duration: 12s; animation-delay: -8s; }
+.bg-sparkles svg:nth-child(1) { top: 7%; left: 6%; width: 22px; animation-duration: 11s; }
+.bg-sparkles svg:nth-child(2) { top: 20%; right: 8%; width: 18px; animation-duration: 14s; animation-delay: -3s; }
+.bg-sparkles svg:nth-child(3) { top: 50%; left: 4%; width: 16px; animation-duration: 13s; animation-delay: -6s; }
+.bg-sparkles svg:nth-child(4) { top: 68%; right: 6%; width: 24px; animation-duration: 15s; animation-delay: -2s; }
+.bg-sparkles svg:nth-child(5) { top: 84%; left: 16%; width: 15px; animation-duration: 10s; animation-delay: -5s; }
+.bg-sparkles svg:nth-child(6) { top: 36%; right: 15%; width: 14px; animation-duration: 12s; animation-delay: -8s; }
 @keyframes driftFloat {
   0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0.36; }
   50% { transform: translateY(-16px) rotate(12deg) scale(1.12); opacity: 0.62; }
 }
 
-/* ==========================================================================
-   App Skeleton & 5-Page Horizontal Spring Pager
-   ========================================================================== */
+/* 5-Tab Pager Skeleton */
 .app {
   position: relative;
   z-index: 1;
@@ -274,9 +144,7 @@ h1, h2, h3, .rc b, .hi-lbl, .brand, #grab b, .rt-big .nm b, .t-meta b, .nt b, #w
   margin: 0 auto;
 }
 @media (min-width: 560px) {
-  .app {
-    box-shadow: 0 0 80px rgba(255, 92, 147, 0.14);
-  }
+  .app { box-shadow: 0 0 80px rgba(255, 92, 147, 0.14); }
 }
 #pager {
   height: 100%;
@@ -294,15 +162,12 @@ h1, h2, h3, .rc b, .hi-lbl, .brand, #grab b, .rt-big .nm b, .t-meta b, .nt b, #w
   width: 20%;
   height: 100%;
   overflow-y: auto;
-  overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
-  padding: 0 0 calc(140px + env(safe-area-inset-bottom, 0px));
+  padding: 0 0 calc(130px + env(safe-area-inset-bottom, 0px));
   overscroll-behavior: contain;
 }
 
-/* ==========================================================================
-   Header & Interactive Blushy-chan Mascot
-   ========================================================================== */
+/* Header & Interactive Mascot */
 .top-hd {
   padding: 16px 18px 12px;
 }
@@ -310,17 +175,17 @@ h1, h2, h3, .rc b, .hi-lbl, .brand, #grab b, .rt-big .nm b, .t-meta b, .nt b, #w
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
 .hd-l {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   min-width: 0;
 }
 .mascot-wrap {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   flex: none;
   border-radius: 18px;
   padding: 0;
@@ -332,16 +197,12 @@ h1, h2, h3, .rc b, .hi-lbl, .brand, #grab b, .rt-big .nm b, .t-meta b, .nt b, #w
   animation: mascotBob 3.4s ease-in-out infinite;
   transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
-:root[data-theme="dark"] .mascot-wrap {
-  background: linear-gradient(145deg, rgba(96, 48, 86, 0.9), rgba(70, 44, 104, 0.9));
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 var(--edge);
-}
 .mascot-wrap.hop {
   animation: mascotHop 0.55s cubic-bezier(0.3, 1.7, 0.5, 1) !important;
 }
 @keyframes mascotBob {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-3px) rotate(-2deg); }
+  50% { transform: translateY(-3.5px) rotate(-2.5deg); }
 }
 @keyframes mascotHop {
   0% { transform: scale(1); }
@@ -360,37 +221,10 @@ h1, h2, h3, .rc b, .hi-lbl, .brand, #grab b, .rt-big .nm b, .t-meta b, .nt b, #w
   align-items: center;
   gap: 6px;
 }
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  border-radius: 99px;
-  background: linear-gradient(135deg, rgba(255, 92, 147, 0.15), rgba(177, 133, 255, 0.15));
-  border: 1px solid var(--edge-pink);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.6px;
-  color: var(--ac);
-}
-.dot-sep {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--ac2);
-  opacity: 0.7;
-}
 .date-lbl {
   color: var(--mu);
   font-size: 12px;
   font-weight: 700;
-  white-space: nowrap;
-}
-.hd-r {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex: none;
 }
 .hi-lbl {
   margin: 0;
@@ -405,6 +239,12 @@ h1, h2, h3, .rc b, .hi-lbl, .brand, #grab b, .rt-big .nm b, .t-meta b, .nt b, #w
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.hd-r {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
 }
 .pill-btn {
   border: 1.5px solid var(--edge);
@@ -451,9 +291,7 @@ h1, h2, h3, .rc b, .hi-lbl, .brand, #grab b, .rt-big .nm b, .t-meta b, .nt b, #w
   stroke-linejoin: round;
 }
 
-/* ==========================================================================
-   Marshmallow Glass Cards
-   ========================================================================== */
+/* Puffy Frosted-Glass Cards */
 .card {
   background: var(--glass);
   -webkit-backdrop-filter: saturate(185%) blur(24px);
@@ -467,16 +305,15 @@ h1, h2, h3, .rc b, .hi-lbl, .brand, #grab b, .rt-big .nm b, .t-meta b, .nt b, #w
 }
 .hero {
   display: flex;
-  gap: 16px;
+  gap: 18px;
   align-items: center;
-  background: linear-gradient(135deg, var(--glass-strong), rgba(255, 175, 210, 0.22));
+  background: linear-gradient(135deg, var(--glass-strong), rgba(255, 170, 208, 0.22));
 }
 .sk-am-card { background: var(--morning-bg); }
 .sk-pm-card { background: var(--night-bg); }
+.sk-wk-card { background: var(--weekly-bg); }
 
-/* ==========================================================================
-   Candy-Gradient Progress Rings & Stats
-   ========================================================================== */
+/* Progress Rings & Stats */
 .rw {
   position: relative;
   width: 112px;
@@ -485,7 +322,7 @@ h1, h2, h3, .rc b, .hi-lbl, .brand, #grab b, .rt-big .nm b, .t-meta b, .nt b, #w
   background: none;
   border: 0;
   padding: 0;
-  transition: transform 0.16s cubic-bezier(0.3, 1.5, 0.5, 1);
+  transition: transform 0.14s;
 }
 .rw svg {
   display: block;
@@ -496,7 +333,9 @@ h1, h2, h3, .rc b, .hi-lbl, .brand, #grab b, .rt-big .nm b, .t-meta b, .nt b, #w
   stroke-width: 11;
   stroke-linecap: round;
 }
-.rw .bg { stroke: var(--fill); }
+.rw .bg {
+  stroke: var(--fill);
+}
 .rw .fg {
   stroke-dasharray: 327;
   stroke-dashoffset: 327;
@@ -514,7 +353,7 @@ h1, h2, h3, .rc b, .hi-lbl, .brand, #grab b, .rt-big .nm b, .t-meta b, .nt b, #w
   text-align: center;
 }
 .rc b {
-  font-size: 25px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1;
   color: var(--tx);
@@ -541,17 +380,17 @@ h1, h2, h3, .rc b, .hi-lbl, .brand, #grab b, .rt-big .nm b, .t-meta b, .nt b, #w
   border: 0;
   padding-bottom: 0;
 }
-.tap-stat { cursor: pointer; }
+.tap-stat {
+  cursor: pointer;
+}
 .tap-stat b {
   color: var(--ac);
   text-decoration: underline;
-  text-decoration-style: dotted;
-  text-decoration-color: rgba(255, 92, 147, 0.5);
+  text-decoration-color: rgba(255, 92, 147, 0.35);
   text-underline-offset: 3px;
 }
 .tap-stat.ro { cursor: default; }
 .tap-stat.ro b {
-  border-bottom: 0 !important;
   text-decoration: none !important;
   color: var(--tx) !important;
 }
@@ -560,12 +399,15 @@ h1, h2, h3, .rc b, .hi-lbl, .brand, #grab b, .rt-big .nm b, .t-meta b, .nt b, #w
 .m-bars {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-top: 14px;
+  gap: 9px;
+  margin-top: 12px;
   padding-top: 12px;
   border-top: 1px dashed var(--sep);
 }
-.m-item { display: grid; gap: 5px; }
+.m-item {
+  display: grid;
+  gap: 5px;
+}
 .m-top {
   display: flex;
   justify-content: space-between;
@@ -573,7 +415,9 @@ h1, h2, h3, .rc b, .hi-lbl, .brand, #grab b, .rt-big .nm b, .t-meta b, .nt b, #w
   font-weight: 700;
   color: var(--mu);
 }
-.m-top b { color: var(--tx); }
+.m-top b {
+  color: var(--tx);
+}
 .m-bar {
   height: 7px;
   border-radius: 99px;
@@ -587,9 +431,7 @@ h1, h2, h3, .rc b, .hi-lbl, .brand, #grab b, .rt-big .nm b, .t-meta b, .nt b, #w
   transition: width 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
-/* ==========================================================================
-   7-Day Mini Calendar Pills
-   ========================================================================== */
+/* 7-Day Selector Strip */
 .days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -605,52 +447,42 @@ h1, h2, h3, .rc b, .hi-lbl, .brand, #grab b, .rt-big .nm b, .t-meta b, .nt b, #w
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
   box-shadow: var(--sh-soft);
-  font-family: "Fredoka", "Nunito", sans-serif;
-  font-weight: 600;
-  font-size: 13px;
+  font-weight: 800;
+  font-size: 12.5px;
   color: var(--tx);
-  transition: transform 0.14s cubic-bezier(0.3, 1.5, 0.5, 1), background 0.18s;
+  transition: transform 0.14s cubic-bezier(0.3, 1.5, 0.5, 1), background 0.2s;
 }
 .days button.on {
-  background: var(--pill-grad);
+  background: linear-gradient(135deg, var(--ac2), var(--ac));
   color: #fff;
   border-color: transparent;
-  box-shadow: 0 8px 20px rgba(255, 92, 147, 0.38), inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+  box-shadow: 0 7px 18px rgba(255, 92, 147, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 .days button.ok:not(.on) {
   border-color: var(--ok);
-  background: linear-gradient(145deg, var(--glass), rgba(177, 133, 255, 0.16));
+  box-shadow: 0 0 0 1.5px rgba(176, 124, 255, 0.28), var(--sh-soft);
 }
-.days button.ok::before {
-  content: "✦";
-  position: absolute;
-  top: 2px;
-  right: 4px;
-  font-size: 8px;
-  color: var(--ok);
-}
-.days button.ok.on::before { color: #fff; }
 .days button.td::after {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 4px;
+  bottom: 5px;
   width: 5px;
   height: 5px;
   margin-left: -2.5px;
   border-radius: 50%;
   background: var(--ac);
 }
-.days button.td.on::after { background: #fff; }
+.days button.td.on::after {
+  background: #fff;
+}
 
-/* ==========================================================================
-   Typography, Rows, Checkboxes & Pills
-   ========================================================================== */
+/* Headings & Rows */
 h3 {
   margin: 0 0 6px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.2px;
   color: var(--ac);
   display: flex;
   justify-content: space-between;
@@ -660,44 +492,62 @@ h3 {
 .row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   padding: 12px 0;
   border-top: 1px dashed var(--sep);
 }
-.row:first-of-type { border: 0; }
-.nm { display: grid; min-width: 0; flex: 1; }
-.nm small { color: var(--mu); }
-.tp { font-size: 12.5px; margin-top: 2px; }
-.fin { text-decoration: line-through; color: var(--mu); opacity: 0.8; }
+.row:first-of-type {
+  border-top: 0;
+}
+.nm {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+}
+.nm small {
+  color: var(--mu);
+  font-size: 12.5px;
+}
+.tp {
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+.fin {
+  text-decoration: line-through;
+  color: var(--mu);
+  opacity: 0.8;
+}
+
+/* Squishy Checkboxes & Sets */
 .chk {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   flex: none;
-  border-radius: 13px;
-  border: 2px solid rgba(255, 92, 147, 0.42);
-  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  border: 2px solid var(--edge-ac);
+  background: rgba(255, 255, 255, 0.65);
   color: #fff;
   font-weight: 800;
-  font-size: 15px;
+  font-size: 14px;
   padding: 0;
   display: grid;
   place-content: center;
-  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.18s, border-color 0.18s;
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.2s, border-color 0.2s;
 }
-:root[data-theme="dark"] .chk { background: rgba(255, 255, 255, 0.06); }
 .chk.on, .sets button.on {
-  background: var(--pill-grad);
+  background: linear-gradient(135deg, var(--ac2), var(--ac));
   border-color: transparent;
   color: #fff;
-  box-shadow: 0 5px 14px rgba(255, 92, 147, 0.36), inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+  box-shadow: 0 4px 12px rgba(255, 92, 147, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
-.chk.pop { animation: chkPop 0.36s cubic-bezier(0.3, 1.7, 0.5, 1); }
+.chk.pop {
+  animation: chkPop 0.36s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
 @keyframes chkPop {
-  0% { transform: scale(0.85); }
-  50% { transform: scale(1.22) rotate(-6deg); }
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.24); }
   100% { transform: scale(1); }
 }
-
 .sets-wrap {
   display: flex;
   flex-wrap: wrap;
@@ -705,50 +555,52 @@ h3 {
   gap: 6px;
   margin-top: 8px;
 }
-.sets { display: flex; gap: 6px; }
+.sets {
+  display: flex;
+  gap: 6px;
+}
 .sets button {
-  width: 38px;
-  height: 31px;
+  width: 36px;
+  height: 30px;
   border-radius: 12px;
-  border: 1px solid var(--edge-pink);
+  border: 1px solid var(--sep);
   background: var(--fill);
   padding: 0;
-  font-family: "Fredoka", "Nunito", sans-serif;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 800;
   color: var(--mu);
-  transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.18s, color 0.18s;
+  transition: transform 0.18s cubic-bezier(0.3, 1.5, 0.5, 1), background 0.18s, color 0.18s;
 }
 .tmr-btn {
   height: 30px;
-  padding: 0 11px;
+  padding: 0 10px;
   border-radius: 12px;
-  border: 1.5px solid rgba(177, 133, 255, 0.42);
-  background: rgba(177, 133, 255, 0.14);
+  border: 1px solid rgba(176, 124, 255, 0.38);
+  background: rgba(176, 124, 255, 0.13);
   color: var(--ok);
   font-size: 12px;
   font-weight: 800;
   margin-left: auto;
-  transition: transform 0.14s;
+  transition: transform 0.12s;
 }
 .x {
   margin-left: auto;
-  background: var(--fill);
+  background: none;
   border: 0;
-  border-radius: 10px;
   color: var(--mu);
-  font-size: 15px;
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-content: center;
-  transition: transform 0.12s;
+  font-size: 16px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  transition: transform 0.12s, color 0.15s;
 }
-.hint { color: var(--mu); font-size: 12.5px; margin: 8px 0 2px; }
-
+.hint {
+  color: var(--mu);
+  font-size: 13px;
+  margin: 8px 0 2px;
+}
 .tip-num {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   flex: none;
   border-radius: 10px;
   display: grid;
@@ -757,11 +609,11 @@ h3 {
   font-size: 13px;
   font-weight: 600;
   color: #fff;
-  background: var(--pill-grad);
-  box-shadow: 0 3px 8px rgba(255, 92, 147, 0.28);
+  background: linear-gradient(135deg, var(--ac2), var(--ok));
+  box-shadow: 0 4px 10px rgba(255, 92, 147, 0.25);
 }
 
-/* Circuit Banner & Sub-actions */
+/* Circuit Banner & Sub-Pills */
 .cir-bar {
   display: flex;
   align-items: center;
@@ -769,26 +621,37 @@ h3 {
   gap: 10px;
   padding: 11px 13px;
   margin: 8px 0 6px;
-  border-radius: 20px;
-  background: linear-gradient(135deg, rgba(255, 92, 147, 0.14), rgba(177, 133, 255, 0.16));
-  border: 1.5px solid var(--edge-pink);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255, 92, 147, 0.13), rgba(176, 124, 255, 0.15));
+  border: 1px solid var(--edge-ac);
 }
-.cir-bar b { font-size: 13px; font-weight: 800; color: var(--tx); display: block; }
-.cir-bar small { font-size: 11px; color: var(--mu); }
+.cir-bar b {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--tx);
+  display: block;
+}
+.cir-bar small {
+  font-size: 11.5px;
+  color: var(--mu);
+}
 .cir-btn {
   border: 0;
   border-radius: 14px;
   padding: 8px 13px;
-  background: var(--pill-grad);
+  background: linear-gradient(135deg, var(--ac2), var(--ac));
   color: #fff;
   font-size: 12px;
   font-weight: 800;
   white-space: nowrap;
-  box-shadow: 0 5px 14px rgba(255, 92, 147, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  transition: transform 0.14s;
+  box-shadow: 0 5px 14px rgba(255, 92, 147, 0.32);
+  transition: transform 0.12s;
 }
-.cir-btn.done { background: var(--fill); color: var(--mu); box-shadow: none; }
-
+.cir-btn.done {
+  background: var(--fill);
+  color: var(--mu);
+  box-shadow: none;
+}
 .note-pill, .swap-btn {
   max-width: 100%;
   height: 29px;
@@ -798,72 +661,33 @@ h3 {
   background: var(--fill);
   color: var(--mu);
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 800;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  transition: transform 0.14s;
+  transition: transform 0.12s;
 }
 .note-pill.has {
-  border-color: var(--edge-pink);
-  background: rgba(255, 92, 147, 0.12);
+  border-color: var(--edge-ac);
+  background: rgba(255, 92, 147, 0.10);
   color: var(--ac);
 }
-.swap-btn { margin-left: auto; flex: none; }
+.swap-btn {
+  margin-left: auto;
+  flex: none;
+}
 .swap-tag {
   display: inline-block;
   font-size: 10px;
   font-weight: 800;
-  padding: 1px 7px;
-  border-radius: 99px;
-  background: rgba(177, 133, 255, 0.18);
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: rgba(176, 124, 255, 0.16);
   color: var(--ok);
   margin-left: 5px;
 }
 
-/* ==========================================================================
-   Hydration Strip — 8 Cute Mini Water Glass Tumblers
-   ========================================================================== */
-.wat-row {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 6px;
-  margin-top: 10px;
-}
-.wat-btn {
-  position: relative;
-  height: 44px;
-  border-radius: 9px 9px 15px 15px;
-  border: 1.5px solid var(--edge-pink);
-  background: var(--fill);
-  font-size: 13px;
-  color: var(--mu);
-  padding: 0;
-  overflow: hidden;
-  display: grid;
-  place-content: center;
-  transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1), border-color 0.2s;
-}
-.wat-btn::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 0%;
-  background: linear-gradient(180deg, #9cf4e6 0%, #59b6ff 100%);
-  transition: height 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15);
-  z-index: 0;
-}
-.wat-btn span { position: relative; z-index: 1; }
-.wat-btn.on {
-  border-color: rgba(89, 182, 255, 0.65);
-  color: #fff;
-  box-shadow: 0 5px 14px rgba(89, 182, 255, 0.32), inset 0 1.5px 0 rgba(255, 255, 255, 0.65);
-}
-.wat-btn.on::before { height: 82%; }
-
-/* Consistency Grid, Weight Sparkline & Grocery List */
+/* Consistency & Weight Sparkline */
 .wk-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -876,22 +700,24 @@ h3 {
   align-items: center;
   gap: 4px;
   padding: 8px 4px;
-  border-radius: 15px;
+  border-radius: 14px;
   background: var(--fill);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 800;
   color: var(--mu);
 }
-.wk-dots { display: flex; gap: 3px; }
+.wk-dots {
+  display: flex;
+  gap: 3px;
+}
 .wk-dots i {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--sep);
 }
-.wk-dots i.ex { background: var(--ok); box-shadow: 0 0 6px rgba(177, 133, 255, 0.6); }
-.wk-dots i.dt { background: var(--ac); box-shadow: 0 0 6px rgba(255, 92, 147, 0.6); }
-
+.wk-dots i.ex { background: var(--ok); }
+.wk-dots i.dt { background: var(--ac); }
 .wt-box {
   display: flex;
   align-items: center;
@@ -901,8 +727,59 @@ h3 {
   padding-top: 12px;
   border-top: 1px dashed var(--sep);
 }
-.wt-spark { flex: 1; height: 36px; max-width: 150px; }
+.wt-spark {
+  flex: 1;
+  height: 36px;
+  max-width: 150px;
+}
 
+/* Cute Water Tumbler Hydration Strip */
+.wat-row {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+.wat-btn {
+  position: relative;
+  height: 40px;
+  border-radius: 10px 10px 15px 15px;
+  border: 1.5px solid rgba(110, 198, 255, 0.35);
+  background: rgba(255, 255, 255, 0.65);
+  font-size: 13px;
+  font-weight: 800;
+  color: #6ab7e8;
+  padding: 0;
+  overflow: hidden;
+  display: grid;
+  place-content: center;
+  transition: transform 0.14s cubic-bezier(0.3, 1.5, 0.5, 1), border-color 0.2s;
+}
+.wat-btn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0%;
+  background: linear-gradient(180deg, #9be7ff, #5bbcff);
+  transition: height 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+  z-index: 0;
+}
+.wat-btn span {
+  position: relative;
+  z-index: 1;
+}
+.wat-btn.on {
+  border-color: #5bbcff;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(91, 188, 255, 0.35);
+}
+.wat-btn.on::before {
+  height: 100%;
+}
+
+/* Grocery Grid */
 .groc-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -916,15 +793,27 @@ h3 {
   padding: 9px 10px;
   border-radius: 16px;
   background: var(--fill);
-  border: 1.5px solid transparent;
+  border: 1px solid transparent;
   text-align: left;
   font-size: 12px;
-  transition: transform 0.14s, opacity 0.16s;
+  transition: transform 0.12s, opacity 0.2s;
 }
-.groc-item.on { opacity: 0.62; border-color: var(--sep); }
-.groc-item b { display: block; font-size: 12.5px; color: var(--tx); }
-.groc-item.on b { text-decoration: line-through; }
-.groc-item small { color: var(--mu); font-size: 11px; }
+.groc-item.on {
+  opacity: 0.6;
+  border-color: var(--sep);
+}
+.groc-item b {
+  display: block;
+  font-size: 12.5px;
+  color: var(--tx);
+}
+.groc-item.on b {
+  text-decoration: line-through;
+}
+.groc-item small {
+  color: var(--mu);
+  font-size: 11px;
+}
 .groc-chk {
   width: 19px;
   height: 19px;
@@ -933,29 +822,28 @@ h3 {
   display: grid;
   place-content: center;
   font-size: 11px;
+  font-style: normal;
   color: #fff;
   flex: none;
 }
-.groc-item.on .groc-chk { background: var(--ac); }
+.groc-item.on .groc-chk {
+  background: var(--ac);
+}
 
-/* ==========================================================================
-   Jelly Glossy Primary & Secondary CTA Buttons
-   ========================================================================== */
+/* Primary & Secondary Jelly CTA Buttons */
 .add {
   display: block;
   width: calc(100% - 32px);
   margin: 0 16px 14px;
-  padding: 15px 18px;
+  padding: 15px 16px;
   border: 0;
   border-radius: 22px;
-  background: var(--btn-grad);
+  background: linear-gradient(135deg, var(--ac2), var(--ac) 58%, var(--ok));
   color: #fff;
-  font-family: "Fredoka", "Nunito", sans-serif;
-  font-size: 15.5px;
-  font-weight: 600;
-  letter-spacing: 0.2px;
-  box-shadow: 0 10px 26px rgba(255, 92, 147, 0.34), inset 0 2px 1px rgba(255, 255, 255, 0.52);
-  transition: transform 0.16s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.14s;
+  font-weight: 800;
+  font-size: 15px;
+  box-shadow: 0 10px 26px rgba(255, 92, 147, 0.34), inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.14s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.14s;
 }
 .add.alt {
   background: var(--glass);
@@ -965,260 +853,77 @@ h3 {
   backdrop-filter: blur(20px);
   box-shadow: var(--sh-soft);
 }
-.pd { transform: scale(0.94) !important; opacity: 0.9; }
+.pd {
+  transform: scale(0.94) !important;
+  opacity: 0.88;
+}
 
-/* ==========================================================================
-   Daily Routine Sticky Bar & Beaded Timeline
-   ========================================================================== */
-.rt-actions {
-  display: flex;
-  gap: 8px;
-  margin: 0 0 4px;
-  padding: 6px 16px 12px;
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  background: linear-gradient(to bottom, var(--bg) 62%, transparent);
-}
-.now-btn {
-  flex: 0.72;
-  border: 1.5px solid var(--edge);
-  border-radius: 20px;
-  padding: 13px 10px;
-  background: var(--glass-strong);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  color: var(--ac);
-  font-family: "Fredoka", "Nunito", sans-serif;
-  font-weight: 600;
-  font-size: 15px;
-  box-shadow: var(--sh-soft);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  transition: transform 0.14s;
-}
-.rt-addbtn {
-  flex: 1.28;
-  border: 0;
-  border-radius: 20px;
-  padding: 13px 14px;
-  color: #fff;
-  font-family: "Fredoka", "Nunito", sans-serif;
-  font-weight: 600;
-  font-size: 15px;
-  background: var(--btn-grad);
-  box-shadow: 0 10px 24px rgba(255, 92, 147, 0.34), inset 0 2px 1px rgba(255, 255, 255, 0.5);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: transform 0.14s;
-}
-.rt-big { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
-.rt-bic {
-  width: 56px;
-  height: 56px;
-  flex: none;
-  border-radius: 20px;
-  display: grid;
-  place-content: center;
-  font-size: 28px;
-  background: linear-gradient(135deg, rgba(255, 165, 205, 0.38), rgba(186, 150, 255, 0.32));
-  border: 1.5px solid var(--edge);
-  box-shadow: 0 6px 16px rgba(255, 92, 147, 0.14);
-}
-.rt-big .nm { flex: 1; min-width: 0; }
-.rt-big .nm b { font-size: 18.5px; line-height: 1.2; overflow-wrap: anywhere; }
-.rt-big .nm small { font-size: 12.5px; font-weight: 700; margin-top: 2px; }
-
-.rt-tl { margin: 0 16px; }
-.rt-row { display: grid; grid-template-columns: 54px 24px minmax(0, 1fr); gap: 0 6px; position: relative; padding-bottom: 13px; }
-.rt-time { text-align: right; padding-top: 15px; font-weight: 800; font-size: 13px; line-height: 1.1; color: var(--tx); font-variant-numeric: tabular-nums; }
-.rt-time small { display: block; font-size: 10.5px; color: var(--mu); font-weight: 700; }
-.rt-rail { position: relative; }
-.rt-rail::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: -13px;
-  width: 2.5px;
-  margin-left: -1.25px;
-  background: repeating-linear-gradient(to bottom, var(--edge-pink) 0 5px, transparent 5px 9px);
-}
-.rt-row:first-child .rt-rail::before { top: 24px; }
-.rt-row:last-child .rt-rail::before { bottom: auto; height: 24px; }
-.rt-row:first-child:last-child .rt-rail::before { display: none; }
-.rt-rail i {
-  position: absolute;
-  left: 50%;
-  top: 18px;
-  width: 14px;
-  height: 14px;
-  margin-left: -7px;
-  border-radius: 50%;
-  background: var(--card);
-  border: 2.5px solid rgba(255, 92, 147, 0.45);
-  z-index: 1;
-}
-.rt-row.past .rt-rail::before { background: linear-gradient(var(--ac), var(--ok)); opacity: 0.55; }
-.rt-row.past .rt-rail i { background: var(--ac); border-color: var(--ac); }
-.rt-row.cur .rt-rail i { background: var(--ac); border-color: #fff; animation: rtPulse 1.8s ease-out infinite; }
-@keyframes rtPulse { 0% { box-shadow: 0 0 0 0 rgba(255, 92, 147, 0.58); } 100% { box-shadow: 0 0 0 13px rgba(255, 92, 147, 0); } }
-
-.rt-body {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 13px;
-  border-radius: 22px;
-  position: relative;
-  background: var(--glass);
-  border: 1.5px solid var(--edge);
-  box-shadow: var(--sh-soft);
-  -webkit-backdrop-filter: saturate(180%) blur(24px);
-  backdrop-filter: saturate(180%) blur(24px);
-}
-.rt-row.cur .rt-body {
-  border-color: rgba(255, 92, 147, 0.6);
-  background: linear-gradient(135deg, var(--glass-strong), rgba(255, 165, 205, 0.28));
-  box-shadow: 0 12px 30px rgba(255, 92, 147, 0.26), inset 0 1.5px 0 var(--edge);
-}
-.rt-row.past:not(.cur) .rt-body { opacity: 0.76; }
-.rt-ic {
-  width: 42px;
-  height: 42px;
-  flex: none;
-  border-radius: 15px;
-  display: grid;
-  place-content: center;
-  font-size: 21px;
-  background: var(--fill);
-  border: 1px solid var(--edge);
-}
-.rt-body .nm { cursor: pointer; }
-.rt-body .nm span { font-weight: 700; overflow-wrap: anywhere; }
-.rt-body .nm small { font-size: 12px; }
-.rt-prog { height: 6px; border-radius: 99px; background: var(--fill); overflow: hidden; margin-top: 7px; }
-.rt-prog i { display: block; height: 100%; border-radius: 99px; background: var(--btn-grad); }
-.rt-flag {
-  position: absolute;
-  top: -11px;
-  right: 14px;
-  padding: 3px 10px;
-  border-radius: 99px;
-  font-family: "Fredoka", "Nunito", sans-serif;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #fff;
-  background: var(--pill-grad);
-  box-shadow: 0 4px 12px rgba(255, 92, 147, 0.42);
-  animation: rtBob 1.7s ease-in-out infinite;
-}
-@keyframes rtBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-.rt-row.arrive .rt-body { animation: rtPop 0.9s cubic-bezier(0.3, 1.5, 0.5, 1); }
-@keyframes rtPop { 0% { transform: scale(1); } 30% { transform: scale(1.05) rotate(-0.6deg); } 55% { transform: scale(0.99) rotate(0.4deg); } 100% { transform: none; } }
-.rt-row.arrive .rt-rail i { animation: rtPing 0.9s ease-out 2; }
-@keyframes rtPing { 0% { box-shadow: 0 0 0 0 rgba(255, 92, 147, 0.7); } 100% { box-shadow: 0 0 0 20px rgba(255, 92, 147, 0); } }
-.rt-empty { text-align: center; padding: 28px 18px; }
-.rt-empty .big { display: block; font-size: 46px; margin-bottom: 6px; animation: mascotBob 2.6s ease-in-out infinite; }
-.rt-empty b { font-family: "Fredoka", "Nunito", sans-serif; font-size: 18px; }
-
-/* Profile Scalloped Blushy Club Badge */
+/* Profile Club Header */
 .prof-hd {
   display: flex;
   align-items: center;
   gap: 13px;
-  margin-bottom: 14px;
-  padding: 12px;
-  border-radius: 22px;
-  background: linear-gradient(135deg, rgba(255, 195, 220, 0.28), rgba(205, 180, 255, 0.24));
-  border: 1.5px dashed var(--edge-pink);
+  margin-bottom: 12px;
 }
 .prof-av {
-  width: 58px;
-  height: 58px;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #ffd6e7, #e6d4ff);
-  border: 2px solid var(--edge);
+  width: 60px;
+  height: 60px;
+  flex: none;
+  border-radius: 22px;
   display: grid;
   place-content: center;
+  background: linear-gradient(145deg, rgba(255, 214, 232, 0.95), rgba(232, 214, 255, 0.92));
+  border: 2px solid var(--edge);
   box-shadow: 0 8px 20px rgba(255, 92, 147, 0.22);
-  flex: none;
 }
 .club-pill {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   margin-top: 3px;
-  padding: 2px 9px;
+  padding: 3px 10px;
   border-radius: 99px;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 800;
   color: var(--ac);
-  background: var(--glass-strong);
-  border: 1px solid var(--edge-pink);
+  background: rgba(255, 92, 147, 0.12);
+  border: 1px dashed var(--edge-ac);
 }
 
-/* ==========================================================================
-   Strict Z-Index Overlays:
-   .seg(3), #tbar(4), #scrim(5), #sheet(6), #vid(8), #cfm(9), .toast(10), sparkles(11)
-   ========================================================================== */
-.seg {
+/* Toast Notification */
+.toast {
   position: fixed;
-  z-index: 3;
+  top: calc(16px + env(safe-area-inset-top, 0px));
   left: 50%;
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-  width: min(410px, calc(100% - 26px));
-  margin: 0;
-  transform: translateX(-50%);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 6px;
-  border-radius: 34px;
-  background: var(--glass-strong);
-  -webkit-backdrop-filter: saturate(200%) blur(28px);
-  backdrop-filter: saturate(200%) blur(28px);
-  border: 1.5px solid var(--edge);
-  box-shadow: 0 16px 40px rgba(255, 92, 147, 0.22), inset 0 1.5px 0 var(--edge);
+  transform: translate(-50%, -22px);
+  z-index: 20;
+  background: linear-gradient(135deg, var(--ac), var(--ok));
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.22s, transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  box-shadow: 0 10px 28px rgba(255, 92, 147, 0.38);
 }
-.ind {
-  position: absolute;
-  top: 6px;
-  bottom: 6px;
-  left: 6px;
-  width: calc(25% - 3px);
-  border-radius: 28px;
-  background: linear-gradient(135deg, rgba(255, 148, 188, 0.34), rgba(186, 148, 255, 0.30));
-  box-shadow: 0 4px 14px rgba(255, 92, 147, 0.16), inset 0 1.5px 0 var(--edge);
-  will-change: transform;
+.toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
-.seg button {
-  position: relative;
-  z-index: 1;
-  background: none;
-  border: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 8px 0 7px;
-  font-family: "Fredoka", "Nunito", sans-serif;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--mu);
-  transition: transform 0.14s, color 0.18s;
-}
-.seg button.on { color: var(--ac); }
 
+/* Floating Rest / Hold Timer Bar */
 #tbar {
   position: fixed;
   z-index: 4;
   left: 50%;
   bottom: calc(86px + env(safe-area-inset-bottom, 0px));
-  width: min(370px, calc(100% - 32px));
+  width: min(360px, calc(100% - 32px));
   transform: translate(-50%, 16px);
   opacity: 0;
   pointer-events: none;
@@ -1228,17 +933,24 @@ h3 {
   -webkit-backdrop-filter: saturate(200%) blur(28px);
   backdrop-filter: saturate(200%) blur(28px);
   border: 1.5px solid var(--edge);
-  box-shadow: 0 14px 34px rgba(255, 92, 147, 0.26), inset 0 1.5px 0 var(--edge);
+  box-shadow: 0 14px 34px rgba(255, 92, 147, 0.25), inset 0 1px 0 var(--edge);
   display: flex;
   align-items: center;
   gap: 10px;
-  transition: opacity 0.2s, transform 0.26s cubic-bezier(0.2, 0.9, 0.3, 1);
+  transition: opacity 0.2s, transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
-#tbar.on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
-.t-meta { flex: 1; min-width: 0; }
+#tbar.on {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+.t-meta {
+  flex: 1;
+  min-width: 0;
+}
 .t-meta b {
   display: block;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.1;
   color: var(--ac);
@@ -1252,22 +964,78 @@ h3 {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.t-acts { display: flex; gap: 5px; }
+.t-acts {
+  display: flex;
+  gap: 5px;
+}
 .t-acts button {
   border: 0;
   border-radius: 12px;
   background: var(--fill);
-  padding: 7px 9px;
+  padding: 6px 9px;
   font-size: 11.5px;
   font-weight: 800;
 }
-.t-acts button.pri { background: var(--pill-grad); color: #fff; }
+.t-acts button.pri {
+  background: linear-gradient(135deg, var(--ac2), var(--ac));
+  color: #fff;
+}
 
+/* Bottom Segmented Floating Dock */
+.seg {
+  position: fixed;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  width: min(410px, calc(100% - 28px));
+  margin: 0;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 5px;
+  border-radius: 34px;
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: saturate(200%) blur(28px);
+  backdrop-filter: saturate(200%) blur(28px);
+  border: 1.5px solid var(--edge);
+  box-shadow: 0 16px 40px rgba(255, 92, 147, 0.22), inset 0 1px 0 var(--edge);
+}
+.ind {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc(25% - 2.5px);
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(255, 148, 184, 0.36), rgba(176, 124, 255, 0.30));
+  box-shadow: 0 3px 12px rgba(255, 92, 147, 0.16), inset 0 1px 0 var(--edge);
+  will-change: transform;
+}
+.seg button {
+  position: relative;
+  z-index: 1;
+  background: none;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 9px 0 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--mu);
+  transition: transform 0.12s, color 0.18s;
+}
+.seg button.on {
+  color: var(--ac);
+}
+
+/* Bottom Sheet */
 #scrim {
   position: fixed;
   inset: 0;
-  z-index: 5;
-  background: rgba(34, 14, 44, 0.38);
+  z-index: 4;
+  background: rgba(58, 22, 52, 0.34);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   opacity: 0;
@@ -1278,7 +1046,7 @@ h3 {
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 6;
+  z-index: 5;
   max-width: 520px;
   margin: 0 auto;
   visibility: hidden;
@@ -1289,7 +1057,7 @@ h3 {
   border-bottom: 0;
   border-radius: 34px 34px 0 0;
   padding: 0 18px calc(22px + env(safe-area-inset-bottom, 0px));
-  box-shadow: 0 -14px 44px rgba(74, 37, 69, 0.22);
+  box-shadow: 0 -12px 44px rgba(255, 92, 147, 0.18);
   will-change: transform;
   max-height: calc(100vh - 16px);
   max-height: calc(100dvh - 16px);
@@ -1297,30 +1065,58 @@ h3 {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-#grab { touch-action: none; padding: 10px 0 14px; text-align: center; cursor: grab; }
-#grab i { display: block; width: 42px; height: 5px; border-radius: 99px; background: var(--edge-pink); margin: 0 auto 10px; }
-#grab b { font-size: 19px; font-weight: 600; color: var(--tx); }
-
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+#grab {
+  touch-action: none;
+  padding: 11px 0 12px;
+  text-align: center;
+  cursor: grab;
+}
+#grab i {
+  display: block;
+  width: 42px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--edge-ac);
+  margin: 0 auto 10px;
+}
+#grab b {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--tx);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
 .chip {
   border: 1.5px solid var(--edge);
   background: var(--fill);
   border-radius: 14px;
   padding: 7px 11px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--tx);
-  transition: transform 0.12s;
+  transition: transform 0.12s, border-color 0.15s, background 0.15s;
 }
-.chip.sel { border-color: var(--ac); background: rgba(255, 92, 147, 0.16); color: var(--ac); }
-.form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.chip.sel {
+  border-color: var(--ac);
+  background: rgba(255, 92, 147, 0.14);
+  color: var(--ac);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
 label {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  gap: 5px;
+  gap: 4px;
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--mu);
   margin-bottom: 12px;
 }
@@ -1337,158 +1133,530 @@ input, select {
   border-radius: 16px;
   padding: 12px 13px;
   outline: none;
-  transition: border-color 0.16s;
+  transition: border-color 0.18s, background 0.18s;
 }
-input:focus, select:focus { border-color: var(--ac2); }
-select option { color: #4a2545; background: #fff; }
+input:focus, select:focus {
+  border-color: var(--ac);
+  background: #fff;
+}
+select option {
+  color: #472242;
+  background: #fff;
+}
 
-#vid {
-  position: fixed;
-  inset: 0;
-  z-index: 8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(26, 10, 36, 0.64);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.22s;
-}
-#vid.on { opacity: 1; pointer-events: auto; }
-.vid-card {
-  width: min(560px, 100%);
-  background: var(--card);
-  border: 1.5px solid var(--edge);
-  border-radius: 28px;
-  overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
-  transform: scale(0.94) translateY(12px);
-  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
-}
-#vid.on .vid-card { transform: none; }
-.vid-hd { display: flex; align-items: center; gap: 10px; padding: 13px 16px; color: var(--tx); }
-.vid-hd b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: "Fredoka", "Nunito", sans-serif; font-size: 16px; }
-.vid-hd button { border: 0; background: var(--fill); color: var(--tx); width: 34px; height: 34px; border-radius: 50%; font-size: 14px; font-weight: 800; }
-.vid-box { position: relative; aspect-ratio: 16 / 9; background: #000; }
-.vid-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.vid-m { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center; color: #fff; font-size: 14px; font-weight: 700; line-height: 1.4; background: var(--btn-grad); }
-.vid-m a { background: #fff; color: var(--ac); padding: 10px 18px; border-radius: 16px; font-weight: 800; text-decoration: none; }
-#vid.local .vid-m { display: flex; }
-.vid-ft { padding: 10px 16px 14px; font-size: 12.5px; font-weight: 700; color: var(--mu); }
-.vid-ft a { color: var(--ac); }
-
+/* Custom Cute Confirm Dialog */
 #cfm {
   position: fixed;
   inset: 0;
-  z-index: 9;
+  z-index: 12;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(34, 14, 44, 0.48);
+  background: rgba(58, 22, 52, 0.42);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s;
 }
-#cfm.on { opacity: 1; pointer-events: auto; }
+#cfm.on {
+  opacity: 1;
+  pointer-events: auto;
+}
 .cfm-card {
-  width: min(340px, 100%);
+  width: min(330px, 100%);
   background: var(--glass-strong);
-  border: 1.5px solid var(--edge);
-  border-radius: 28px;
+  border: 2px solid var(--edge);
+  border-radius: 30px;
   padding: 22px 20px 18px;
   text-align: center;
-  box-shadow: 0 20px 50px rgba(74, 37, 69, 0.32);
-  transform: scale(0.92) translateY(10px);
+  box-shadow: 0 22px 54px rgba(255, 92, 147, 0.28);
+  transform: scale(0.9) translateY(10px);
   transition: transform 0.26s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
-#cfm.on .cfm-card { transform: none; }
-.cfm-ic { font-size: 36px; display: block; margin-bottom: 6px; }
-.cfm-msg { font-size: 14.5px; font-weight: 700; color: var(--tx); margin: 0 0 18px; line-height: 1.45; }
-.cfm-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.cfm-btns button {
-  padding: 12px;
-  border-radius: 16px;
-  font-family: "Fredoka", "Nunito", sans-serif;
-  font-size: 14.5px;
-  font-weight: 600;
-  border: 1.5px solid var(--edge);
-  background: var(--fill);
+#cfm.on .cfm-card {
+  transform: none;
+}
+.cfm-ic {
+  display: block;
+  font-size: 36px;
+  margin-bottom: 6px;
+}
+.cfm-msg {
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 700;
   color: var(--tx);
+  line-height: 1.4;
+}
+.cfm-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.cfm-btns button {
+  padding: 11px 12px;
+  border-radius: 16px;
+  border: 1.5px solid var(--sep);
+  background: var(--fill);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--tx);
+  transition: transform 0.12s;
 }
 .cfm-btns button.yes {
   border: 0;
   color: #fff;
-  background: var(--pill-grad);
-  box-shadow: 0 6px 16px rgba(255, 92, 147, 0.35);
+  background: linear-gradient(135deg, var(--ac2), var(--ac));
+  box-shadow: 0 6px 16px rgba(255, 92, 147, 0.34);
 }
 
-.toast {
+/* Exercise Video Modal */
+#vid {
   position: fixed;
-  top: calc(16px + env(safe-area-inset-top, 0px));
-  left: 50%;
-  transform: translate(-50%, -22px);
+  inset: 0;
   z-index: 10;
-  background: var(--btn-grad);
-  color: #fff;
-  padding: 9px 18px;
-  border-radius: 99px;
-  font-family: "Fredoka", "Nunito", sans-serif;
-  font-size: 13.5px;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(40, 14, 38, 0.62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.22s, transform 0.26s cubic-bezier(0.3, 1.5, 0.5, 1);
-  box-shadow: 0 10px 26px rgba(255, 92, 147, 0.36);
+  transition: opacity 0.22s;
 }
-.toast.on { opacity: 1; transform: translate(-50%, 0); }
+#vid.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.vid-card {
+  width: min(560px, 100%);
+  background: var(--card);
+  border: 1.5px solid var(--edge);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+  transform: scale(0.94) translateY(12px);
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+#vid.on .vid-card {
+  transform: none;
+}
+.vid-hd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  color: var(--tx);
+}
+.vid-hd b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+}
+.vid-hd button {
+  border: 0;
+  background: var(--fill);
+  color: var(--tx);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 800;
+}
+.vid-box {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.vid-box iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.vid-m {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  background: linear-gradient(135deg, var(--ac), var(--ok));
+}
+.vid-m a {
+  background: #fff;
+  color: var(--ac);
+  padding: 10px 16px;
+  border-radius: 16px;
+  font-weight: 800;
+  text-decoration: none;
+}
+#vid.local .vid-m {
+  display: flex;
+}
+.vid-ft {
+  padding: 10px 15px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--mu);
+}
+.vid-ft a {
+  color: var(--ac);
+}
 
-.rt-buddy { position: fixed; left: 0; top: 0; z-index: 11; font-size: 28px; line-height: 1; pointer-events: none; will-change: transform; filter: drop-shadow(0 4px 8px rgba(255, 92, 147, 0.5)); }
-.rt-sp { position: fixed; left: 0; top: 0; z-index: 11; font-size: 14px; line-height: 1; pointer-events: none; }
-
-/* Nutrition & Swap Modal Helpers */
-.kc { color: var(--ac); font-size: 12px; font-weight: 700; margin-top: 2px; }
-.mk { justify-self: start; font: inherit; font-size: 12px; font-weight: 700; color: var(--mu); background: none; border: 0; padding: 3px 0 0; text-align: left; cursor: pointer; }
+/* Nutrition & Swap Styles */
+.kc {
+  color: var(--ac);
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+.mk {
+  justify-self: start;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mu);
+  background: none;
+  border: 0;
+  padding: 3px 0 0;
+  text-align: left;
+  cursor: pointer;
+}
 .mk b { color: var(--ac); }
 .mk i { font-style: normal; text-decoration: underline; opacity: 0.85; }
-.nt-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
-.nt { background: var(--fill); border: 1px solid var(--edge); border-radius: 16px; padding: 9px 6px; text-align: center; min-width: 0; }
+.nt-g {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.nt {
+  background: var(--fill);
+  border-radius: 16px;
+  padding: 9px 6px;
+  text-align: center;
+  min-width: 0;
+}
 .nt small { display: block; font-size: 11px; font-weight: 700; color: var(--mu); }
-.nt b { display: block; font-size: 17px; color: var(--tx); }
+.nt b { display: block; font-size: 16px; color: var(--tx); }
 .nt em { display: block; font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--mu); }
-.nr { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; font-size: 13px; font-weight: 700; color: var(--tx); margin-bottom: 9px; }
+.nr {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tx);
+  margin-bottom: 9px;
+}
 .nr span { color: var(--mu); }
-.nbar { grid-column: 1 / -1; position: relative; height: 7px; border-radius: 99px; background: var(--fill); overflow: hidden; }
-.nbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; }
-.nbar .pl { background: rgba(177, 133, 255, 0.35); }
-.nbar .ea { background: var(--pill-grad); }
-.ing { display: inline-block; font-size: 12px; font-weight: 700; color: var(--tx); background: var(--fill); border-radius: 11px; padding: 4px 9px; margin: 0 5px 5px 0; }
-.nt-note { font-size: 11.5px; line-height: 1.48; color: var(--mu); margin: 10px 0 4px; }
-.swp-l { font-size: 13px; font-weight: 700; color: var(--mu); margin-bottom: 8px; }
-.swp-list { display: grid; gap: 6px; max-height: min(38vh, 300px); overflow-y: auto; margin-bottom: 12px; overscroll-behavior: contain; }
+.nbar {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.nbar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 99px;
+}
+.nbar .pl { background: rgba(176, 124, 255, 0.35); }
+.nbar .ea { background: var(--ac); }
+.ing {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tx);
+  background: var(--fill);
+  border-radius: 10px;
+  padding: 4px 8px;
+  margin: 0 4px 4px 0;
+}
+.nt-note {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--mu);
+  margin: 10px 0 4px;
+}
+.swp-l {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--mu);
+  margin-bottom: 8px;
+}
+.swp-list {
+  display: grid;
+  gap: 6px;
+  max-height: min(38vh, 300px);
+  overflow-y: auto;
+  margin-bottom: 12px;
+  overscroll-behavior: contain;
+}
 .swp-o {
-  display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 8px; align-items: center;
-  text-align: left; font: inherit; font-size: 14px; font-weight: 700; color: var(--tx);
-  background: var(--fill); border: 2px solid transparent; border-radius: 16px; padding: 10px 12px; cursor: pointer;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--tx);
+  background: var(--fill);
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 10px 12px;
+  cursor: pointer;
 }
 .swp-o b { color: var(--ac); font-size: 12px; }
 .swp-o span { overflow-wrap: anywhere; }
-.swp-o.on { border-color: var(--ac); background: rgba(255, 92, 147, 0.14); }
-.swp-c { display: none; margin-bottom: 4px; }
+.swp-o.on {
+  border-color: var(--ac);
+  background: rgba(255, 92, 147, 0.14);
+}
+.swp-c {
+  display: none;
+  margin-bottom: 4px;
+}
+
+/* Routine & Skincare Timeline Styles */
+.rt-actions {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 4px;
+  padding: 4px 16px 12px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: linear-gradient(to bottom, var(--bg) 62%, transparent);
+}
+.rt-addbtn {
+  flex: 1;
+  border: 0;
+  border-radius: 20px;
+  padding: 12px 12px;
+  font-weight: 800;
+  font-size: 14px;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--ac2), var(--ac) 60%, var(--ok));
+  box-shadow: 0 8px 22px rgba(255, 92, 147, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.14s;
+}
+.rt-big {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.rt-bic {
+  width: 54px;
+  height: 54px;
+  flex: none;
+  border-radius: 20px;
+  display: grid;
+  place-content: center;
+  font-size: 27px;
+  background: linear-gradient(145deg, rgba(255, 178, 208, 0.35), rgba(186, 152, 255, 0.32));
+  border: 1.5px solid var(--edge);
+  box-shadow: var(--sh-soft);
+}
+.rt-big .nm { flex: 1; min-width: 0; }
+.rt-big .nm b { font-size: 18px; line-height: 1.2; overflow-wrap: anywhere; }
+.rt-big .nm small { font-size: 12.5px; font-weight: 700; margin-top: 2px; }
+
+.rt-tl { margin: 0 16px; }
+.rt-row {
+  display: grid;
+  grid-template-columns: 54px 22px minmax(0, 1fr);
+  gap: 0 6px;
+  position: relative;
+  padding-bottom: 12px;
+}
+.rt-time {
+  text-align: right;
+  padding-top: 14px;
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.1;
+  color: var(--tx);
+  font-variant-numeric: tabular-nums;
+}
+.rt-time small { display: block; font-size: 10.5px; color: var(--mu); font-weight: 700; }
+.rt-rail { position: relative; }
+.rt-rail::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: -12px;
+  width: 2.5px;
+  margin-left: -1.25px;
+  background: var(--sep);
+}
+.rt-row:first-child .rt-rail::before { top: 24px; }
+.rt-row:last-child .rt-rail::before { bottom: auto; height: 24px; }
+.rt-row:first-child:last-child .rt-rail::before { display: none; }
+.rt-rail i {
+  position: absolute;
+  left: 50%;
+  top: 17px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 2.5px solid var(--ac2);
+  z-index: 1;
+}
+.rt-row.past .rt-rail::before { background: linear-gradient(var(--ac), var(--ok)); opacity: 0.55; }
+.rt-row.past .rt-rail i { background: var(--ac); border-color: var(--ac); }
+.rt-row.cur .rt-rail i { background: var(--ac); border-color: #fff; animation: rtPulse 1.8s ease-out infinite; }
+@keyframes rtPulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 92, 147, 0.55); }
+  100% { box-shadow: 0 0 0 12px rgba(255, 92, 147, 0); }
+}
+.rt-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 22px;
+  position: relative;
+  background: var(--glass);
+  border: 1.5px solid var(--edge);
+  box-shadow: var(--sh);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+}
+.rt-row.cur .rt-body {
+  border-color: var(--ac2);
+  background: linear-gradient(135deg, var(--glass-strong), rgba(255, 162, 202, 0.25));
+  box-shadow: 0 10px 30px rgba(255, 92, 147, 0.28), inset 0 1px 0 var(--edge);
+}
+.rt-row.past:not(.cur) .rt-body { opacity: 0.76; }
+.rt-ic {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 14px;
+  display: grid;
+  place-content: center;
+  font-size: 20px;
+  background: var(--fill);
+}
+.rt-body .nm { cursor: pointer; }
+.rt-body .nm span { font-weight: 700; overflow-wrap: anywhere; }
+.rt-body .nm small { font-size: 12px; }
+.rt-prog {
+  height: 5px;
+  border-radius: 99px;
+  background: var(--fill);
+  overflow: hidden;
+  margin-top: 7px;
+}
+.rt-prog i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--ac2), var(--ok));
+}
+.rt-flag {
+  position: absolute;
+  top: -10px;
+  right: 14px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, var(--ac2), var(--ac));
+  box-shadow: 0 4px 10px rgba(255, 92, 147, 0.38);
+  animation: rtBob 1.6s ease-in-out infinite;
+}
+@keyframes rtBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.rt-row.arrive .rt-body { animation: rtPop 0.9s cubic-bezier(0.3, 1.5, 0.5, 1); }
+@keyframes rtPop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.05) rotate(-0.6deg); }
+  55% { transform: scale(0.99) rotate(0.4deg); }
+  100% { transform: none; }
+}
+.rt-row.arrive .rt-rail i { animation: rtPing 0.9s ease-out 2; }
+@keyframes rtPing {
+  0% { box-shadow: 0 0 0 0 rgba(255, 92, 147, 0.7); }
+  100% { box-shadow: 0 0 0 20px rgba(255, 92, 147, 0); }
+}
+.rt-buddy {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 15;
+  font-size: 28px;
+  line-height: 1;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 4px 8px rgba(255, 92, 147, 0.5));
+}
+.rt-sp {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 15;
+  font-size: 14px;
+  line-height: 1;
+  pointer-events: none;
+}
+.rt-empty {
+  text-align: center;
+  padding: 28px 18px;
+}
+.rt-empty .big {
+  display: block;
+  font-size: 46px;
+  margin-bottom: 6px;
+  animation: mascotBob 2.6s ease-in-out infinite;
+}
+.rt-empty b {
+  font-family: "Fredoka", sans-serif;
+  font-size: 18px;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, .bg-float svg, .mascot-wrap, .rt-flag, .rt-row.cur .rt-rail i, .rt-row.arrive .rt-body, .rt-row.arrive .rt-rail i, .rt-empty .big {
+  .bg-sparkles svg, .mascot-wrap, .rt-flag, .rt-row.cur .rt-rail i, .rt-row.arrive .rt-body, .rt-row.arrive .rt-rail i, .rt-empty .big {
     animation: none !important;
-    transition: none !important;
   }
+  * { transition: none !important; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .card, .days button, .seg, #sheet, #tbar, .add.alt, .rt-body, .cfm-card, .now-btn {
+  .card, .days button, .seg, #sheet, #tbar, .add.alt, .rt-body {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background: var(--card);
@@ -1497,109 +1665,101 @@ select option { color: #4a2545; background: #fff; }
 </style>
 </head>
 <body>
-<!-- Ambient Floating Sparkles & Hearts -->
-<div class="bg-float" aria-hidden="true">
-  <svg viewBox="0 0 24 24" fill="#ff94b8"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-  <svg viewBox="0 0 24 24" fill="#b48bff"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
-  <svg viewBox="0 0 24 24" fill="#ffaa85"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
-  <svg viewBox="0 0 24 24" fill="#ff94b8"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-  <svg viewBox="0 0 24 24" fill="#ffd670"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
-  <svg viewBox="0 0 24 24" fill="#6cd9bc"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
-</div>
-
+<!-- Toast Notification -->
 <div class="toast" id="toast">Saved ✨</div>
 
-<!-- Shared SVG Gradients & Kawaii Mascot Symbol -->
+<!-- Shared SVG Gradients & Kawaii Blushy-chan Mascot Symbol -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ffa6c9"/>
-      <stop offset="1" stop-color="#ff5c93"/>
+      <stop offset="1" stop-color="#ff4f8b"/>
     </linearGradient>
     <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#c9a3ff"/>
       <stop offset="1" stop-color="#ff6fa5"/>
     </linearGradient>
     <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ff5c93" stop-opacity="0.30"/>
-      <stop offset="1" stop-color="#ff5c93" stop-opacity="0.0"/>
+      <stop offset="0" stop-color="#ff5c93" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ff5c93" stop-opacity="0"/>
     </linearGradient>
-    <!-- Cute Chubby Blushing Bunny-Cloud Mascot with Pink Bow -->
     <symbol id="blushy-mascot" viewBox="0 0 64 64">
-      <ellipse cx="22" cy="18" rx="6.5" ry="13" transform="rotate(-12 22 18)" fill="#fff" stroke="#ffb3cf" stroke-width="2"/>
-      <ellipse cx="22" cy="19" rx="3" ry="7.5" transform="rotate(-12 22 19)" fill="#ffd1e3"/>
-      <ellipse cx="42" cy="18" rx="6.5" ry="13" transform="rotate(12 42 18)" fill="#fff" stroke="#ffb3cf" stroke-width="2"/>
-      <ellipse cx="42" cy="19" rx="3" ry="7.5" transform="rotate(12 42 19)" fill="#ffd1e3"/>
-      <ellipse cx="32" cy="39" rx="22" ry="18.5" fill="#fff" stroke="#ffb3cf" stroke-width="2"/>
-      <ellipse cx="19" cy="42" rx="4.2" ry="2.6" fill="#ff94b8" opacity="0.68"/>
-      <ellipse cx="45" cy="42" rx="4.2" ry="2.6" fill="#ff94b8" opacity="0.68"/>
-      <circle cx="24" cy="37" r="3" fill="#4a2545"/>
-      <circle cx="23" cy="36" r="1.1" fill="#fff"/>
-      <circle cx="40" cy="37" r="3" fill="#4a2545"/>
-      <circle cx="39" cy="36" r="1.1" fill="#fff"/>
-      <path d="M29.5 41.5 Q32 44 34.5 41.5" fill="none" stroke="#4a2545" stroke-width="1.8" stroke-linecap="round"/>
-      <path d="M36 22 C32 18, 28 22, 32 25 C28 28, 32 30, 36 26 Z" fill="#ff5c93"/>
-      <path d="M36 22 C40 18, 44 22, 40 25 C44 28, 40 30, 36 26 Z" fill="#ff5c93"/>
-      <circle cx="36" cy="24.5" r="2.6" fill="#ff9ec7"/>
+      <!-- Bunny Ears -->
+      <ellipse cx="22" cy="17" rx="6.5" ry="13" transform="rotate(-14 22 17)" fill="#fff" stroke="#f6b2cc" stroke-width="2"/>
+      <ellipse cx="22" cy="17" rx="3.2" ry="8" transform="rotate(-14 22 17)" fill="#ffd1e3"/>
+      <ellipse cx="42" cy="17" rx="6.5" ry="13" transform="rotate(14 42 17)" fill="#fff" stroke="#f6b2cc" stroke-width="2"/>
+      <ellipse cx="42" cy="17" rx="3.2" ry="8" transform="rotate(14 42 17)" fill="#ffd1e3"/>
+      <!-- Chubby Cloud Face -->
+      <ellipse cx="32" cy="39" rx="21" ry="18" fill="#fff" stroke="#f6b2cc" stroke-width="2"/>
+      <!-- Satin Pink Bow -->
+      <path d="M32 23c-4-4.5-10-3.5-9.5 1 .4 3.5 5.5 3.5 9.5 0z" fill="#ff6ba0"/>
+      <path d="M32 23c4-4.5 10-3.5 9.5 1-.4 3.5-5.5 3.5-9.5 0z" fill="#ff6ba0"/>
+      <circle cx="32" cy="23.5" r="3" fill="#ff4788"/>
+      <!-- Eyes & Sparkles -->
+      <circle cx="24" cy="38" r="2.7" fill="#472242"/>
+      <circle cx="23.2" cy="37" r="1" fill="#fff"/>
+      <circle cx="40" cy="38" r="2.7" fill="#472242"/>
+      <circle cx="39.2" cy="37" r="1" fill="#fff"/>
+      <!-- Rosy Cheeks -->
+      <ellipse cx="18.5" cy="42.5" rx="4" ry="2.4" fill="#ff94b8" opacity="0.65"/>
+      <ellipse cx="45.5" cy="42.5" rx="4" ry="2.4" fill="#ff94b8" opacity="0.65"/>
+      <!-- Sweet Smile -->
+      <path d="M28.5 42.5c1.5 2.4 5.5 2.4 7 0" fill="none" stroke="#472242" stroke-width="2" stroke-linecap="round"/>
     </symbol>
   </defs>
 </svg>
 
+<!-- Ambient Drifting Sparkles & Hearts -->
+<div class="bg-sparkles" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="#ff94b8"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+  <svg viewBox="0 0 24 24" fill="#b07cff"><path d="M12 21s-7.5-4.7-9.5-9C.8 8.3 3.2 4.5 6.8 4.5c2 0 3.7 1.1 5.2 2.9 1.5-1.8 3.2-2.9 5.2-2.9 3.6 0 6 3.8 4.3 7.5-2 4.3-9.5 9-9.5 9z"/></svg>
+  <svg viewBox="0 0 24 24" fill="#ffbe8f"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+  <svg viewBox="0 0 24 24" fill="#ff94b8"><path d="M12 21s-7.5-4.7-9.5-9C.8 8.3 3.2 4.5 6.8 4.5c2 0 3.7 1.1 5.2 2.9 1.5-1.8 3.2-2.9 5.2-2.9 3.6 0 6 3.8 4.3 7.5-2 4.3-9.5 9-9.5 9z"/></svg>
+  <svg viewBox="0 0 24 24" fill="#b07cff"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+  <svg viewBox="0 0 24 24" fill="#ff94b8"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+</div>
+
 <div class="app">
   <div id="pager">
     <div id="track">
-      <!-- ==================== 0. DAILY ROUTINE TAB ==================== -->
+      <!-- ==================== TAB 0: DAILY ROUTINE ==================== -->
       <section class="pg" id="rtpg">
         <header class="top-hd">
           <div class="hd">
             <div class="hd-l">
-              <button type="button" class="mascot-wrap" data-a="mascot" aria-label="Tap Blushy-chan for an affirmation"><svg width="36" height="36"><use href="#blushy-mascot"/></svg></button>
+              <button type="button" class="mascot-wrap" data-a="mascot" aria-label="Tap Blushy-chan for an affirmation"><svg width="38" height="38"><use href="#blushy-mascot"/></svg></button>
               <div class="hd-txt">
-                <div class="eyebrow">
-                  <span class="brand">🎀 Blushy</span>
-                  <i class="dot-sep"></i>
-                  <span class="date-lbl"></span>
-                </div>
+                <div class="eyebrow"><span class="date-lbl"></span></div>
                 <h1 class="hi-lbl">Hello ✨</h1>
               </div>
             </div>
             <div class="hd-r">
-              <button class="pill-btn td-rt" data-a="rtToday">↩ Today</button>
+              <button class="pill-btn td-rt" data-a="td">↩ Today</button>
               <button class="thm-btn" data-a="pal" aria-label="Switch pastel palette">🎨</button>
               <button class="thm-btn" data-a="tab" data-i="4" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
-              <button class="thm-btn thm-ico" data-a="thm" aria-label="Toggle theme"></button>
             </div>
           </div>
         </header>
 
-        <div class="rt-actions">
-          <button class="now-btn" data-a="rtNow" aria-label="Jump to current routine">✨ Now</button>
-          <button class="rt-addbtn" data-a="rtAdd" aria-label="Add a routine">＋ Add routine</button>
-        </div>
         <div class="card" id="rthero"></div>
         <div class="days" id="rdays"></div>
         <div id="rtlist"></div>
       </section>
 
-      <!-- ==================== 1. SKINCARE TAB ==================== -->
+      <!-- ==================== TAB 1: SKINCARE ==================== -->
       <section class="pg" id="skpg">
         <header class="top-hd">
           <div class="hd">
             <div class="hd-l">
-              <button type="button" class="mascot-wrap" data-a="mascot" aria-label="Tap Blushy-chan for an affirmation"><svg width="36" height="36"><use href="#blushy-mascot"/></svg></button>
+              <button type="button" class="mascot-wrap" data-a="mascot" aria-label="Tap Blushy-chan for an affirmation"><svg width="38" height="38"><use href="#blushy-mascot"/></svg></button>
               <div class="hd-txt">
-                <div class="eyebrow">
-                  <span class="brand">🎀 Blushy</span>
-                  <i class="dot-sep"></i>
-                  <span class="date-lbl"></span>
-                </div>
+                <div class="eyebrow"><span class="date-lbl"></span></div>
                 <h1 class="hi-lbl">Hello ✨</h1>
               </div>
             </div>
             <div class="hd-r">
               <button class="thm-btn" data-a="pal" aria-label="Switch pastel palette">🎨</button>
               <button class="thm-btn" data-a="tab" data-i="4" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
-              <button class="thm-btn thm-ico" data-a="thm" aria-label="Toggle theme"></button>
             </div>
           </div>
         </header>
@@ -1607,22 +1767,20 @@ select option { color: #4a2545; background: #fff; }
         <div class="card" id="skhero"></div>
         <div class="card sk-am-card" id="skam"></div>
         <div class="card sk-pm-card" id="skpm"></div>
+        <div class="card sk-wk-card" id="skweekly"></div>
+        <div class="card" id="skother" style="display:none"></div>
         <button class="add" data-a="skAdd">＋ Add skincare step 🌸</button>
         <div class="card" id="skwk"></div>
       </section>
 
-      <!-- ==================== 2. EXERCISE TAB ==================== -->
+      <!-- ==================== TAB 2: EXERCISE ==================== -->
       <section class="pg">
         <header class="top-hd">
           <div class="hd">
             <div class="hd-l">
-              <button type="button" class="mascot-wrap" data-a="mascot" aria-label="Tap Blushy-chan for an affirmation"><svg width="36" height="36"><use href="#blushy-mascot"/></svg></button>
+              <button type="button" class="mascot-wrap" data-a="mascot" aria-label="Tap Blushy-chan for an affirmation"><svg width="38" height="38"><use href="#blushy-mascot"/></svg></button>
               <div class="hd-txt">
-                <div class="eyebrow">
-                  <span class="brand">🎀 Blushy</span>
-                  <i class="dot-sep"></i>
-                  <span class="date-lbl"></span>
-                </div>
+                <div class="eyebrow"><span class="date-lbl"></span></div>
                 <h1 class="hi-lbl">Hello ✨</h1>
               </div>
             </div>
@@ -1630,7 +1788,6 @@ select option { color: #4a2545; background: #fff; }
               <button class="pill-btn td-ex" data-a="td">↩ Today</button>
               <button class="thm-btn" data-a="pal" aria-label="Switch pastel palette">🎨</button>
               <button class="thm-btn" data-a="tab" data-i="4" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
-              <button class="thm-btn thm-ico" data-a="thm" aria-label="Toggle theme"></button>
             </div>
           </div>
         </header>
@@ -1679,18 +1836,14 @@ select option { color: #4a2545; background: #fff; }
         </div>
       </section>
 
-      <!-- ==================== 3. DIET & CALORIES TAB ==================== -->
+      <!-- ==================== TAB 3: DIET & CALORIES ==================== -->
       <section class="pg">
         <header class="top-hd">
           <div class="hd">
             <div class="hd-l">
-              <button type="button" class="mascot-wrap" data-a="mascot" aria-label="Tap Blushy-chan for an affirmation"><svg width="36" height="36"><use href="#blushy-mascot"/></svg></button>
+              <button type="button" class="mascot-wrap" data-a="mascot" aria-label="Tap Blushy-chan for an affirmation"><svg width="38" height="38"><use href="#blushy-mascot"/></svg></button>
               <div class="hd-txt">
-                <div class="eyebrow">
-                  <span class="brand">🎀 Blushy</span>
-                  <i class="dot-sep"></i>
-                  <span class="date-lbl"></span>
-                </div>
+                <div class="eyebrow"><span class="date-lbl"></span></div>
                 <h1 class="hi-lbl">Hello ✨</h1>
               </div>
             </div>
@@ -1698,7 +1851,6 @@ select option { color: #4a2545; background: #fff; }
               <button class="pill-btn td-dt" data-a="td">↩ Today</button>
               <button class="thm-btn" data-a="pal" aria-label="Switch pastel palette">🎨</button>
               <button class="thm-btn" data-a="tab" data-i="4" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
-              <button class="thm-btn thm-ico" data-a="thm" aria-label="Toggle theme"></button>
             </div>
           </div>
         </header>
@@ -1750,18 +1902,14 @@ select option { color: #4a2545; background: #fff; }
         </div>
       </section>
 
-      <!-- ==================== 4. PROFILE & WEIGHT TAB ==================== -->
+      <!-- ==================== TAB 4: PROFILE & WEIGHT HISTORY ==================== -->
       <section class="pg">
         <header class="top-hd">
           <div class="hd">
             <div class="hd-l">
-              <button type="button" class="mascot-wrap" data-a="mascot" aria-label="Tap Blushy-chan for an affirmation"><svg width="36" height="36"><use href="#blushy-mascot"/></svg></button>
+              <button type="button" class="mascot-wrap" data-a="mascot" aria-label="Tap Blushy-chan for an affirmation"><svg width="38" height="38"><use href="#blushy-mascot"/></svg></button>
               <div class="hd-txt">
-                <div class="eyebrow">
-                  <span class="brand">🎀 Blushy</span>
-                  <i class="dot-sep"></i>
-                  <span class="date-lbl"></span>
-                </div>
+                <div class="eyebrow"><span class="date-lbl"></span></div>
                 <h1 class="hi-lbl">Hello ✨</h1>
               </div>
             </div>
@@ -1770,7 +1918,6 @@ select option { color: #4a2545; background: #fff; }
               <button class="thm-btn" data-a="cfg" aria-label="Settings & Backup">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
               </button>
-              <button class="thm-btn thm-ico" data-a="thm" aria-label="Toggle theme"></button>
             </div>
           </div>
         </header>
@@ -1822,7 +1969,7 @@ select option { color: #4a2545; background: #fff; }
   </div>
 </div>
 
-<!-- Floating Rest / Hold Timer Pill -->
+<!-- Floating Rest / Hold Timer Bar -->
 <div id="tbar">
   <div class="t-meta">
     <b id="tclk">0:45</b>
@@ -1836,7 +1983,7 @@ select option { color: #4a2545; background: #fff; }
   </div>
 </div>
 
-<!-- Bottom Frosted Marshmallow Nav Dock -->
+<!-- Bottom Segmented Nav Dock -->
 <nav class="seg">
   <i class="ind" id="ind"></i>
   <button data-a="tab" data-i="0" class="on">
@@ -1874,17 +2021,21 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const sum = (a, k) => a.reduce((t, x) => t + x[k], 0);
 const WK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-/* Custom Cute Confirm Dialog (replaces native confirm()) */
+/* Custom Cute Confirm Dialog (never uses native confirm()) */
 let cfmCb = null;
 function askConfirm(msg, onYes) {
+  const el = $('#cfm');
+  if (!el) return;
   $('#cfm-msg').textContent = msg;
   cfmCb = onYes;
-  $('#cfm').classList.add('on');
-  $('#cfm').setAttribute('aria-hidden', 'false');
+  el.classList.add('on');
+  el.setAttribute('aria-hidden', 'false');
 }
 function closeCfm() {
-  $('#cfm').classList.remove('on');
-  $('#cfm').setAttribute('aria-hidden', 'true');
+  const el = $('#cfm');
+  if (!el) return;
+  el.classList.remove('on');
+  el.setAttribute('aria-hidden', 'true');
   cfmCb = null;
 }
 $('#cfm-no').onclick = closeCfm;
@@ -1929,6 +2080,7 @@ const PROJ = 0.099;
 
 function showToast(msg) {
   const t = $('#toast');
+  if (!t) return;
   t.textContent = msg;
   t.classList.add('on');
   clearTimeout(t._tm);
@@ -1964,7 +2116,6 @@ function initOrMigrate() {
   S.weights = Array.isArray(S.weights) ? S.weights : [];
   S.prof = S.prof && typeof S.prof === 'object' ? S.prof : {};
   S.archive = S.archive || {};
-  S.palette = S.palette || 'strawberry';
 
   if (S.v !== 4) {
     if (typeof S.water === 'number' && S.water > 0) S.waters[todayIdx] = S.water;
@@ -1987,8 +2138,8 @@ function initOrMigrate() {
       { id: 101, ic: '🧼', n: 'Cleanser', t: 'am', d: all }, { id: 102, ic: '💧', n: 'Serum', t: 'am', d: all },
       { id: 103, ic: '🧴', n: 'Moisturizer', t: 'am', d: all }, { id: 104, ic: '☀️', n: 'Sunscreen', t: 'am', d: all },
       { id: 105, ic: '🧼', n: 'Cleanser', t: 'pm', d: all }, { id: 106, ic: '💧', n: 'Serum / treatment', t: 'pm', d: all },
-      { id: 107, ic: '🧴', n: 'Moisturizer', t: 'pm', d: all }, { id: 108, ic: '🫧', n: 'Gentle exfoliation', t: 'pm', d: [6] },
-      { id: 109, ic: '🎭', n: 'Face mask', t: 'pm', d: [2] }
+      { id: 107, ic: '🧴', n: 'Moisturizer', t: 'pm', d: all }, { id: 108, ic: '🫧', n: 'Gentle exfoliation', t: 'wk', d: [6] },
+      { id: 109, ic: '🎭', n: 'Face mask', t: 'wk', d: [2] }
     ];
   }
   S.skdone = S.skdone && typeof S.skdone === 'object' && !Array.isArray(S.skdone) ? S.skdone : {};
@@ -2014,12 +2165,11 @@ function roll() {
 }
 roll();
 
-/* ---------- Themes, Palettes & Blushy-chan Affirmations ---------- */
+/* 3 Switchable Kawaii Pastel Palettes */
 const PALS = [
   ['strawberry', '🍓 Strawberry Milk'],
   ['peach', '🍑 Peach Cream'],
-  ['lavender', '💜 Lavender Cloud'],
-  ['matcha', '🍵 Matcha Berry']
+  ['lavender', '💜 Lavender Cloud']
 ];
 const AFFIRMS = [
   'You’re glowing today, bestie! 💖',
@@ -2036,27 +2186,19 @@ const AFFIRMS = [
   'Keep shining, sweetheart! 🌟'
 ];
 let affirmIdx = 0;
-
 function applyPalette(p) {
-  if (!p || p === 'strawberry') document.documentElement.removeAttribute('data-palette');
-  else document.documentElement.setAttribute('data-palette', p);
+  if (!p || p === 'strawberry' || !PALS.some(x => x[0] === p)) {
+    S.palette = 'strawberry';
+    document.documentElement.removeAttribute('data-palette');
+  } else {
+    document.documentElement.setAttribute('data-palette', p);
+  }
 }
 applyPalette(S.palette);
 
-if (S.theme) document.documentElement.setAttribute('data-theme', S.theme);
-const syncThemeIcon = () => {
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark' ||
-    (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
-  const svg = isDark
-    ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
-    : '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-  document.querySelectorAll('.thm-ico').forEach(b => b.innerHTML = svg);
-};
-syncThemeIcon();
-
 const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
 
-/* ---------- Diet, Grocery, Workout & Video Data ---------- */
+/* ---------- Diet, Grocery, Workout & Women-Only Video Data ---------- */
 const MT = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
 const PRE = 'Black coffee or tea + 5 almonds & 2 walnuts';
 
@@ -2097,14 +2239,34 @@ const KCAL = {
 };
 const kps = name => KCAL[name] || 0;
 
+/* Verified women-only exercise demo videos */
 const YT = {
-  'Bodyweight Squats': 'CKcDiJnLaLY', 'Reverse Lunges': 'jTodqKdZnm0', 'Glute Bridges': 'KI6fjDqGZh4', 'Wall Sit': 'JaZNYM3zAP0',
-  'Incline Push-ups': '0JUrOH--Kdk', 'Tricep Dips': 'AWz_7B1cch0', 'Plank to Downward Dog': 'F5J57Ig-Srg', 'Forearm Plank': 'BjGVnfGk6j8',
-  'Step Jacks': 'G5DfOICzkCg', 'High Knees (or Marching)': '0U_Gi19HiGo', 'Skaters': 'dzVTuvRojzA', 'Slow Mountain Climbers': 'nZanR-lyges',
-  'Sumo Squats': 'kjlfpqXnyL8', 'Step-Ups': 'evtDc-LSdtM', 'Single-Leg Glute Bridges': 'mB8apVKUWr8', 'Calf Raises': 'Wh8EXjjr6JU',
-  'Pike Push-ups': 'pHR5yG6xBps', 'Superman Raises': 'upk0GdphLj4', 'Russian Twists': 'SrXdFYir5Vk', 'Bird-Dog': 'LaLKNS7mxrk',
-  'Squat Pulses': '012oRwkX-GQ', 'Modified Burpees': 'iUL2tndomms', 'Plank Shoulder Taps': 'Du9gJlpYC9g', 'Shadow Boxing': 'i12A6G_LiJo',
-  'Leisurely walk': 'P9MiooDjeUk', 'Gentle stretching': 'KH6XnFYHedI'
+  'Bodyweight Squats': '3fl7uYmiMVw',
+  'Reverse Lunges': 'cPCLYMxjqwA',
+  'Glute Bridges': 'LORVjN2bg5o',
+  'Wall Sit': '6eQUu0ueIp8',
+  'Incline Push-ups': 'Ws9__60c-LA',
+  'Tricep Dips': 'N3hB8rDErZI',
+  'Plank to Downward Dog': 'x2bgCg5Q0E0',
+  'Forearm Plank': 'UQ78pw0WNZI',
+  'Step Jacks': 'gY0um7WnPcc',
+  'High Knees (or Marching)': 'ReqJy-fnvCM',
+  'Skaters': 'Jx2KXGbQkYM',
+  'Slow Mountain Climbers': 'uKOxlMUPUpw',
+  'Sumo Squats': 'kjlfpqXnyL8',
+  'Step-Ups': '8q9LVgN2RD4',
+  'Single-Leg Glute Bridges': 'CP8FnbRod6Q',
+  'Calf Raises': 'KziSdepGOkc',
+  'Pike Push-ups': 'x7_I5SUAd00',
+  'Superman Raises': 'TZJ21e2voqM',
+  'Russian Twists': 'C3RauLi8FNw',
+  'Bird-Dog': 'BAqsW014YAI',
+  'Squat Pulses': 'uyj7evsQAuI',
+  'Modified Burpees': '52e6CxY7siw',
+  'Plank Shoulder Taps': 'eyeuugrpLYA',
+  'Shadow Boxing': 'xo0Sv_pI8UE',
+  'Leisurely walk': 'k_SoCdUlBvM',
+  'Gentle stretching': 'lxuTCHJSers'
 };
 
 function openVid(name) {
@@ -2113,14 +2275,20 @@ function openVid(name) {
   $('#vid-t').textContent = name;
   const local = !/^https?:$/.test(location.protocol);
   $('#vid').classList.toggle('local', local);
-  $('#vid-f').src = local ? 'about:blank' : 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1&origin=' + encodeURIComponent(location.origin);
+  $('#vid-f').src = local
+    ? 'about:blank'
+    : 'https://www.youtube-nocookie.com/embed/' + id +
+      '?autoplay=1&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&loop=1&playlist=' + id +
+      '&origin=' + encodeURIComponent(location.origin);
   $('#vid-l').href = $('#vid-l2').href = 'https://www.youtube.com/watch?v=' + id;
   $('#vid').classList.add('on');
   $('#vid').setAttribute('aria-hidden', 'false');
 }
 function closeVid() {
-  $('#vid').classList.remove('on');
-  $('#vid').setAttribute('aria-hidden', 'true');
+  const v = $('#vid');
+  if (!v) return;
+  v.classList.remove('on');
+  v.setAttribute('aria-hidden', 'true');
   $('#vid-f').src = 'about:blank';
 }
 
@@ -2134,7 +2302,7 @@ const PR = [
   { t: 'Day 7 · Active recovery', n: 'No resistance training', r: 'None', rs: 30, nr: 1, e: [['Leisurely walk', 1, '30–45 min', 'Outdoors, easy pace.'], ['Gentle stretching', 1, '10 min', '']] }
 ];
 
-/* ---------- Rest & Hold Timer ---------- */
+/* ---------- Rest & Hold Timer (Web Audio Chime) ---------- */
 let TMR = { rem: 0, lbl: '', run: 0, iv: 0, end: 0 };
 let AC = null;
 function unlockAudio() {
@@ -2152,12 +2320,12 @@ function beep() {
     [587.33, 880].forEach((f, idx) => {
       const o = AC.createOscillator(), g = AC.createGain(), t = t0 + idx * 0.14;
       o.type = 'sine'; o.frequency.value = f;
-      g.gain.setValueAtTime(0.11, t);
+      g.gain.setValueAtTime(0.12, t);
       g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
       o.connect(g); g.connect(AC.destination);
       o.start(t); o.stop(t + 0.26);
     });
-    if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+    if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
   } catch (e) {}
 }
 function fmtS(s) { const m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
@@ -2196,7 +2364,7 @@ function stopTmr() {
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tickTmr(); });
 
 /* ---------- Progress Rings ---------- */
-const ring = id => { const c = $('#' + id); return Spring(0, p => { c.style.strokeDashoffset = 327 * (1 - clamp(p, 0, 100) / 100); }); };
+const ring = id => { const c = $('#' + id); return Spring(0, p => { if (c) c.style.strokeDashoffset = 327 * (1 - clamp(p, 0, 100) / 100); }); };
 const R1 = ring('r1'), R2 = ring('r2');
 
 /* ---------- Nutrition Table & Helpers ---------- */
@@ -2341,18 +2509,22 @@ function updateStatsOnly() {
         extraC = sum(dayMeals, 'c'),
         extraF = sum(dayMeals, 'f');
 
-  $('#c1').textContent = dn + '/' + tot;
-  $('#c1').nextElementSibling.textContent = dn === tot ? 'all done 🎉' : 'sets done';
-  $('#g1').textContent = WK[S.pd] + (S.pd === wd() ? ' · Today' : '');
-  $('#b1').textContent = '⏱ ' + (S.rest > 0 && !D.nr ? S.rest + ' s ✎' : D.r + ' ✎');
-  $('#d1').textContent = '🔥 ' + burn + ' kcal';
+  if ($('#c1')) {
+    $('#c1').textContent = dn + '/' + tot;
+    $('#c1').nextElementSibling.textContent = dn === tot ? 'all done 🎉' : 'sets done';
+  }
+  if ($('#g1')) $('#g1').textContent = WK[S.pd] + (S.pd === wd() ? ' · Today' : '');
+  if ($('#b1')) $('#b1').textContent = '⏱ ' + (S.rest > 0 && !D.nr ? S.rest + ' s ✎' : D.r + ' ✎');
+  if ($('#d1')) $('#d1').textContent = '🔥 ' + burn + ' kcal';
 
   const T = DT[S.mp],
         mc = [0, 1, 2, 3, 4].reduce((t, i) => t + (S.eat[S.mp + '-' + i] ? 1 : 0), 0),
         targetK = S.goal >= 1200 ? S.goal : T.k;
 
-  $('#c2').textContent = mc + '/5';
-  $('#c2').nextElementSibling.textContent = mc === 5 ? 'all eaten 🎉' : 'meals eaten';
+  if ($('#c2')) {
+    $('#c2').textContent = mc + '/5';
+    $('#c2').nextElementSibling.textContent = mc === 5 ? 'all eaten 🎉' : 'meals eaten';
+  }
   let eatenK = 0, curP = 0, curC = 0, curF = 0;
   for (let i = 0; i < 5; i++) {
     if (!S.eat[S.mp + '-' + i]) continue;
@@ -2360,14 +2532,16 @@ function updateStatsOnly() {
     eatenK += n.kcal; curP += n.p; curC += n.c; curF += n.f;
   }
   eatenK = Math.round(eatenK + eat); curP = Math.round(curP + extraP); curC = Math.round(curC + extraC); curF = Math.round(curF + extraF);
-  $('#g2').textContent = '≈' + eatenK.toLocaleString() + ' / ' + targetK.toLocaleString() + ' ✎';
-  $('#b2').textContent = T.p + ' / ' + T.c + ' / ' + T.f + ' g';
-  $('#l2').textContent = '+' + eat + ' kcal ✎';
+  if ($('#g2')) $('#g2').textContent = '≈' + eatenK.toLocaleString() + ' / ' + targetK.toLocaleString() + ' ✎';
+  if ($('#b2')) $('#b2').textContent = T.p + ' / ' + T.c + ' / ' + T.f + ' g';
+  if ($('#l2')) $('#l2').textContent = '+' + eat + ' kcal ✎';
 
-  $('#mbars').innerHTML = `
-    <div class="m-item"><div class="m-top"><span>Protein</span><b>${curP}/${T.p}g</b></div><div class="m-bar"><i style="width:${clamp(Math.round(curP / T.p * 100), 0, 100)}%;background:linear-gradient(90deg,#ff94b8,#ff5c93)"></i></div></div>
-    <div class="m-item"><div class="m-top"><span>Carbs</span><b>${curC}/${T.c}g</b></div><div class="m-bar"><i style="width:${clamp(Math.round(curC / T.c * 100), 0, 100)}%;background:linear-gradient(90deg,#cfb3ff,#a876ff)"></i></div></div>
-    <div class="m-item"><div class="m-top"><span>Fat</span><b>${curF}/${T.f}g</b></div><div class="m-bar"><i style="width:${clamp(Math.round(curF / T.f * 100), 0, 100)}%;background:linear-gradient(90deg,#ffc5a1,#ff9466)"></i></div></div>`;
+  if ($('#mbars')) {
+    $('#mbars').innerHTML = `
+      <div class="m-item"><div class="m-top"><span>Protein</span><b>${curP}/${T.p}g</b></div><div class="m-bar"><i style="width:${clamp(Math.round(curP / T.p * 100), 0, 100)}%;background:linear-gradient(90deg,#ff94b8,#ff5c93)"></i></div></div>
+      <div class="m-item"><div class="m-top"><span>Carbs</span><b>${curC}/${T.c}g</b></div><div class="m-bar"><i style="width:${clamp(Math.round(curC / T.c * 100), 0, 100)}%;background:linear-gradient(90deg,#cfb3ff,#a876ff)"></i></div></div>
+      <div class="m-item"><div class="m-top"><span>Fat</span><b>${curF}/${T.f}g</b></div><div class="m-bar"><i style="width:${clamp(Math.round(curF / T.f * 100), 0, 100)}%;background:linear-gradient(90deg,#ffc5a1,#ff9466)"></i></div></div>`;
+  }
 
   document.querySelectorAll('#days button').forEach((b, i) => {
     const t = PR[i].e.reduce((a, e) => a + e[1], 0),
@@ -2386,11 +2560,13 @@ function updateStatsOnly() {
 }
 
 function renderCircuitBanner() {
+  const el = $('#cir');
+  if (!el) return;
   const D = PR[S.pd];
-  if (!D.cir) { $('#cir').innerHTML = ''; return; }
+  if (!D.cir) { el.innerHTML = ''; return; }
   const minRound = Math.min(...D.e.map((_, j) => S.done[S.pd + '-' + j] || 0));
   const doneAll = minRound >= D.cir;
-  $('#cir').innerHTML = `<div class="cir-bar">
+  el.innerHTML = `<div class="cir-bar">
     <div>
       <b>⚡ Circuit Mode · ${doneAll ? 'All ' + D.cir + ' rounds complete!' : 'Round ' + (minRound + 1) + ' of ' + D.cir}</b>
       <small>Complete all 4 exercises back-to-back, then tap to log the round</small>
@@ -2401,29 +2577,31 @@ function renderCircuitBanner() {
 
 function renderConsistencyAndWeight() {
   let activeDays = 0;
-  $('#wkgrid').innerHTML = WK.map((w, i) => {
-    const exTot = PR[i].e.reduce((a, e) => a + e[1], 0),
-          exDn = PR[i].e.reduce((a, e, j) => a + (S.done[i + '-' + j] || 0), 0),
-          dtDn = [0, 1, 2, 3, 4].reduce((a, j) => a + (S.eat[i + '-' + j] ? 1 : 0), 0);
-    if (exDn > 0 || dtDn > 0) activeDays++;
-    return `<div class="wk-cell">
-      <span>${w}</span>
-      <div class="wk-dots">
-        <i class="${exDn >= exTot ? 'ex' : ''}" title="Workout"></i>
-        <i class="${dtDn >= 5 ? 'dt' : ''}" title="Diet"></i>
-      </div>
-    </div>`;
-  }).join('');
-  $('#wkstrk').textContent = `✨ ${activeDays}/7 days active`;
+  if ($('#wkgrid')) {
+    $('#wkgrid').innerHTML = WK.map((w, i) => {
+      const exTot = PR[i].e.reduce((a, e) => a + e[1], 0),
+            exDn = PR[i].e.reduce((a, e, j) => a + (S.done[i + '-' + j] || 0), 0),
+            dtDn = [0, 1, 2, 3, 4].reduce((a, j) => a + (S.eat[i + '-' + j] ? 1 : 0), 0);
+      if (exDn > 0 || dtDn > 0) activeDays++;
+      return `<div class="wk-cell">
+        <span>${w}</span>
+        <div class="wk-dots">
+          <i class="${exDn >= exTot ? 'ex' : ''}" title="Workout"></i>
+          <i class="${dtDn >= 5 ? 'dt' : ''}" title="Diet"></i>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  if ($('#wkstrk')) $('#wkstrk').textContent = `✨ ${activeDays}/7 days active`;
 
   const wts = [...(S.weights || [])].sort(wcmp);
   if (!wts.length) {
-    $('#wtval').textContent = '-- kg';
-    $('#wtspark').innerHTML = `<line x1="4" y1="18" x2="136" y2="18" stroke="var(--sep)" stroke-dasharray="3 3" stroke-width="1.5"/>`;
+    if ($('#wtval')) $('#wtval').textContent = '-- kg';
+    if ($('#wtspark')) $('#wtspark').innerHTML = `<line x1="4" y1="18" x2="136" y2="18" stroke="var(--sep)" stroke-dasharray="3 3" stroke-width="1.5"/>`;
   } else {
     const last = wts[wts.length - 1], first = wts[0];
     const diff = (last.w - first.w).toFixed(1);
-    $('#wtval').innerHTML = `${last.w} kg <small style="font-size:11.5px;color:${diff <= 0 ? 'var(--ok)' : 'var(--ac)'}">${diff > 0 ? '+' + diff : diff} kg</small>`;
+    if ($('#wtval')) $('#wtval').innerHTML = `${last.w} kg <small style="font-size:11.5px;color:${diff <= 0 ? 'var(--ok)' : 'var(--ac)'}">${diff > 0 ? '+' + diff : diff} kg</small>`;
     const slice = wts.slice(-8);
     const min = Math.min(...slice.map(x => x.w)) - 0.5,
           max = Math.max(...slice.map(x => x.w)) + 0.5,
@@ -2434,12 +2612,14 @@ function renderConsistencyAndWeight() {
       return `${px.toFixed(1)},${py.toFixed(1)}`;
     }).join(' ');
     const area = slice.length > 1 ? `<polygon fill="url(#gArea)" points="8,34 ${pts} 132,34"/>` : '';
-    $('#wtspark').innerHTML = area + `<polyline fill="none" stroke="url(#gA)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>` +
-      slice.map((x, idx) => {
-        const px = slice.length === 1 ? 70 : 8 + (idx / (slice.length - 1)) * 124;
-        const py = 28 - ((x.w - min) / rng) * 20;
-        return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="var(--ac)"/>`;
-      }).join('');
+    if ($('#wtspark')) {
+      $('#wtspark').innerHTML = area + `<polyline fill="none" stroke="url(#gA)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>` +
+        slice.map((x, idx) => {
+          const px = slice.length === 1 ? 70 : 8 + (idx / (slice.length - 1)) * 124;
+          const py = 28 - ((x.w - min) / rng) * 20;
+          return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="var(--ac)"/>`;
+        }).join('');
+    }
   }
 }
 
@@ -2450,8 +2630,8 @@ function render() {
   const hiStr = (hr < 5 ? 'Sweet dreams' : hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + (S.prof && S.prof.name ? ', ' + S.prof.name : '') + ' ✨';
   document.querySelectorAll('.date-lbl').forEach(el => el.textContent = dStr);
   document.querySelectorAll('.hi-lbl').forEach(el => el.textContent = hiStr);
-  $('.td-ex').classList.toggle('on', S.pd !== wd());
-  $('.td-dt').classList.toggle('on', S.mp !== wd());
+  if ($('.td-ex')) $('.td-ex').classList.toggle('on', S.pd !== wd());
+  if ($('.td-dt')) $('.td-dt').classList.toggle('on', S.mp !== wd());
 
   const T = DT[S.mp],
         ms = [
@@ -2463,80 +2643,94 @@ function render() {
         ];
 
   const w = clamp(S.waters[S.mp] || 0, 0, 8);
-  $('#wtxt').textContent = `${w} / 8 glasses (${(w * 0.25).toFixed(1)} L)`;
-  $('#wrow').innerHTML = Array.from({ length: 8 }, (_, i) =>
-    `<button class="wat-btn ${i < w ? 'on' : ''}" data-a="wat" data-i="${i}" aria-label="Glass ${i + 1}"><span>${i < w ? '✨' : '💧'}</span></button>`
-  ).join('');
+  if ($('#wtxt')) $('#wtxt').textContent = `${w} / 8 glasses (${(w * 0.25).toFixed(1)} L)`;
+  if ($('#wrow')) {
+    $('#wrow').innerHTML = Array.from({ length: 8 }, (_, i) =>
+      `<button class="wat-btn ${i < w ? 'on' : ''}" data-a="wat" data-i="${i}" aria-label="Glass ${i + 1}"><span>${i < w ? '✨' : '💧'}</span></button>`
+    ).join('');
+  }
 
-  $('#pt').textContent = T.d + (S.mp === wd() ? ' · Today' : '');
-  $('#pf').textContent = T.o;
-  $('#dd').innerHTML = DT.map((t, i) => {
-    const doneMeals = [0, 1, 2, 3, 4].reduce((a, j) => a + (S.eat[i + '-' + j] ? 1 : 0), 0);
-    return `<button data-a="dd" data-i="${i}" class="${i === S.mp ? 'on' : ''} ${doneMeals === 5 ? 'ok' : ''} ${i === wd() ? 'td' : ''}" aria-label="${t.d}">${t.d.slice(0, 3)}</button>`;
-  }).join('');
+  if ($('#pt')) $('#pt').textContent = T.d + (S.mp === wd() ? ' · Today' : '');
+  if ($('#pf')) $('#pf').textContent = T.o;
+  if ($('#dd')) {
+    $('#dd').innerHTML = DT.map((t, i) => {
+      const doneMeals = [0, 1, 2, 3, 4].reduce((a, j) => a + (S.eat[i + '-' + j] ? 1 : 0), 0);
+      return `<button data-a="dd" data-i="${i}" class="${i === S.mp ? 'on' : ''} ${doneMeals === 5 ? 'ok' : ''} ${i === wd() ? 'td' : ''}" aria-label="${t.d}">${t.d.slice(0, 3)}</button>`;
+    }).join('');
+  }
 
-  $('#plan').innerHTML = ms.map((m, i) => {
-    const on = S.eat[S.mp + '-' + i];
-    const resolved = getMealText(S.mp, i);
-    return `<div class="row" data-meal-row="${i}">
-      <button class="chk ${on ? 'on' : ''}" data-a="me" data-i="${i}" aria-label="Mark eaten">${on ? '✓' : ''}</button>
-      <div class="nm" data-a="me" data-i="${i}" style="cursor:pointer">
-        <small>${m[0]} · ${m[1]}${resolved.swapped ? `<span class="swap-tag">⇄ ${resolved.swapped}</span>` : ''}</small>
-        <span class="m-txt ${on ? 'fin' : ''}">${esc(resolved.txt)}</span>
-        ${nutLine(S.mp, i)}
-      </div>
-      ${i > 0 ? `<button class="swap-btn" data-a="swapMeal" data-i="${i - 1}" aria-label="Swap meal">⇄ Swap</button>` : ''}
-    </div>`;
-  }).join('');
-
-  $('#dt').textContent = D.t + (S.pd === wd() ? ' · Today' : '');
-  $('#dr').textContent = D.n;
-  $('#days').innerHTML = PR.map((p, i) => {
-    const t = p.e.reduce((a, e) => a + e[1], 0),
-          c = p.e.reduce((a, e, j) => a + (S.done[i + '-' + j] || 0), 0);
-    return `<button data-a="pd" data-i="${i}" class="${i === S.pd ? 'on' : ''} ${c === t ? 'ok' : ''} ${i === wd() ? 'td' : ''}" aria-label="Day ${i + 1}">${WK[i]}</button>`;
-  }).join('');
-
-  $('#exl').innerHTML = D.e.map((e, j) => {
-    const k = S.pd + '-' + j,
-          c = S.done[k] || 0,
-          all = c === e[1],
-          hold = e[4] ? (S.rest > 0 ? S.rest : e[4]) : 0,
-          note = S.notes[k] || '';
-    return `<div class="row" data-ex-row="${j}">
-      <button class="chk ${all ? 'on' : ''}" data-a="exAll" data-k="${j}" aria-label="Toggle all sets">${all ? '✓' : ''}</button>
-      <div class="nm">
-        <span class="ex-title ${all ? 'fin' : ''}">${e[0]}</span>
-        <small>${e[2]}</small>
-        ${e[3] ? `<small class="tp">${e[3]}</small>` : ''}
-        <small class="kc">🔥 ~${kps(e[0])} kcal per ${e[1] > 1 ? 'set' : 'session'}${e[1] > 1 ? ' · ~' + kps(e[0]) * e[1] + ' total' : ''}</small>
-        <div class="sets-wrap">
-          <div class="sets">${Array.from({ length: e[1] }, (_, i) => `<button data-a="s" data-k="${j}" data-i="${i}" class="${i < c ? 'on' : ''}" aria-label="Set ${i + 1}">${i + 1}</button>`).join('')}</div>
-          <button class="note-pill has" data-a="vid" data-k="${j}" aria-label="Watch demo video">▶ Watch</button>
-          <button class="note-pill ${note ? 'has' : ''}" data-a="note" data-k="${j}">📝 ${note ? esc(note.length > 26 ? note.slice(0, 26) + '…' : note) : 'Note'}</button>
-          ${hold ? `<button class="tmr-btn" data-a="holdTmr" data-s="${hold}" data-l="${esc(e[0])}">⏱ ${hold}s</button>` : ''}
+  if ($('#plan')) {
+    $('#plan').innerHTML = ms.map((m, i) => {
+      const on = S.eat[S.mp + '-' + i];
+      const resolved = getMealText(S.mp, i);
+      return `<div class="row" data-meal-row="${i}">
+        <button class="chk ${on ? 'on' : ''}" data-a="me" data-i="${i}" aria-label="Mark eaten">${on ? '✓' : ''}</button>
+        <div class="nm" data-a="me" data-i="${i}" style="cursor:pointer">
+          <small>${m[0]} · ${m[1]}${resolved.swapped ? `<span class="swap-tag">⇄ ${resolved.swapped}</span>` : ''}</small>
+          <span class="m-txt ${on ? 'fin' : ''}">${esc(resolved.txt)}</span>
+          ${nutLine(S.mp, i)}
         </div>
-      </div>
-    </div>`;
-  }).join('');
+        ${i > 0 ? `<button class="swap-btn" data-a="swapMeal" data-i="${i - 1}" aria-label="Swap meal">⇄ Swap</button>` : ''}
+      </div>`;
+    }).join('');
+  }
+
+  if ($('#dt')) $('#dt').textContent = D.t + (S.pd === wd() ? ' · Today' : '');
+  if ($('#dr')) $('#dr').textContent = D.n;
+  if ($('#days')) {
+    $('#days').innerHTML = PR.map((p, i) => {
+      const t = p.e.reduce((a, e) => a + e[1], 0),
+            c = p.e.reduce((a, e, j) => a + (S.done[i + '-' + j] || 0), 0);
+      return `<button data-a="pd" data-i="${i}" class="${i === S.pd ? 'on' : ''} ${c === t ? 'ok' : ''} ${i === wd() ? 'td' : ''}" aria-label="Day ${i + 1}">${WK[i]}</button>`;
+    }).join('');
+  }
+
+  if ($('#exl')) {
+    $('#exl').innerHTML = D.e.map((e, j) => {
+      const k = S.pd + '-' + j,
+            c = S.done[k] || 0,
+            all = c === e[1],
+            hold = e[4] ? (S.rest > 0 ? S.rest : e[4]) : 0,
+            note = S.notes[k] || '';
+      return `<div class="row" data-ex-row="${j}">
+        <button class="chk ${all ? 'on' : ''}" data-a="exAll" data-k="${j}" aria-label="Toggle all sets">${all ? '✓' : ''}</button>
+        <div class="nm">
+          <span class="ex-title ${all ? 'fin' : ''}">${e[0]}</span>
+          <small>${e[2]}</small>
+          ${e[3] ? `<small class="tp">${e[3]}</small>` : ''}
+          <small class="kc">🔥 ~${kps(e[0])} kcal per ${e[1] > 1 ? 'set' : 'session'}${e[1] > 1 ? ' · ~' + kps(e[0]) * e[1] + ' total' : ''}</small>
+          <div class="sets-wrap">
+            <div class="sets">${Array.from({ length: e[1] }, (_, i) => `<button data-a="s" data-k="${j}" data-i="${i}" class="${i < c ? 'on' : ''}" aria-label="Set ${i + 1}">${i + 1}</button>`).join('')}</div>
+            <button class="note-pill has" data-a="vid" data-k="${j}" aria-label="Watch demo video">▶ Watch</button>
+            <button class="note-pill ${note ? 'has' : ''}" data-a="note" data-k="${j}">📝 ${note ? esc(note.length > 26 ? note.slice(0, 26) + '…' : note) : 'Note'}</button>
+            ${hold ? `<button class="tmr-btn" data-a="holdTmr" data-s="${hold}" data-l="${esc(e[0])}">⏱ ${hold}s</button>` : ''}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
 
   const dayMeals = S.mealsByDay[S.mp] || [];
   const g = MT.filter(t => dayMeals.some(m => m.t === t));
-  $('#mel').innerHTML = g.length ? g.map(t => {
-    const l = dayMeals.filter(m => m.t === t);
-    return `<div class="card"><h3><span>${t} · Extra</span><span>${sum(l, 'k')} kcal</span></h3>${l.map(m => `<div class="row"><div class="nm"><span>${esc(m.n)}</span><small>${m.k} kcal${m.p || m.c || m.f ? ` · P:${m.p || 0}g C:${m.c || 0}g F:${m.f || 0}g` : ''}</small></div><button class="x" data-a="dm" data-i="${m.id}" aria-label="Delete">✕</button></div>`).join('')}</div>`;
-  }).join('') : '';
+  if ($('#mel')) {
+    $('#mel').innerHTML = g.length ? g.map(t => {
+      const l = dayMeals.filter(m => m.t === t);
+      return `<div class="card"><h3><span>${t} · Extra</span><span>${sum(l, 'k')} kcal</span></h3>${l.map(m => `<div class="row"><div class="nm"><span>${esc(m.n)}</span><small>${m.k} kcal${m.p || m.c || m.f ? ` · P:${m.p || 0}g C:${m.c || 0}g F:${m.f || 0}g` : ''}</small></div><button class="x" data-a="dm" data-i="${m.id}" aria-label="Delete">✕</button></div>`).join('')}</div>`;
+    }).join('') : '';
+  }
 
   const grocDone = GROC.filter(g => S.groceries[g[0]]).length;
-  $('#grocBtn').textContent = grocOpen ? `Hide (${grocDone}/${GROC.length})` : `Show (${grocDone}/${GROC.length})`;
-  $('#grocWrap').style.display = grocOpen ? 'block' : 'none';
-  $('#grocList').innerHTML = GROC.map(g => {
-    const on = !!S.groceries[g[0]];
-    return `<button class="groc-item ${on ? 'on' : ''}" data-a="groc" data-k="${g[0]}">
-      <i class="groc-chk">${on ? '✓' : ''}</i>
-      <div><b>${g[1]}</b><small>${g[2]}</small></div>
-    </button>`;
-  }).join('');
+  if ($('#grocBtn')) $('#grocBtn').textContent = grocOpen ? `Hide (${grocDone}/${GROC.length})` : `Show (${grocDone}/${GROC.length})`;
+  if ($('#grocWrap')) $('#grocWrap').style.display = grocOpen ? 'block' : 'none';
+  if ($('#grocList')) {
+    $('#grocList').innerHTML = GROC.map(g => {
+      const on = !!S.groceries[g[0]];
+      return `<button class="groc-item ${on ? 'on' : ''}" data-a="groc" data-k="${g[0]}">
+        <i class="groc-chk">${on ? '✓' : ''}</i>
+        <div><b>${g[1]}</b><small>${g[2]}</small></div>
+      </button>`;
+    }).join('');
+  }
 
   renderSkin();
   renderRoutine();
@@ -2546,6 +2740,7 @@ function render() {
 
 function wcmp(a, b) { return (a.d + (a.t || '')) < (b.d + (b.t || '')) ? -1 : 1; }
 function renderProfile() {
+  if (!$('#prof')) return;
   const pr = S.prof || {}, wts = [...(S.weights || [])].sort(wcmp);
   const last = wts[wts.length - 1], first = wts[0];
   const tile = (l, v, u) => `<div class="nt"><small>${l}</small><b>${v}</b><em>${u || '&nbsp;'}</em></div>`;
@@ -2553,7 +2748,7 @@ function renderProfile() {
   const toGoal = pr.goal && last ? last.w - pr.goal : null;
   $('#prof').innerHTML = `
     <div class="prof-hd">
-      <div class="prof-av"><svg width="44" height="44"><use href="#blushy-mascot"/></svg></div>
+      <div class="prof-av"><svg width="46" height="46"><use href="#blushy-mascot"/></svg></div>
       <div>
         <div style="font-family:'Fredoka',sans-serif;font-size:21px;font-weight:600;color:var(--tx)">${pr.name ? esc(pr.name) : 'Add your details'}</div>
         <span class="club-pill">🎀 Blushy Club Member</span>
@@ -2825,7 +3020,7 @@ const WKF = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',
 const RT_EMO = ['🌅', '☕', '💧', '🥣', '🧘‍♀️', '💪', '🚶‍♀️', '📚', '💼', '🍎', '🛁', '🧴', '🎧', '🌸', '😴', '✨'];
 let activeRt = null, rtEmo = '🌸', rtDays = [0, 1, 2, 3, 4, 5, 6], RTBUSY = false;
 const RTSEC = $('#rtpg');
-const RS = Spring(0, y => { RTSEC.scrollTop = y; });
+const RS = Spring(0, y => { if (RTSEC) RTSEC.scrollTop = y; });
 RTSEC.addEventListener('pointerdown', () => RS.stop(), { passive: true });
 RTSEC.addEventListener('wheel', () => RS.stop(), { passive: true });
 
@@ -2868,23 +3063,27 @@ function rtDayLbl(dl) {
 function renderRoutine() {
   const st = rtState(), L = st.list, done = S.rdone[rdKey()] || [];
   const total = L.length, dn = L.filter(r => done.includes(r.id)).length;
-  $('.td-rt').classList.toggle('on', S.rp !== wd());
+  if ($('.td-rt')) $('.td-rt').classList.toggle('on', S.rp !== wd());
 
-  $('#rdays').innerHTML = Array.from({ length: 7 }, (_, i) => {
-    const l = rtList(i), dd = S.rdone[isoWeekKey() + '-' + i] || [];
-    const ok = l.length && l.every(r => dd.includes(r.id));
-    return `<button data-a="rtSel" data-i="${i}" class="${i === S.rp ? 'on' : ''} ${ok ? 'ok' : ''} ${i === wd() ? 'td' : ''}" aria-label="${WKF[i]}">${WK[i]}</button>`;
-  }).join('');
+  if ($('#rdays')) {
+    $('#rdays').innerHTML = Array.from({ length: 7 }, (_, i) => {
+      const l = rtList(i), dd = S.rdone[isoWeekKey() + '-' + i] || [];
+      const ok = l.length && l.every(r => dd.includes(r.id));
+      return `<button data-a="rtSel" data-i="${i}" class="${i === S.rp ? 'on' : ''} ${ok ? 'ok' : ''} ${i === wd() ? 'td' : ''}" aria-label="${WKF[i]}">${WK[i]}</button>`;
+    }).join('');
+  }
 
-  let lab = '🎀 Daily routine', ic = '🌸', ttl = 'Plan your day', sub = 'Add your routines and Blushy will show what’s happening right now.';
+  let lab = '🎀 Daily routine', ic = '🌸', ttl = 'Plan your day', sub = 'Add your routines and see what’s happening right now.';
   if (S.routine.length && !total) { lab = WKF[S.rp]; ic = '🌿'; ttl = 'Nothing planned'; sub = 'This day is free. Add a routine if you like.'; }
   else if (total && !st.isToday) { lab = WKF[S.rp]; ic = '📅'; ttl = total + ' routine' + (total > 1 ? 's' : ''); sub = 'Tap ↩ Today to see what’s on right now.'; }
   else if (st.cur) { lab = '🎀 Right now'; ic = st.cur.ic || '🌸'; ttl = st.cur.n; sub = 'until ' + t12(minStr(st.cur._e)) + ' · ' + durTxt(st.cur._e - st.now) + ' left'; }
   else if (st.next) { lab = '✨ Up next'; ic = st.next.ic || '🌸'; ttl = st.next.n; sub = 'at ' + t12(st.next.s) + ' · in ' + durTxt(st.next._s - st.now); }
   else if (total) { lab = '🌙 Today'; ic = '🌙'; ttl = 'All done for today'; sub = 'Rest well, you did great ✨'; }
-  $('#rthero').innerHTML = `<h3><span>${lab}</span><span>${total ? dn + ' / ' + total + ' done' : ''}</span></h3>
-    <div class="rt-big"><div class="rt-bic">${esc(ic)}</div><div class="nm"><b>${esc(ttl)}</b><small>${esc(sub)}</small></div></div>
-    ${total ? `<div class="m-bar" style="margin-top:12px"><i style="width:${Math.round(dn / total * 100)}%;background:var(--btn-grad)"></i></div>` : ''}`;
+  if ($('#rthero')) {
+    $('#rthero').innerHTML = `<h3><span>${lab}</span><span>${total ? dn + ' / ' + total + ' done' : ''}</span></h3>
+      <div class="rt-big"><div class="rt-bic">${esc(ic)}</div><div class="nm"><b>${esc(ttl)}</b><small>${esc(sub)}</small></div></div>
+      ${total ? `<div class="m-bar" style="margin-top:12px"><i style="width:${Math.round(dn / total * 100)}%;background:linear-gradient(90deg,var(--ac2),var(--ok))"></i></div>` : ''}`;
+  }
 
   const row = r => {
     const isDone = done.includes(r.id), isCur = !!(st.cur && st.cur.id === r.id), past = st.isToday && r._e <= st.now;
@@ -2898,22 +3097,23 @@ function renderRoutine() {
       <div class="rt-body">
         ${isCur ? '<span class="rt-flag">🎀 Now</span>' : ''}
         <span class="rt-ic">${esc(r.ic || '🌸')}</span>
-        <div class="nm" data-a="rtEdit" data-id="${r.id}"><span class="${isDone ? 'fin' : ''}">${esc(r.n)}</span>${parts.length ? `<small>${esc(parts.join(' · '))}</small>` : ''}${isCur ? `<div class="rt-prog"><i style="width:${pct}%"></i></div>` : ''}</div>
+        <div class="nm" data-a="rtEdit" data-id="${r.id}"><span class="${isDone ? 'fin' : ''}">${esc(r.n)}</span>${r.note ? `<small class="tp">${esc(r.note)}</small>` : ''}${parts.length ? `<small>${esc(parts.join(' · '))}</small>` : ''}${isCur ? `<div class="rt-prog"><i style="width:${pct}%"></i></div>` : ''}</div>
         <button class="chk ${isDone ? 'on' : ''}" data-a="rtChk" data-id="${r.id}" aria-label="Mark done">${isDone ? '✓' : ''}</button>
+        <button class="x" data-a="rtDelRow" data-id="${r.id}" aria-label="Remove routine" style="margin-left:0">✕</button>
       </div>
     </div>`;
   };
 
   let html = '';
   if (!S.routine.length) {
-    html = `<div class="card rt-empty"><span class="big">🌷</span><b>No routines yet</b>
-      <p class="hint" style="margin:6px 0 14px">Add things like wake-up, workout, meals, study or bedtime.</p>
-      <button type="button" class="add alt" data-a="rtSeed" style="width:100%;margin:0">✨ Add a starter routine</button></div>`;
+    html = `<div class="card rt-empty"><span class="big">🌷</span><b>Your day is a blank canvas 🌷</b>
+      <p class="hint" style="margin:6px 0 14px">Build your routine from scratch with your own times, icons, notes, and repeat days!</p>
+      <button type="button" class="add" data-a="rtAdd" style="width:100%;margin:0">＋ Add routine from scratch ✨</button></div>`;
   } else {
-    if (total) html += `<div class="rt-tl">${L.map(row).join('')}</div><p class="hint" style="text-align:center;margin:0 16px 14px">Tap a routine to edit it · tick ✓ when done</p>`;
+    if (total) html += `<div class="rt-tl">${L.map(row).join('')}</div><p class="hint" style="text-align:center;margin:0 16px 14px">Tap a routine to edit · tick ✓ when done · tap ✕ to remove</p>`;
     html += `<button class="add" data-a="rtAdd">＋ Add routine ✨</button>`;
   }
-  $('#rtlist').innerHTML = html;
+  if ($('#rtlist')) $('#rtlist').innerHTML = html;
 }
 
 function flyBuddy(from, to, ms, done) {
@@ -2980,98 +3180,144 @@ setInterval(() => { if (!RTBUSY && !document.hidden) renderRoutine(); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !RTBUSY) renderRoutine(); });
 
 SH.rt = {
-  t: 'New routine ✨',
+  t: 'Create routine from scratch ✨',
   customHtml: () => {
     const r = activeRt != null ? S.routine.find(x => String(x.id) === String(activeRt)) : null;
+    const customIc = r && r.ic && !RT_EMO.includes(r.ic) ? r.ic : '';
+    const isWkd = rtDays.length === 5 && rtDays.join() === '0,1,2,3,4';
+    const isWke = rtDays.length === 2 && rtDays.join() === '5,6';
     return `<label>Routine name<input id="rt_n" placeholder="e.g. Morning stretch" maxlength="40" value="${r ? esc(r.n) : ''}"></label>
+      <label>Note / description (optional)<input id="rt_note" placeholder="e.g. 10 min yoga + warm lemon water" maxlength="80" value="${r && r.note ? esc(r.note) : ''}"></label>
       <div class="form-grid" style="grid-template-columns:1fr 1fr">
         <label>Starts<input id="rt_s" type="time" value="${r ? esc(r.s) : ''}"></label>
         <label>Ends (optional)<input id="rt_e" type="time" value="${r && r.e ? esc(r.e) : ''}"></label>
       </div>
-      <div class="swp-l">Icon</div>
-      <div class="chips" id="rt_emo">${RT_EMO.map(e => `<button type="button" class="chip ${e === rtEmo ? 'sel' : ''}" data-a="rtEmo" data-v="${e}" style="font-size:18px;padding:5px 9px">${e}</button>`).join('')}</div>
+      <div class="swp-l">Icon (pick one or type any emoji)</div>
+      <div class="chips" id="rt_emo">${RT_EMO.map(e => `<button type="button" class="chip ${e === rtEmo && !customIc ? 'sel' : ''}" data-a="rtEmo" data-v="${e}" style="font-size:18px;padding:5px 9px">${e}</button>`).join('')}</div>
+      <label>Custom emoji (optional)<input id="rt_cemo" placeholder="e.g. 🎀 or 🍓" maxlength="4" value="${esc(customIc)}"></label>
       <div class="swp-l">Repeat</div>
       <div class="chips" id="rt_days">
         <button type="button" class="chip ${rtDays.length === 7 ? 'sel' : ''}" id="rt_all" data-a="rtAll">Every day</button>
+        <button type="button" class="chip ${isWkd ? 'sel' : ''}" id="rt_wkd" data-a="rtWkd">Weekdays</button>
+        <button type="button" class="chip ${isWke ? 'sel' : ''}" id="rt_wke" data-a="rtWke">Weekends</button>
         ${WK.map((w, i) => `<button type="button" class="chip ${rtDays.includes(i) ? 'sel' : ''}" data-a="rtDayChip" data-i="${i}">${w}</button>`).join('')}
       </div>
       ${r ? '<button type="button" class="chip" style="width:100%;padding:10px;margin-bottom:12px;color:#e0457b" data-a="rtDel">🗑 Delete routine</button>' : ''}`;
   },
   ok: () => {
-    const n = $('#rt_n').value.trim(), s = $('#rt_s').value, e = $('#rt_e').value;
+    const n = $('#rt_n').value.trim(), note = $('#rt_note').value.trim(), s = $('#rt_s').value, e = $('#rt_e').value;
+    const cemo = $('#rt_cemo').value.trim();
     if (!n) { showToast('Give your routine a name'); return false; }
     if (!s) { showToast('Pick a start time'); return false; }
     if (e && toMin(e) <= toMin(s)) { showToast('End time must be after the start'); return false; }
     if (!rtDays.length) { showToast('Pick at least one day'); return false; }
-    const obj = { n: n.slice(0, 40), ic: rtEmo, s, e: e || '', d: [...rtDays].sort((a, b) => a - b) };
+    const obj = { n: n.slice(0, 40), note: note.slice(0, 80), ic: cemo || rtEmo, s, e: e || '', d: [...rtDays].sort((a, b) => a - b) };
     const r = activeRt != null ? S.routine.find(x => String(x.id) === String(activeRt)) : null;
     if (r) Object.assign(r, obj); else S.routine.push({ id: Date.now(), ...obj });
     showToast(r ? 'Routine updated 🌸' : 'Routine added ✨');
   }
 };
 
-/* ---------- Skincare ---------- */
+/* ---------- Skincare (Morning, Night & Weekly Care) ---------- */
 const SK_EMO = ['🧼', '💧', '🧴', '☀️', '🧪', '🫧', '🎭', '👁️', '💋', '🌸', '🌙', '✨'];
 let activeSk = null, skEmo = '🧴', skWhen = 'am', skDays = [0, 1, 2, 3, 4, 5, 6];
-const skOk = r => r && r.id != null && typeof r.n === 'string' && Array.isArray(r.d) && (r.t === 'am' || r.t === 'pm');
+const skOk = r => r && r.id != null && typeof r.n === 'string' && Array.isArray(r.d) && (r.t === 'am' || r.t === 'pm' || r.t === 'wk');
 const skKey = day => isoWeekKey() + '-' + day;
-const skFor = day => S.skin.filter(r => skOk(r) && r.d.includes(day));
+const skWkKey = () => isoWeekKey() + '-wk';
+const skFor = day => S.skin.filter(r => skOk(r) && (r.t === 'am' || r.t === 'pm') && r.d.includes(day));
+const skWeekly = () => S.skin.filter(r => skOk(r) && r.t === 'wk');
+
 function renderSkin() {
   const td = wd(), L = skFor(td), done = S.skdone[skKey(td)] || [];
   const dn = L.filter(r => done.includes(r.id)).length, total = L.length;
+  const wkL = skWeekly(), wkDone = S.skdone[skWkKey()] || [];
+  const wkDn = wkL.filter(r => wkDone.includes(r.id)).length, wkTot = wkL.length;
   const pct = total ? Math.round(dn / total * 100) : 0;
-  const msg = !total ? 'No steps today. Add one below.' : dn === total ? 'Glowing! All done for today ✨' : dn ? 'Looking good, keep going 💖' : 'Time to pamper your skin 🌸';
+  const msg = !total ? 'No daily steps today. Add one below!' : dn === total ? 'Glowing! All done for today ✨' : dn ? 'Looking good, keep going 💖' : 'Time to pamper your skin 🌸';
+  const subTxt = WKF[td] + (wkTot ? ` · Weekly ${wkDn}/${wkTot} 🌸` : '');
   $('#skhero').innerHTML = `<h3><span>✨ Skincare today</span><span>${total ? dn + ' / ' + total + ' done' : ''}</span></h3>
-    <div class="rt-big"><div class="rt-bic">${dn === total && total ? '✨' : '🧴'}</div><div class="nm"><b>${esc(msg)}</b><small>${esc(WKF[td])}</small></div></div>
-    ${total ? `<div class="m-bar" style="margin-top:12px"><i style="width:${pct}%;background:var(--btn-grad)"></i></div>` : ''}`;
-  const rows = r => {
+    <div class="rt-big"><div class="rt-bic">${dn === total && total ? '✨' : '🧴'}</div><div class="nm"><b>${esc(msg)}</b><small>${esc(subTxt)}</small></div></div>
+    ${total ? `<div class="m-bar" style="margin-top:12px"><i style="width:${pct}%;background:linear-gradient(90deg,var(--ac2),var(--ok))"></i></div>` : ''}`;
+
+  const rows = (r, showChk = true) => {
     const on = done.includes(r.id), dl = rtDayLbl(r.d);
+    const whenLbl = !showChk ? (r.t === 'am' ? '☀️ Morning' : '🌙 Night') : '';
+    const sub = [whenLbl, dl].filter(Boolean).join(' · ');
     return `<div class="row"><span class="rt-ic">${esc(r.ic || '🧴')}</span>
-      <div class="nm" data-a="skEdit" data-id="${r.id}" style="cursor:pointer"><span class="${on ? 'fin' : ''}" style="font-weight:700">${esc(r.n)}</span>${dl ? `<small>${esc(dl)}</small>` : ''}</div>
-      <button class="chk ${on ? 'on' : ''}" data-a="skChk" data-id="${r.id}" aria-label="Mark done">${on ? '✓' : ''}</button></div>`;
+      <div class="nm" data-a="skEdit" data-id="${r.id}" style="cursor:pointer"><span class="${showChk && on ? 'fin' : ''}" style="font-weight:700">${esc(r.n)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>
+      ${showChk ? `<button class="chk ${on ? 'on' : ''}" data-a="skChk" data-id="${r.id}" aria-label="Mark done">${on ? '✓' : ''}</button>` : ''}
+      <button class="x" data-a="skDelRow" data-id="${r.id}" aria-label="Remove skincare step" style="margin-left:0">✕</button></div>`;
   };
   const card = (t, title) => {
     const l = L.filter(r => r.t === t);
-    return `<h3><span>${title}</span><span>${l.filter(r => done.includes(r.id)).length} / ${l.length}</span></h3>` + (l.length ? l.map(rows).join('') : '<p class="hint">Nothing today.</p>');
+    return `<h3><span>${title}</span><span>${l.filter(r => done.includes(r.id)).length} / ${l.length}</span></h3>` + (l.length ? l.map(r => rows(r, true)).join('') : '<p class="hint">Nothing scheduled today.</p>');
   };
   $('#skam').innerHTML = card('am', '☀️ Morning Glow');
   $('#skpm').innerHTML = card('pm', '🌙 Night Care');
+
+  /* Weekly Skincare Treatments Card */
+  const wkRows = wkL.map(r => {
+    const on = wkDone.includes(r.id), dl = rtDayLbl(r.d);
+    const pref = dl ? 'Preferred: ' + dl : 'Any day this week';
+    return `<div class="row"><span class="rt-ic">${esc(r.ic || '🎭')}</span>
+      <div class="nm" data-a="skEdit" data-id="${r.id}" style="cursor:pointer"><span class="${on ? 'fin' : ''}" style="font-weight:700">${esc(r.n)}</span><small>${esc(pref)}</small></div>
+      <button class="chk ${on ? 'on' : ''}" data-a="skWkChk" data-id="${r.id}" aria-label="Mark weekly step done">${on ? '✓' : ''}</button>
+      <button class="x" data-a="skDelRow" data-id="${r.id}" aria-label="Remove skincare step" style="margin-left:0">✕</button></div>`;
+  }).join('');
+  $('#skweekly').innerHTML = `<h3><span>🌸 Weekly Care</span><span style="display:flex;align-items:center;gap:6px">${wkTot ? wkDn + ' / ' + wkTot : ''}<button type="button" class="note-pill has" data-a="skAddWk" style="height:25px;padding:0 9px;font-size:11px">＋ Add</button></span></h3>` +
+    (wkTot ? `<div class="m-bar" style="margin:4px 0 6px"><i style="width:${Math.round(wkDn / wkTot * 100)}%;background:linear-gradient(90deg,#6cd9bc,var(--ac))"></i></div>` + wkRows
+      : '<p class="hint">Add weekly pamper steps like face masks, exfoliation, or lip scrubs ✨</p>');
+
+  const other = S.skin.filter(r => skOk(r) && (r.t === 'am' || r.t === 'pm') && !r.d.includes(td));
+  const othEl = $('#skother');
+  if (other.length) {
+    othEl.style.display = 'block';
+    othEl.innerHTML = `<h3><span>📅 Other days</span><span>${other.length}</span></h3>` + other.map(r => rows(r, false)).join('');
+  } else {
+    othEl.style.display = 'none';
+    othEl.innerHTML = '';
+  }
+
   $('#skwk').innerHTML = `<h3><span>💖 This week</span></h3><div class="wk-grid">${Array.from({ length: 7 }, (_, i) => {
     const l = skFor(i), dd = S.skdone[skKey(i)] || [], ok = l.length && l.every(r => dd.includes(r.id));
     return `<div class="wk-cell" style="${i === td ? 'outline:2px solid var(--ac);outline-offset:-2px' : ''}">${WK[i]}<span style="font-size:15px">${ok ? '💖' : l.length ? '·' : '–'}</span></div>`;
   }).join('')}</div>`;
 }
+
 SH.sk = {
   t: 'New skincare step 🌸',
   customHtml: () => {
     const r = activeSk != null ? S.skin.find(x => String(x.id) === String(activeSk)) : null;
-    return `<label>Step name<input id="sk_n" placeholder="e.g. Vitamin C serum" maxlength="40" value="${r ? esc(r.n) : ''}"></label>
+    const customIc = r && r.ic && !SK_EMO.includes(r.ic) ? r.ic : '';
+    const isWk = skWhen === 'wk';
+    return `<label>Step name<input id="sk_n" placeholder="${isWk ? 'e.g. Clay face mask or Exfoliation' : 'e.g. Vitamin C serum'}" maxlength="40" value="${r ? esc(r.n) : ''}"></label>
       <div class="swp-l">When</div>
       <div class="chips" id="sk_when">
         <button type="button" class="chip ${skWhen === 'am' ? 'sel' : ''}" data-a="skWhen" data-v="am">☀️ Morning</button>
         <button type="button" class="chip ${skWhen === 'pm' ? 'sel' : ''}" data-a="skWhen" data-v="pm">🌙 Night</button>
+        <button type="button" class="chip ${skWhen === 'wk' ? 'sel' : ''}" data-a="skWhen" data-v="wk">🌸 Weekly</button>
       </div>
-      <div class="swp-l">Icon</div>
-      <div class="chips" id="sk_emo">${SK_EMO.map(e => `<button type="button" class="chip ${e === skEmo ? 'sel' : ''}" data-a="skEmo" data-v="${e}" style="font-size:18px;padding:5px 9px">${e}</button>`).join('')}</div>
-      <div class="swp-l">Repeat</div>
+      <div class="swp-l">Icon (pick one or type any emoji)</div>
+      <div class="chips" id="sk_emo">${SK_EMO.map(e => `<button type="button" class="chip ${e === skEmo && !customIc ? 'sel' : ''}" data-a="skEmo" data-v="${e}" style="font-size:18px;padding:5px 9px">${e}</button>`).join('')}</div>
+      <label>Custom emoji (optional)<input id="sk_cemo" placeholder="e.g. 🎀 or 🍓" maxlength="4" value="${esc(customIc)}"></label>
+      <div class="swp-l" id="sk_rep_lbl">${isWk ? 'Preferred day (optional)' : 'Repeat'}</div>
       <div class="chips" id="sk_days">
-        <button type="button" class="chip ${skDays.length === 7 ? 'sel' : ''}" id="sk_all" data-a="skAll">Every day</button>
+        <button type="button" class="chip ${skDays.length === 7 ? 'sel' : ''}" id="sk_all" data-a="skAll">${isWk ? 'Any day' : 'Every day'}</button>
         ${WK.map((w, i) => `<button type="button" class="chip ${skDays.includes(i) ? 'sel' : ''}" data-a="skDayChip" data-i="${i}">${w}</button>`).join('')}
       </div>
       ${r ? '<button type="button" class="chip" style="width:100%;padding:10px;margin-bottom:12px;color:#e0457b" data-a="skDel">🗑 Delete step</button>' : ''}`;
   },
   ok: () => {
-    const n = $('#sk_n').value.trim();
+    const n = $('#sk_n').value.trim(), cemo = $('#sk_cemo').value.trim();
     if (!n) { showToast('Give this step a name'); return false; }
     if (!skDays.length) { showToast('Pick at least one day'); return false; }
-    const obj = { n: n.slice(0, 40), ic: skEmo, t: skWhen, d: [...skDays].sort((a, b) => a - b) };
+    const obj = { n: n.slice(0, 40), ic: cemo || skEmo, t: skWhen, d: [...skDays].sort((a, b) => a - b) };
     const r = activeSk != null ? S.skin.find(x => String(x.id) === String(activeSk)) : null;
     if (r) Object.assign(r, obj); else S.skin.push({ id: Date.now(), ...obj });
     showToast(r ? 'Step updated 🌸' : 'Step added ✨');
   }
 };
 
-/* ---------- Sheet Open / Close / Drag ---------- */
 function openSheet(m) {
   cfg = SH[m];
   $('#st').textContent = cfg.t;
@@ -3113,7 +3359,6 @@ addEventListener('keydown', e => {
   if (e.key === 'Escape') { closeVid(); closeCfm(); if (isOpen) closeSheet(); }
   if (e.key === 'Enter' && isOpen && document.activeElement && document.activeElement.tagName === 'INPUT') $('#sv').click();
 });
-
 grab.addEventListener('pointerdown', e => {
   SS.stop();
   sd = { id: e.pointerId, y: e.clientY, s: SS.x, l: 0 };
@@ -3176,7 +3421,6 @@ document.addEventListener('click', e => {
     if (found) showToast(found[1]);
     return;
   }
-  if (a === 'rtNow') { jumpNow(false); return; }
   if (a === 'nutDay' || a === 'nutMeal') {
     activeNut = a === 'nutDay' ? -1 : i;
     SH.nut.t = a === 'nutDay' ? WK[S.mp] + ' · nutrition 🍓' : SLOTN[i] + ' · ' + f1(slotNut(S.mp, i).kcal, 0) + ' kcal';
@@ -3202,6 +3446,7 @@ document.addEventListener('click', e => {
     return;
   }
   if (a === 'skAdd') { activeSk = null; skEmo = '🧴'; skWhen = 'am'; skDays = [0, 1, 2, 3, 4, 5, 6]; SH.sk.t = 'New skincare step 🌸'; return openSheet('sk'); }
+  if (a === 'skAddWk') { activeSk = null; skEmo = '🎭'; skWhen = 'wk'; skDays = [0, 1, 2, 3, 4, 5, 6]; SH.sk.t = 'New weekly skincare 🌸'; return openSheet('sk'); }
   if (a === 'skEdit') {
     const r = S.skin.find(x => String(x.id) === b.dataset.id);
     if (!r) return;
@@ -3217,8 +3462,25 @@ document.addEventListener('click', e => {
     save(); renderSkin();
     return;
   }
-  if (a === 'skWhen') { skWhen = b.dataset.v; document.querySelectorAll('#sk_when .chip').forEach(x => x.classList.toggle('sel', x === b)); return; }
-  if (a === 'skEmo') { skEmo = b.dataset.v; document.querySelectorAll('#sk_emo .chip').forEach(x => x.classList.toggle('sel', x === b)); return; }
+  if (a === 'skWkChk') {
+    const id = +b.dataset.id, k = skWkKey(), L = S.skdone[k] = S.skdone[k] || [], ix = L.indexOf(id);
+    if (ix >= 0) L.splice(ix, 1); else {
+      L.push(id); showToast('Weekly glow up ✨💖');
+      const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2);
+    }
+    save(); renderSkin();
+    return;
+  }
+  if (a === 'skWhen') {
+    skWhen = b.dataset.v;
+    document.querySelectorAll('#sk_when .chip').forEach(x => x.classList.toggle('sel', x === b));
+    const isWk = skWhen === 'wk';
+    if ($('#sk_rep_lbl')) $('#sk_rep_lbl').textContent = isWk ? 'Preferred day (optional)' : 'Repeat';
+    if ($('#sk_all')) $('#sk_all').textContent = isWk ? 'Any day' : 'Every day';
+    if ($('#sk_n')) $('#sk_n').placeholder = isWk ? 'e.g. Clay face mask or Exfoliation' : 'e.g. Vitamin C serum';
+    return;
+  }
+  if (a === 'skEmo') { skEmo = b.dataset.v; if ($('#sk_cemo')) $('#sk_cemo').value = ''; document.querySelectorAll('#sk_emo .chip').forEach(x => x.classList.toggle('sel', x === b)); return; }
   if (a === 'skDayChip') {
     const ix = skDays.indexOf(i);
     if (ix >= 0) skDays.splice(ix, 1); else skDays.push(i);
@@ -3235,7 +3497,16 @@ document.addEventListener('click', e => {
     });
     return;
   }
-  if (a === 'rtAdd') { activeRt = null; rtEmo = '🌸'; rtDays = [0, 1, 2, 3, 4, 5, 6]; SH.rt.t = 'New routine ✨'; return openSheet('rt'); }
+  if (a === 'skDelRow') {
+    const delId = b.dataset.id;
+    askConfirm('Remove this skincare step?', () => {
+      S.skin = S.skin.filter(x => String(x.id) !== String(delId));
+      Object.keys(S.skdone).forEach(k => { S.skdone[k] = (S.skdone[k] || []).filter(x => String(x) !== String(delId)); });
+      save(); renderSkin(); showToast('Step removed 🗑️');
+    });
+    return;
+  }
+  if (a === 'rtAdd') { activeRt = null; rtEmo = '🌸'; rtDays = [0, 1, 2, 3, 4, 5, 6]; SH.rt.t = 'Create routine from scratch ✨'; return openSheet('rt'); }
   if (a === 'rtEdit') {
     const r = S.routine.find(x => String(x.id) === b.dataset.id);
     if (!r) return;
@@ -3254,29 +3525,55 @@ document.addEventListener('click', e => {
     save(); renderRoutine();
     return;
   }
-  if (a === 'rtSeed') {
-    const all = [0, 1, 2, 3, 4, 5, 6], t0 = Date.now();
-    [['🌅', 'Wake up & water', '05:30', ''], ['☕', 'Pre-workout snack', '06:00', '06:30'], ['💪', 'Workout', '06:30', '07:30'],
-     ['🥣', 'Breakfast', '08:30', '09:30'], ['🍛', 'Lunch', '13:00', '14:00'], ['🍎', 'Evening snack', '16:30', '17:30'],
-     ['🌙', 'Dinner', '19:30', '20:30'], ['😴', 'Wind down & sleep', '22:30', '']
-    ].forEach((x, j) => S.routine.push({ id: t0 + j, ic: x[0], n: x[1], s: x[2], e: x[3], d: all.slice() }));
-    save(); renderRoutine(); showToast('Starter routine added ✨');
-    return;
-  }
-  if (a === 'rtEmo') { rtEmo = b.dataset.v; document.querySelectorAll('#rt_emo .chip').forEach(x => x.classList.toggle('sel', x === b)); return; }
+  if (a === 'rtEmo') { rtEmo = b.dataset.v; if ($('#rt_cemo')) $('#rt_cemo').value = ''; document.querySelectorAll('#rt_emo .chip').forEach(x => x.classList.toggle('sel', x === b)); return; }
   if (a === 'rtDayChip') {
     const ix = rtDays.indexOf(i);
     if (ix >= 0) rtDays.splice(ix, 1); else rtDays.push(i);
     b.classList.toggle('sel', ix < 0);
+    const s = [...rtDays].sort((x, y) => x - y).join();
     $('#rt_all').classList.toggle('sel', rtDays.length === 7);
+    if ($('#rt_wkd')) $('#rt_wkd').classList.toggle('sel', s === '0,1,2,3,4');
+    if ($('#rt_wke')) $('#rt_wke').classList.toggle('sel', s === '5,6');
     return;
   }
-  if (a === 'rtAll') { rtDays = [0, 1, 2, 3, 4, 5, 6]; document.querySelectorAll('#rt_days .chip').forEach(x => x.classList.add('sel')); return; }
+  if (a === 'rtAll') {
+    rtDays = [0, 1, 2, 3, 4, 5, 6];
+    document.querySelectorAll('#rt_days .chip[data-i]').forEach(x => x.classList.add('sel'));
+    $('#rt_all').classList.add('sel');
+    if ($('#rt_wkd')) $('#rt_wkd').classList.remove('sel');
+    if ($('#rt_wke')) $('#rt_wke').classList.remove('sel');
+    return;
+  }
+  if (a === 'rtWkd') {
+    rtDays = [0, 1, 2, 3, 4];
+    document.querySelectorAll('#rt_days .chip[data-i]').forEach(x => x.classList.toggle('sel', +x.dataset.i < 5));
+    $('#rt_all').classList.remove('sel');
+    $('#rt_wkd').classList.add('sel');
+    $('#rt_wke').classList.remove('sel');
+    return;
+  }
+  if (a === 'rtWke') {
+    rtDays = [5, 6];
+    document.querySelectorAll('#rt_days .chip[data-i]').forEach(x => x.classList.toggle('sel', +x.dataset.i >= 5));
+    $('#rt_all').classList.remove('sel');
+    $('#rt_wkd').classList.remove('sel');
+    $('#rt_wke').classList.add('sel');
+    return;
+  }
   if (a === 'rtDel') {
     askConfirm('Delete this routine?', () => {
       S.routine = S.routine.filter(x => String(x.id) !== String(activeRt));
       Object.keys(S.rdone).forEach(k => { S.rdone[k] = (S.rdone[k] || []).filter(x => String(x) !== String(activeRt)); });
       save(); renderRoutine(); closeSheet(); showToast('Routine deleted');
+    });
+    return;
+  }
+  if (a === 'rtDelRow') {
+    const delId = b.dataset.id;
+    askConfirm('Remove this routine?', () => {
+      S.routine = S.routine.filter(x => String(x.id) !== String(delId));
+      Object.keys(S.rdone).forEach(k => { S.rdone[k] = (S.rdone[k] || []).filter(x => String(x) !== String(delId)); });
+      save(); renderRoutine(); showToast('Routine removed 🗑️');
     });
     return;
   }
@@ -3315,17 +3612,10 @@ document.addEventListener('click', e => {
     });
     return;
   }
-  if (a === 'thm') {
-    const curT = document.documentElement.getAttribute('data-theme') ||
-      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    S.theme = curT === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', S.theme);
-    syncThemeIcon();
-    save();
-    return;
-  }
   if (a === 'td') {
-    if (cur === 2) S.pd = wd(); else if (cur === 3) S.mp = wd();
+    if (cur === 0) S.rp = wd();
+    else if (cur === 2) S.pd = wd();
+    else if (cur === 3) S.mp = wd();
     save(); render();
     return;
   }
@@ -3448,9 +3738,9 @@ document.addEventListener('click', e => {
   render();
 });
 
-/* Squishy press feedback */
+/* Squishy Press Feedback */
 document.addEventListener('pointerdown', e => {
-  const b = e.target.closest('.add,.chk,.x,.seg button,.days button,.sets button,.tmr-btn,.wat-btn,.chip,.thm-btn,.pill-btn,.rw,.cir-btn,.note-pill,.swap-btn,.swp-o,.groc-item,.rt-addbtn,.now-btn,.mascot-wrap,.vid-card button,.cfm-btns button');
+  const b = e.target.closest('.add,.chk,.x,.seg button,.days button,.sets button,.tmr-btn,.wat-btn,.chip,.thm-btn,.pill-btn,.rw,.cir-btn,.note-pill,.swap-btn,.swp-o,.groc-item,.rt-addbtn,.mascot-wrap,.vid-card button,.cfm-btns button');
   if (!b) return;
   b.classList.add('pd');
   const u = () => { b.classList.remove('pd'); removeEventListener('pointerup', u); removeEventListener('pointercancel', u); };
@@ -3500,8 +3790,6 @@ document.addEventListener('change', async e => {
     S = data;
     initOrMigrate();
     applyPalette(S.palette);
-    if (S.theme) document.documentElement.setAttribute('data-theme', S.theme);
-    syncThemeIcon();
     save(); render(); closeSheet();
     showToast('Backup restored 🎉');
   });
@@ -3515,7 +3803,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   const card = $('#inst-card'), btn = $('#inst');
   let deferred = null;
-  if (standalone) return;
+  if (standalone || !card || !btn) return;
   if (/iphone|ipad|ipod/i.test(navigator.userAgent)) { card.style.display = 'block'; $('#inst-ios').style.display = 'block'; }
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; card.style.display = 'block'; btn.style.display = 'block'; });
   btn.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; btn.style.display = 'none'; card.style.display = 'none'; });
