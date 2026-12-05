@@ -1702,6 +1702,34 @@ select option {
 .cl-in { overflow: hidden; min-height: 0; opacity: 1; transition: opacity .3s; }
 .card.shut .cl-wrap { grid-template-rows: 0fr; padding-top: 0; }
 .card.shut .cl-in { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .4s; }
+.wl { position: relative; display: flex; justify-content: center; align-items: center; gap: 4px; height: 96px; margin: 2px 0 8px; }
+.wl::before { content: ''; position: absolute; left: 8%; right: 8%; top: 32px; height: 32px; border-radius: 12px; background: rgba(255, 92, 147, .12); pointer-events: none; }
+.wl-col { position: relative; width: 70px; height: 96px; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; text-align: center; -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); outline: none; touch-action: pan-y; }
+.wl-col.w2 { width: 150px; }
+.wl-col::-webkit-scrollbar { display: none; }
+.wl-col::before, .wl-col::after { content: ''; display: block; height: 32px; }
+.wl-i { height: 32px; scroll-snap-align: center; font: 600 17px/32px 'Fredoka', system-ui, sans-serif; color: var(--mu); opacity: .6; transition: transform .2s, color .2s, opacity .2s; }
+.wl-i.on { color: var(--ac); opacity: 1; transform: scale(1.15); }
+.wl b { color: var(--mu); font-size: 13px; min-width: 14px; }
+.wl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; align-items: end; }
+.wl-cell { min-width: 0; }
+.wl-cell > span { display: block; text-align: center; font-size: 12px; font-weight: 600; color: var(--mu); }
+.wl-cell small { font-weight: 500; opacity: .85; }
+.wl-cell .wl-col { flex: 1; width: auto; }
+.bmi { padding: 4px 2px 2px; }
+.bmi-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+.bmi-top b { font: 700 26px 'Fredoka', system-ui, sans-serif; color: var(--ac); }
+.bmi-top span { font-size: 13px; font-weight: 600; color: var(--mu); }
+.bmi-bar { position: relative; display: flex; height: 12px; border-radius: 99px; }
+.bmi-bar i { display: block; height: 100%; }
+.bmi-bar i:first-child { border-radius: 99px 0 0 99px; }
+.bmi-bar i:nth-child(4) { border-radius: 0 99px 99px 0; }
+.bmi-bar em { position: absolute; top: -4px; left: 0; width: 6px; height: 20px; margin-left: -3px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 2px var(--ac), 0 2px 6px rgba(0, 0, 0, .2); opacity: 0; transition: left .25s cubic-bezier(.3, 1.4, .5, 1), opacity .2s; }
+.bmi-ticks { position: relative; height: 16px; margin-top: 5px; font-size: 11px; color: var(--mu); }
+.bmi-ticks span { position: absolute; transform: translateX(-50%); }
+.bmi-g { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--mu); }
+.bmi-g b { color: var(--ok); }
+.bmi-n { font-size: 11.5px; color: var(--mu); margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -2173,6 +2201,10 @@ function sanitizeData(d) {
 }
 function initOrMigrate() {
   sanitizeData(S);
+  if (S.measU !== 'in') {
+    S.meas.forEach(x => ['waist', 'hips', 'chest', 'thigh', 'arm'].forEach(k => { if (typeof x[k] === 'number') x[k] = Math.round(x[k] / 2.54 * 10) / 10; }));
+    S.measU = 'in';
+  }
   const curWk = isoWeekKey(), curDay = new Date().toDateString(), todayIdx = wd();
   S.goal = S.goal === 1800 && S.v !== 4 ? 0 : (S.goal || 0);
   S.done = S.done || {};
@@ -2831,7 +2863,7 @@ function renderMeas() {
   el.innerHTML = BM.map(([k, l]) => {
     const list = arr.filter(x => has(x, k)), v = list.length ? list[list.length - 1][k] : null;
     const dd = list.length > 1 ? v - list[0][k] : null;
-    return `<div class="nt"><small>${l}</small><b>${v != null ? v : '--'}</b><em>${dd != null ? (dd > 0 ? '+' : '') + dd.toFixed(1) + ' cm' : 'cm'}</em></div>`;
+    return `<div class="nt"><small>${l}</small><b>${v != null ? v : '--'}</b><em>${dd != null ? (dd > 0 ? '+' : '') + dd.toFixed(1) + ' in' : 'in'}</em></div>`;
   }).join('');
   $('#bm-list').innerHTML = [...arr].reverse().map(x => `<div class="row"><div class="nm"><span>${new Date(x.d + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</span><small>${BM.filter(([k]) => has(x, k)).map(([k, l]) => l + ' ' + x[k]).join(' · ')}</small></div><button class="x" data-a="bmdel" data-d="${x.d}" aria-label="Delete measurements">✕</button></div>`).join('');
 }
@@ -2841,6 +2873,8 @@ function applyCl() {
     const h = c.querySelector('.cl-hd'); if (h) h.setAttribute('aria-expanded', String(!shut));
   });
 }
+function gwRange(cm) { const m = cm / 100; return [Math.ceil(18.5 * m * m), Math.floor(24.9 * m * m)]; }
+function ftIn(cm) { const t = Math.round(cm / 2.54); return Math.floor(t / 12) + '′' + (t % 12) + '″'; }
 function renderProfile() {
   if (!$('#prof')) return;
   renderMeas(); applyCl();
@@ -2848,7 +2882,7 @@ function renderProfile() {
   const last = wts[wts.length - 1], first = wts[0];
   const tile = (l, v, u) => `<div class="nt"><small>${l}</small><b>${v}</b><em>${u || '&nbsp;'}</em></div>`;
   const bmi = pr.h && last ? last.w / Math.pow(pr.h / 100, 2) : null;
-  const toGoal = pr.goal && last ? last.w - pr.goal : null;
+  const gr = pr.h ? gwRange(pr.h) : null;
   $('#prof').innerHTML = `
     <div class="prof-hd">
       <div class="prof-av"><svg width="46" height="46"><use href="#blushy-mascot"/></svg></div>
@@ -2857,8 +2891,8 @@ function renderProfile() {
         <span class="club-pill">🎀 Blushy Club Member</span>
       </div>
     </div>
-    <div class="nt-g" style="margin-bottom:6px">${tile('Height', pr.h || '--', 'cm')}${tile('Weight', last ? last.w : '--', 'kg')}${tile('BMI', bmi ? bmi.toFixed(1) : '--', '')}${tile('Goal', pr.goal || '--', 'kg')}</div>
-    ${toGoal != null ? `<p class="nt-note" style="margin:6px 0 0">${Math.abs(toGoal) < 0.05 ? 'You’re at your goal weight 🎉' : f1(Math.abs(toGoal), 1) + ' kg ' + (toGoal > 0 ? 'above' : 'below') + ' your goal weight'}</p>` : ''}`;
+    <div class="nt-g" style="margin-bottom:6px">${tile('Height', pr.h ? ftIn(pr.h) : '--', '')}${tile('Weight', last ? last.w : '--', 'kg')}${tile('BMI', bmi ? bmi.toFixed(1) : '--', '')}${tile('Goal range', gr ? gr[0] + '–' + gr[1] : '--', 'kg')}</div>
+    ${gr && last ? `<p class="nt-note" style="margin:6px 0 0">${last.w >= gr[0] && last.w <= gr[1] ? 'You’re in your goal weight range 🎉' : last.w > gr[1] ? f1(last.w - gr[1], 1) + ' kg above your goal range' : f1(gr[0] - last.w, 1) + ' kg below your goal range'}</p>` : ''}`;
   const chg = last ? last.w - first.w : 0;
   $('#wh-stats').innerHTML = tile('Start', first ? first.w : '--', 'kg') + tile('Now', last ? last.w : '--', 'kg') + tile('Change', last ? (chg > 0 ? '+' : '') + chg.toFixed(1) : '--', 'kg') + tile('Entries', wts.length, '');
   const dl = (d, o) => new Date(d + 'T00:00:00').toLocaleDateString(undefined, o);
@@ -2868,13 +2902,13 @@ function renderProfile() {
     $('#wh-list').innerHTML = '';
     return;
   }
-  const ws = pts.map(x => x.w).concat(pr.goal ? [pr.goal] : []);
+  const ws = pts.map(x => x.w).concat(gr ? gr : []);
   const lo = Math.min(...ws) - 0.5, hi = Math.max(...ws) + 0.5, rg = Math.max(1, hi - lo);
   const X = i => pts.length === 1 ? 175 : 40 + i / (pts.length - 1) * 270, Y = w => 108 - (w - lo) / rg * 90;
   const grid = [lo + 0.5, (lo + hi) / 2, hi - 0.5].map(v => `<line x1="40" x2="310" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--sep)" stroke-width="1"/><text x="34" y="${(Y(v) + 3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="var(--mu)">${v.toFixed(1)}</text>`).join('');
   const line = pts.map((x, i) => X(i).toFixed(1) + ',' + Y(x.w).toFixed(1)).join(' ');
   const area = pts.length > 1 ? `<polygon fill="url(#gArea)" points="${X(0).toFixed(1)},108 ${line} ${X(pts.length - 1).toFixed(1)},108"/>` : '';
-  const goal = pr.goal ? `<line x1="40" x2="310" y1="${Y(pr.goal).toFixed(1)}" y2="${Y(pr.goal).toFixed(1)}" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="310" y="${(Y(pr.goal) - 4).toFixed(1)}" text-anchor="end" font-size="9.5" fill="var(--ok)">goal ${pr.goal}</text>` : '';
+  const goal = gr ? `<rect x="40" y="${Y(gr[1]).toFixed(1)}" width="270" height="${(Y(gr[0]) - Y(gr[1])).toFixed(1)}" rx="4" fill="var(--ok)" opacity=".13"/><text x="310" y="${(Y(gr[1]) + 10).toFixed(1)}" text-anchor="end" font-size="9.5" fill="var(--ok)">goal range ${gr[0]}–${gr[1]}</text>` : '';
   $('#wh-chart').innerHTML = grid + goal + area + (pts.length > 1 ? `<polyline fill="none" stroke="var(--ac)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${line}"/>` : '') +
     pts.map((x, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(x.w).toFixed(1)}" r="3.4" fill="var(--ac)" stroke="#fff" stroke-width="1.2"/>`).join('') +
     `<text x="40" y="124" font-size="9.5" fill="var(--mu)">${dl(pts[0].d, { day: 'numeric', month: 'short' })}</text><text x="310" y="124" text-anchor="end" font-size="9.5" fill="var(--mu)">${dl(pts[pts.length - 1].d, { day: 'numeric', month: 'short' })}</text>`;
@@ -2952,6 +2986,19 @@ const SS = Spring(460, y => {
   sh.style.visibility = y >= H - 0.5 ? 'hidden' : 'visible';
 });
 
+const WL = {}, WIH = 32;
+const wlCol = (id, vals, labs, cls) => { WL[id] = vals; return `<div class="wl-col ${cls || ''}" id="${id}" tabindex="0" role="listbox">${(labs || vals).map(x => `<div class="wl-i" role="option">${x == null ? '—' : x}</div>`).join('')}</div>`; };
+const wlGet = id => { const c = $('#' + id), n = WL[id].length; return WL[id][Math.max(0, Math.min(n - 1, Math.round(c.scrollTop / WIH)))]; };
+const wlSet = (id, val) => {
+  const c = $('#' + id); let i = 0, best = 1e9;
+  if (val != null) WL[id].forEach((v, j) => { if (v == null) return; const d = Math.abs(v - val); if (d < best) { best = d; i = j; } });
+  c.scrollTop = i * WIH;
+  const mark = () => { const k = Math.round(c.scrollTop / WIH); [...c.children].forEach((x, j) => x.classList.toggle('on', j === k)); };
+  c.addEventListener('scroll', mark, { passive: true }); mark();
+};
+const wlRange = (a, b, st = 1) => { const r = []; for (let v = a; v <= b + 1e-9; v += st) r.push(Math.round(v * 100) / 100); return r; };
+const wlRow = (...p) => `<div class="wl">${p.join('')}</div>`, wlU = t => `<b>${t}</b>`;
+const KGW = wlRange(25, 200), KGD = wlRange(0, 9);
 const SH = {
   meal: {
     t: 'Log extra food 🍓',
@@ -2988,13 +3035,9 @@ const SH = {
   },
   goal: {
     t: 'Daily calorie goal 🎯',
-    p: [['Plan Default', 0], ['1,500 kcal', 1500], ['1,650 kcal', 1650], ['1,800 kcal', 1800], ['1,900 kcal', 1900]],
-    f: () => [{ l: 'Calories per day (0 or blank = Plan Default)', n: 1, p: 'Plan Default (' + DT[S.mp].k + ')', val: S.goal || '' }],
-    ok: v => {
-      const g = v[0] === '' ? 0 : +v[0];
-      if (g !== 0 && !(g >= 1200 && g <= 4000)) { showToast('Goal must be 1,200–4,000 kcal (or 0 for Plan Default)'); return false; }
-      S.goal = g; showToast(g ? 'Goal updated 🎯' : 'Using plan default calories 🎯');
-    }
+    customHtml: () => `<div class="swp-l">Calories per day</div>${wlRow(wlCol('cg_k', [0, ...wlRange(1200, 4000, 50)], ['Plan default', ...wlRange(1200, 4000, 50)], 'w2'), wlU('kcal'))}`,
+    after: () => wlSet('cg_k', S.goal || 0),
+    ok: () => { const g = wlGet('cg_k'); S.goal = g; showToast(g ? 'Goal updated 🎯' : 'Using plan default calories 🎯'); }
   },
   note: {
     t: 'Exercise Note & Reps 📝',
@@ -3010,16 +3053,15 @@ const SH = {
     customHtml: () => {
       const n = new Date(), pad = x => String(x).padStart(2, '0');
       const d = n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate()), t = pad(n.getHours()) + ':' + pad(n.getMinutes());
-      const last = S.weights.length ? [...S.weights].sort(wcmp).pop().w : '';
-      return `<label>Weight in kg (e.g. 58.4)<input id="wt_w" inputmode="decimal" placeholder="58.5" value="${last}"></label>
+      return `${wlRow(wlCol('wt_w', KGW), wlU('.'), wlCol('wt_x', KGD), wlU('kg'))}
         <div class="form-grid" style="grid-template-columns:1fr 1fr">
           <label>Date<input id="wt_d" type="date" max="${d}" value="${d}"></label>
           <label>Time<input id="wt_t" type="time" value="${t}"></label>
         </div>`;
     },
+    after: () => { const last = S.weights.length ? [...S.weights].sort(wcmp).pop().w : 55; wlSet('wt_w', Math.floor(last)); wlSet('wt_x', Math.round((last % 1) * 10) % 10); },
     ok: () => {
-      const val = parseFloat($('#wt_w').value.replace(',', '.')), d = $('#wt_d').value, t = $('#wt_t').value;
-      if (!(val > 20 && val < 250)) { showToast('Enter weight in kg (20–250)'); return false; }
+      const val = Math.round((wlGet('wt_w') + wlGet('wt_x') / 10) * 10) / 10, d = $('#wt_d').value, t = $('#wt_t').value;
       if (!d) { showToast('Pick a date'); return false; }
       if (new Date(d + 'T' + (t || '00:00')) > new Date(Date.now() + 60000)) { showToast('That time is in the future'); return false; }
       const ex = S.weights.find(x => x.d === d && (x.t || '') === (t || ''));
@@ -3035,20 +3077,16 @@ const SH = {
       const d = n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate());
       const arr = [...(S.meas || [])].sort((a, b) => a.d < b.d ? -1 : 1);
       const lastOf = k => { const l = arr.filter(x => typeof x[k] === 'number'); return l.length ? l[l.length - 1][k] : ''; };
-      const inp = ([k, l]) => `<label>${l} (cm)<input id="bm_${k}" inputmode="decimal" placeholder="${lastOf(k) || 'cm'}"></label>`;
-      return `<div class="form-grid" style="grid-template-columns:1fr 1fr">${BM.map(inp).join('')}<label>Date<input id="bm_d" type="date" max="${d}" value="${d}"></label></div>
-        <p class="nt-note" style="margin:6px 0 0">Fill only what you measured today. Placeholders show your last values.</p>`;
+      const cell = ([k, l]) => `<div class="wl-cell"><span>${l} <small>${lastOf(k) ? 'last ' + lastOf(k) : ''}</small></span><div class="wl">${wlCol('bm_' + k, [null, ...wlRange(4, 100, 0.5)])}${wlU('in')}</div></div>`;
+      return `<div class="wl-grid">${BM.map(cell).join('')}<label>Date<input id="bm_d" type="date" max="${d}" value="${d}"></label></div>
+        <p class="nt-note" style="margin:6px 0 0">Scroll to what you measured; leave — for anything you skipped.</p>`;
     },
+    after: () => BM.forEach(([k]) => wlSet('bm_' + k, null)),
     ok: () => {
       const d = $('#bm_d').value; if (!d) { showToast('Pick a date'); return false; }
       const vals = {};
-      for (const [k, l] of BM) {
-        const raw = $('#bm_' + k).value.trim(); if (!raw) continue;
-        const v = parseFloat(raw.replace(',', '.'));
-        if (!(v >= 10 && v <= 250)) { showToast(l + ' should be 10–250 cm'); return false; }
-        vals[k] = Math.round(v * 10) / 10;
-      }
-      if (!Object.keys(vals).length) { showToast('Enter at least one measurement'); return false; }
+      BM.forEach(([k]) => { const v = wlGet('bm_' + k); if (v != null) vals[k] = v; });
+      if (!Object.keys(vals).length) { showToast('Pick at least one measurement'); return false; }
       S.meas = S.meas || [];
       const ex = S.meas.find(x => x.d === d);
       if (ex) Object.assign(ex, vals); else S.meas.push(Object.assign({ d }, vals));
@@ -3098,27 +3136,51 @@ const SH = {
   },
   rest: {
     t: 'Rest timer ⏱',
-    p: [['30 s', 30], ['45 s', 45], ['60 s', 60], ['90 s', 90], ['2 min', 120], ['Plan default', 0]],
-    f: () => [{ l: 'Rest length (seconds) between sets', n: 1, p: 'e.g. 75', val: S.rest > 0 ? S.rest : '' }],
-    ok: v => {
-      const n = v[0] === '' ? 0 : +v[0];
-      if (n !== 0 && !(n >= 5 && n <= 600)) { showToast('Enter 5–600 seconds'); return false; }
-      S.rest = Math.round(n);
-      showToast(S.rest ? 'Timers set to ' + S.rest + ' s ⏱' : 'Back to plan timers');
-    }
+    customHtml: () => `<div class="swp-l">Rest between sets</div>${wlRow(wlCol('rs_k', [0, ...wlRange(5, 300, 5)], ['Plan default', ...wlRange(5, 300, 5)], 'w2'), wlU('s'))}`,
+    after: () => wlSet('rs_k', S.rest > 0 ? S.rest : 0),
+    ok: () => { const n = wlGet('rs_k'); S.rest = n; showToast(S.rest ? 'Timers set to ' + S.rest + ' s ⏱' : 'Back to plan timers'); }
   },
   prof: {
     t: 'Your profile 🎀',
-    f: () => [
-      { l: 'Name', p: 'Her name', val: S.prof.name || '' },
-      { l: 'Height (cm)', n: 1, p: 'e.g. 160', val: S.prof.h || '' },
-      { l: 'Goal weight (kg)', p: 'e.g. 55', val: S.prof.goal || '' }
-    ],
-    ok: v => {
-      const h = v[1] === '' ? null : Math.round(+v[1]), goal = v[2] === '' ? null : parseFloat(v[2].replace(',', '.'));
-      if (h != null && !(h >= 100 && h <= 230)) { showToast('Height should be 100–230 cm'); return false; }
-      if (goal != null && !(goal > 20 && goal < 250)) { showToast('Goal weight should be in kg'); return false; }
-      S.prof = { name: v[0].slice(0, 24), h, goal };
+    customHtml: () => `<label>Your name<input id="pf_n" placeholder="Your name" value="${esc(S.prof.name || '')}"></label>
+      <div class="swp-l">Height</div>${wlRow(wlCol('pf_ft', [null, 3, 4, 5, 6, 7]), wlU('ft'), wlCol('pf_in', wlRange(0, 11)), wlU('in'))}
+      <div class="swp-l">Weight</div>${wlRow(wlCol('pf_w', [null, ...wlRange(25, 200)]), wlU('.'), wlCol('pf_wd', KGD), wlU('kg'))}
+      <div class="swp-l">BMI</div>
+      <div class="bmi"><div class="bmi-top"><b id="bmi_v">--</b><span id="bmi_c">Pick height &amp; weight</span></div>
+        <div class="bmi-bar"><i style="width:17.5%;background:#8ec5ff"></i><i style="width:32.5%;background:#7fdcb0"></i><i style="width:25%;background:#ffc27a"></i><i style="width:25%;background:#ff8fa8"></i><em id="bmi_m"></em></div>
+        <div class="bmi-ticks"><span style="left:17.5%">18.5</span><span style="left:50%">25</span><span style="left:75%">30</span></div>
+        <div class="bmi-g">🎯 Goal weight range <b id="bmi_gr">--</b></div>
+        <div class="bmi-n">Auto-calculated from your height (healthy BMI range). A general guide only.</div></div>`,
+    after: () => {
+      const t = S.prof.h ? Math.round(S.prof.h / 2.54) : null;
+      const lw = S.weights.length ? [...S.weights].sort(wcmp).pop().w : null;
+      wlSet('pf_ft', t == null ? null : Math.floor(t / 12)); wlSet('pf_in', t == null ? 0 : t % 12);
+      wlSet('pf_w', lw == null ? null : Math.floor(lw)); wlSet('pf_wd', lw == null ? 0 : Math.round((lw % 1) * 10) % 10);
+      const upd = () => {
+        const ft = wlGet('pf_ft'), w = wlGet('pf_w'), v = $('#bmi_v'), c = $('#bmi_c'), m = $('#bmi_m'), gR = $('#bmi_gr');
+        if (ft != null) { const r = gwRange((ft * 12 + wlGet('pf_in')) * 2.54); gR.textContent = r[0] + '–' + r[1] + ' kg'; } else gR.textContent = '--';
+        if (ft == null || w == null) { v.textContent = '--'; c.textContent = 'Pick height & weight'; m.style.opacity = 0; return; }
+        const kg = w + wlGet('pf_wd') / 10, hm = (ft * 12 + wlGet('pf_in')) * 0.0254, bmi = kg / (hm * hm);
+        v.textContent = bmi.toFixed(1);
+        c.textContent = bmi < 18.5 ? 'Underweight range' : bmi < 25 ? 'Healthy range 🌿' : bmi < 30 ? 'Overweight range' : 'Obese range';
+        m.style.opacity = 1; m.style.left = Math.max(0, Math.min(1, (bmi - 15) / 20)) * 100 + '%';
+      };
+      ['pf_ft', 'pf_in', 'pf_w', 'pf_wd'].forEach(id => $('#' + id).addEventListener('scroll', upd, { passive: true }));
+      upd();
+    },
+    ok: () => {
+      const name = $('#pf_n').value.trim().slice(0, 24), ft = wlGet('pf_ft'), w = wlGet('pf_w');
+      let h = null;
+      if (ft != null) { h = Math.round((ft * 12 + wlGet('pf_in')) * 2.54); if (!(h >= 100 && h <= 230)) { showToast('Height should be between 3′4″ and 7′6″'); return false; } }
+      if (w != null) {
+        const kg = Math.round((w + wlGet('pf_wd') / 10) * 10) / 10, lw = S.weights.length ? [...S.weights].sort(wcmp).pop().w : null;
+        if (kg !== lw) {
+          const n = new Date(), pad = x => String(x).padStart(2, '0');
+          S.weights.push({ d: n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate()), w: kg, t: pad(n.getHours()) + ':' + pad(n.getMinutes()) });
+          S.weights.sort(wcmp);
+        }
+      }
+      S.prof = { name, h };
       showToast('Profile saved 🌸');
     }
   },
@@ -3450,6 +3512,7 @@ function openSheet(m) {
     const fields = typeof cfg.f === 'function' ? cfg.f() : cfg.f;
     $('#sf').innerHTML = fields.map(f => `<label>${f.l}${f.sel ? `<select>${f.sel.map(o => `<option>${o}</option>`).join('')}</select>` : `<input inputmode="${f.n ? 'numeric' : 'text'}" placeholder="${f.p || ''}" value="${esc(f.val != null ? f.val : (f.v ? S[f.v] : ''))}">`}</label>`).join('');
   }
+  if (cfg.after) cfg.after();
   fitSheet();
   H = sh.offsetHeight || 460;
   if (!isOpen) SS.set(H);
