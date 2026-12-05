@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "Blushy \u00b7 Fitness & Diet",
+  "name": "Blushy · Routine, Skincare, Fitness & Diet",
   "short_name": "Blushy",
-  "description": "Daily workouts, diet chart, calories and weight tracking.",
+  "description": "Daily routine, skincare, workouts, diet chart, calories and weight tracking.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fff4f8",
-  "theme_color": "#fff4f8",
+  "background_color": "#fff3f7",
+  "theme_color": "#fff3f7",
   "lang": "en",
   "categories": [
     "health",

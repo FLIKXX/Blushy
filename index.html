@@ -24,7 +24,7 @@
   --bg: #fff3f7;
   --card: #ffffff;
   --tx: #472242;
-  --mu: #a47a9e;
+  --mu: #87607f;
   --ac: #ff5c93;
   --ac2: #ff94b8;
   --ok: #b07cff;
@@ -54,7 +54,7 @@
 :root[data-palette="peach"] {
   --bg: #fff6f0;
   --tx: #4d2822;
-  --mu: #b08074;
+  --mu: #8a5f54;
   --ac: #ff785a;
   --ac2: #ffae63;
   --ok: #ffae63;
@@ -68,7 +68,7 @@
 :root[data-palette="lavender"] {
   --bg: #f8f4ff;
   --tx: #34214d;
-  --mu: #8e76ad;
+  --mu: #735a91;
   --ac: #9b6bff;
   --ac2: #f06aa8;
   --ok: #f06aa8;
@@ -1662,11 +1662,51 @@ select option {
     background: var(--card);
   }
 }
+
+.toast { white-space: normal; width: max-content; text-align: center; border-radius: 20px; line-height: 1.25; }
+.t-acts button { padding: 10px 12px; min-height: 38px; }
+.chk { width: 36px; height: 36px; }
+.note-pill { min-height: 32px; }
+@media (prefers-reduced-motion: reduce) { .mascot-wrap.hop, .chk.pop { animation: none !important; } }
+#inst-pop { position: fixed; inset: 0; z-index: 19; display: flex; align-items: flex-end; justify-content: center; visibility: hidden; pointer-events: none; }
+#inst-pop.on { visibility: visible; pointer-events: auto; }
+.ip-scrim { position: absolute; inset: 0; background: rgba(80, 30, 70, .28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .35s; }
+#inst-pop.on .ip-scrim { opacity: 1; }
+.ip-card { position: relative; width: min(440px, 100% - 24px); margin: 0 12px calc(12px + env(safe-area-inset-bottom)); padding: 52px 22px 18px; border-radius: 28px; background: rgba(255, 255, 255, .95); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); box-shadow: 0 20px 60px rgba(255, 92, 147, .3); text-align: center; transform: translateY(120%) scale(.96); opacity: 0; }
+#inst-pop.on .ip-card { animation: ipUp .7s cubic-bezier(.2, 1.25, .4, 1) forwards; }
+@keyframes ipUp { to { transform: none; opacity: 1; } }
+.ip-mas { position: absolute; left: 50%; top: -38px; margin-left: -38px; filter: drop-shadow(0 8px 14px rgba(255, 92, 147, .35)); animation: ipBob 2.4s ease-in-out infinite; }
+@keyframes ipBob { 50% { transform: translateY(-7px) rotate(-4deg); } }
+.ip-card h2 { margin: 0 0 6px; font: 700 20px/1.25 'Fredoka', system-ui, sans-serif; }
+.ip-card p { margin: 0 0 12px; font-size: 14px; color: var(--mu); }
+.ip-steps { text-align: left; margin: 0 0 14px; padding: 12px 14px 12px 34px; background: rgba(255, 92, 147, .09); border-radius: 16px; font-size: 14px; line-height: 1.75; }
+.ip-arrow { display: inline-block; animation: ipPoint 1s ease-in-out infinite; }
+@keyframes ipPoint { 50% { transform: translateY(-4px); } }
+.ip-go { position: relative; overflow: hidden; width: 100%; border: 0; border-radius: 18px; padding: 14px; font: 700 16px 'Fredoka', system-ui, sans-serif; color: #fff; background: linear-gradient(135deg, #ff94b8, #ff5c93); box-shadow: 0 8px 20px rgba(255, 92, 147, .4); transition: transform .15s; }
+.ip-go::after { content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); animation: ipShine 2.6s ease-in-out infinite; }
+@keyframes ipShine { 0% { left: -60%; } 60%, 100% { left: 130%; } }
+.ip-go:active { transform: scale(.97); }
+.ip-later { background: none; border: 0; color: var(--mu); font: 600 14px system-ui, sans-serif; padding: 12px; margin-top: 2px; }
+.ip-hearts { position: absolute; inset: 0; overflow: hidden; border-radius: 28px; pointer-events: none; }
+.ip-hearts span { position: absolute; bottom: 14px; left: var(--x); font-size: 16px; opacity: 0; animation: ipHeart 4s ease-in infinite var(--d); }
+@keyframes ipHeart { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: .8; } 100% { transform: translateY(-190px) scale(1.1) rotate(15deg); opacity: 0; } }
+.inst-top { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 16px; background: linear-gradient(135deg, #ff94b8, #ff5c93); box-shadow: 0 4px 12px rgba(255, 92, 147, .4); transform-origin: 50% 60%; animation: itPop .6s cubic-bezier(.2, 1.6, .4, 1) both, itWig 4.5s 1.5s ease-in-out infinite; }
+.inst-top[hidden] { display: none; }
+@keyframes itPop { from { transform: scale(0); } }
+@keyframes itWig { 0%, 80%, 100% { transform: none; } 84% { transform: rotate(-14deg) scale(1.12); } 88% { transform: rotate(12deg) scale(1.12); } 92% { transform: rotate(-8deg); } 96% { transform: rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .ip-mas, .ip-arrow, .ip-go::after, .ip-hearts span, .inst-top { animation: none !important; } #inst-pop.on .ip-card { animation-duration: .01s; } }
+.cl-hd { cursor: pointer; margin-bottom: 0; -webkit-tap-highlight-color: transparent; }
+.cl-chev { width: 9px; height: 9px; border: solid var(--ac); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-2px, -2px); transition: transform .45s cubic-bezier(.3, 1.5, .5, 1); flex: none; margin-right: 4px; }
+.card.shut .cl-chev { transform: rotate(-45deg) translate(-2px, -2px); }
+.cl-wrap { display: grid; grid-template-rows: 1fr; padding-top: 6px; transition: grid-template-rows .4s cubic-bezier(.2, .9, .3, 1), padding-top .4s; }
+.cl-in { overflow: hidden; min-height: 0; opacity: 1; transition: opacity .3s; }
+.card.shut .cl-wrap { grid-template-rows: 0fr; padding-top: 0; }
+.card.shut .cl-in { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .4s; }
 </style>
 </head>
 <body>
 <!-- Toast Notification -->
-<div class="toast" id="toast">Saved ✨</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Saved ✨</div>
 
 <!-- Shared SVG Gradients & Kawaii Blushy-chan Mascot Symbol -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1926,12 +1966,33 @@ select option {
           <div id="prof"></div>
         </div>
 
-        <div class="card">
-          <h3><span>⚖️ Weight history</span></h3>
+        <div class="card collapsible" data-k="wt">
+          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="true"><span>⚖️ Weight history</span><i class="cl-chev" aria-hidden="true"></i></h3>
+          <div class="cl-wrap"><div class="cl-in">
           <div class="nt-g" id="wh-stats"></div>
           <svg id="wh-chart" viewBox="0 0 320 130" style="width:100%;height:auto;display:block"></svg>
           <button class="add alt" data-a="wt" style="width:100%;margin:12px 0 6px">+ Log weight 🌸</button>
           <div id="wh-list"></div>
+          </div></div>
+        </div>
+
+        <div class="card collapsible" data-k="bm">
+          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="true"><span>📏 Body measurements</span><i class="cl-chev" aria-hidden="true"></i></h3>
+          <div class="cl-wrap"><div class="cl-in">
+          <div class="nt-g" id="bm-tiles" style="grid-template-columns:repeat(3,1fr)"></div>
+          <button class="add alt" data-a="bm" style="width:100%;margin:12px 0 6px">+ Log measurements 🌸</button>
+          <div id="bm-list"></div>
+          </div></div>
+        </div>
+
+        <div class="card">
+          <h3><span>💾 Your data</span></h3>
+          <p class="nt-note" style="margin:0 0 10px">Back up everything (workouts, meals, weights, measurements, routines) as a file, or restore from one.</p>
+          <div style="display:flex;gap:8px">
+            <button class="add alt" data-a="expFile" style="flex:1;margin:0">⬇ Export</button>
+            <button class="add alt" data-a="impFile" style="flex:1;margin:0">⬆ Import</button>
+          </div>
+          <input type="file" id="data_file" accept=".json,application/json" hidden>
         </div>
 
         <div class="card" id="inst-card" style="display:none">
@@ -2083,7 +2144,7 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add('on');
   clearTimeout(t._tm);
-  t._tm = setTimeout(() => t.classList.remove('on'), 1900);
+  t._tm = setTimeout(() => t.classList.remove('on'), 1900 + Math.min(1800, String(msg).length * 30));
 }
 
 /* ---------- ISO Week & State Persistence ('fitday2') ---------- */
@@ -2099,10 +2160,19 @@ function isoWeekKey(d = new Date()) {
 }
 
 let S;
-try { S = JSON.parse(localStorage.getItem(K)); } catch (e) {}
-if (!S) S = {};
+try { S = JSON.parse(localStorage.getItem(K)); } catch (e) { try { localStorage.setItem(K + '.corrupt', localStorage.getItem(K) || ''); } catch (e2) {} }
+if (!S || typeof S !== 'object' || Array.isArray(S)) S = {};
 
+function sanitizeData(d) {
+  const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+  ['done', 'eat', 'waters', 'mealsByDay', 'notes', 'swaps', 'groceries', 'archive', 'rdone', 'skdone', 'cl'].forEach(k => d[k] = obj(d[k]));
+  Object.keys(d.mealsByDay).forEach(k => { d.mealsByDay[k] = Array.isArray(d.mealsByDay[k]) ? d.mealsByDay[k].filter(m => m && typeof m.n === 'string') : []; });
+  d.meas = (Array.isArray(d.meas) ? d.meas : []).filter(x => x && /^\d{4}-\d{2}-\d{2}$/.test(x.d)).map(x => { const o = { d: x.d }; ['waist', 'hips', 'chest', 'thigh', 'arm'].forEach(k => { if (typeof x[k] === 'number' && isFinite(x[k])) o[k] = x[k]; }); return o; });
+  d.weights = (Array.isArray(d.weights) ? d.weights : []).filter(x => x && typeof x.w === 'number' && isFinite(x.w) && /^\d{4}-\d{2}-\d{2}$/.test(x.d));
+  return d;
+}
 function initOrMigrate() {
+  sanitizeData(S);
   const curWk = isoWeekKey(), curDay = new Date().toDateString(), todayIdx = wd();
   S.goal = S.goal === 1800 && S.v !== 4 ? 0 : (S.goal || 0);
   S.done = S.done || {};
@@ -2115,6 +2185,7 @@ function initOrMigrate() {
   S.weights = Array.isArray(S.weights) ? S.weights : [];
   S.prof = S.prof && typeof S.prof === 'object' ? S.prof : {};
   S.archive = S.archive || {};
+  if (!S.wk) S.wk = isoWeekKey();
 
   if (S.v !== 4) {
     if (typeof S.water === 'number' && S.water > 0) S.waters[todayIdx] = S.water;
@@ -2186,6 +2257,7 @@ const AFFIRMS = [
 ];
 let affirmIdx = 0;
 function applyPalette(p) {
+  setTimeout(() => { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = ({ peach: '#fff6f0', lavender: '#f8f4ff' })[S.palette] || '#fff3f7'; }, 0);
   if (!p || p === 'strawberry' || !PALS.some(x => x[0] === p)) {
     S.palette = 'strawberry';
     document.documentElement.removeAttribute('data-palette');
@@ -2195,7 +2267,7 @@ function applyPalette(p) {
 }
 applyPalette(S.palette);
 
-const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
+const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { showToast('Couldn’t save: storage is full or blocked'); } };
 
 /* ---------- Diet, Grocery, Workout & Women-Only Video Data ---------- */
 const MT = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
@@ -2432,6 +2504,16 @@ function slotList(day, slot) {
   const sw = S.swaps[day + '-' + (slot - 1)];
   return MEALS[getMealText(day, slot).txt] || (sw && typeof sw === 'object' ? null : null);
 }
+const CALIBRATE = true; /* set false to show raw ingredient totals */
+const SCALE_CACHE = {};
+function dayScale(day) {
+  if (!CALIBRATE) return { kcal: 1, p: 1, c: 1, f: 1 };
+  if (SCALE_CACHE[day]) return SCALE_CACHE[day];
+  const t = zeroN(), T = DT[day];
+  [PRE_L, ...T.m.map(m => MEALS[m])].forEach(L => { if (!L) return; const n = sumList(L); NK.forEach(k => t[k] += n[k]); });
+  const f = (a, b) => a > 0 ? b / a : 1;
+  return SCALE_CACHE[day] = { kcal: f(t.kcal, T.k), p: f(t.p, T.p), c: f(t.c, T.c), f: f(t.f, T.f) };
+}
 function slotNut(day, slot) {
   const cu = customSwap(day, slot);
   if (cu) {
@@ -2440,7 +2522,9 @@ function slotNut(day, slot) {
     o.cu = 1;
     return o;
   }
-  return sumList(slotList(day, slot));
+  const n = sumList(slotList(day, slot)), sc = dayScale(day);
+  ['kcal', 'p', 'c', 'f'].forEach(k => n[k] *= sc[k]);
+  return n;
 }
 function dayNut(day, onlyEaten) {
   const t = zeroN();
@@ -2466,7 +2550,7 @@ function nutLine(day, slot) {
   return `<button type="button" class="mk" data-a="nutMeal" data-i="${slot}"><b>${f1(n.kcal, 0)} kcal</b> · P ${f1(n.p, 0)}g · C ${f1(n.c, 0)}g · F ${f1(n.f, 0)}g <i>details</i></button>`;
 }
 function nutHtml() {
-  const note = `<p class="nt-note">Approximate values from standard tables for the RAW weights in your plan (salad assumed 150–200 g where listed). Bars show % of a general adult daily reference; needs vary, so this isn’t medical advice.</p>`;
+  const note = `<p class="nt-note">Approximate values from standard tables for the RAW weights in your plan, scaled so a fully eaten day matches your chart’s targets (micros are unscaled; salad assumed 150–200 g where listed). Bars show % of a general adult daily reference; needs vary, so this isn’t medical advice.</p>`;
   if (activeNut >= 0) {
     const n = slotNut(S.mp, activeNut), L = slotList(S.mp, activeNut), cu = customSwap(S.mp, activeNut);
     const ing = L ? L.map(([k, g]) => `<span class="ing">${FOOD[k][0]} ${g} g</span>`).join('') : `<span class="ing">${esc(cu ? cu.n : '')}</span>`;
@@ -2519,6 +2603,7 @@ function updateStatsOnly() {
   const T = DT[S.mp],
         mc = [0, 1, 2, 3, 4].reduce((t, i) => t + (S.eat[S.mp + '-' + i] ? 1 : 0), 0),
         targetK = S.goal >= 1200 ? S.goal : T.k;
+  const gs = S.goal >= 1200 ? S.goal / T.k : 1, tp = Math.round(T.p * gs), tc = Math.round(T.c * gs), tf = Math.round(T.f * gs);
 
   if ($('#c2')) {
     $('#c2').textContent = mc + '/5';
@@ -2532,14 +2617,14 @@ function updateStatsOnly() {
   }
   eatenK = Math.round(eatenK + eat); curP = Math.round(curP + extraP); curC = Math.round(curC + extraC); curF = Math.round(curF + extraF);
   if ($('#g2')) $('#g2').textContent = '≈' + eatenK.toLocaleString() + ' / ' + targetK.toLocaleString() + ' ✎';
-  if ($('#b2')) $('#b2').textContent = T.p + ' / ' + T.c + ' / ' + T.f + ' g';
+  if ($('#b2')) $('#b2').textContent = tp + ' / ' + tc + ' / ' + tf + ' g';
   if ($('#l2')) $('#l2').textContent = '+' + eat + ' kcal ✎';
 
   if ($('#mbars')) {
     $('#mbars').innerHTML = `
-      <div class="m-item"><div class="m-top"><span>Protein</span><b>${curP}/${T.p}g</b></div><div class="m-bar"><i style="width:${clamp(Math.round(curP / T.p * 100), 0, 100)}%;background:linear-gradient(90deg,#ff94b8,#ff5c93)"></i></div></div>
-      <div class="m-item"><div class="m-top"><span>Carbs</span><b>${curC}/${T.c}g</b></div><div class="m-bar"><i style="width:${clamp(Math.round(curC / T.c * 100), 0, 100)}%;background:linear-gradient(90deg,#cfb3ff,#a876ff)"></i></div></div>
-      <div class="m-item"><div class="m-top"><span>Fat</span><b>${curF}/${T.f}g</b></div><div class="m-bar"><i style="width:${clamp(Math.round(curF / T.f * 100), 0, 100)}%;background:linear-gradient(90deg,#ffc5a1,#ff9466)"></i></div></div>`;
+      <div class="m-item"><div class="m-top"><span>Protein</span><b>${curP}/${tp}g</b></div><div class="m-bar"><i style="width:${clamp(Math.round(curP / tp * 100), 0, 100)}%;background:linear-gradient(90deg,#ff94b8,#ff5c93)"></i></div></div>
+      <div class="m-item"><div class="m-top"><span>Carbs</span><b>${curC}/${tc}g</b></div><div class="m-bar"><i style="width:${clamp(Math.round(curC / tc * 100), 0, 100)}%;background:linear-gradient(90deg,#cfb3ff,#a876ff)"></i></div></div>
+      <div class="m-item"><div class="m-top"><span>Fat</span><b>${curF}/${tf}g</b></div><div class="m-bar"><i style="width:${clamp(Math.round(curF / tf * 100), 0, 100)}%;background:linear-gradient(90deg,#ffc5a1,#ff9466)"></i></div></div>`;
   }
 
   document.querySelectorAll('#days button').forEach((b, i) => {
@@ -2600,7 +2685,7 @@ function renderConsistencyAndWeight() {
   } else {
     const last = wts[wts.length - 1], first = wts[0];
     const diff = (last.w - first.w).toFixed(1);
-    if ($('#wtval')) $('#wtval').innerHTML = `${last.w} kg <small style="font-size:11.5px;color:${diff <= 0 ? 'var(--ok)' : 'var(--ac)'}">${diff > 0 ? '+' + diff : diff} kg</small>`;
+    if ($('#wtval')) $('#wtval').innerHTML = `${last.w} kg <small style="font-size:11.5px;color:${'var(--mu)'}">${diff > 0 ? '+' + diff : diff} kg since start</small>`;
     const slice = wts.slice(-8);
     const min = Math.min(...slice.map(x => x.w)) - 0.5,
           max = Math.max(...slice.map(x => x.w)) + 0.5,
@@ -2612,7 +2697,7 @@ function renderConsistencyAndWeight() {
     }).join(' ');
     const area = slice.length > 1 ? `<polygon fill="url(#gArea)" points="8,34 ${pts} 132,34"/>` : '';
     if ($('#wtspark')) {
-      $('#wtspark').innerHTML = area + `<polyline fill="none" stroke="url(#gA)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>` +
+      $('#wtspark').innerHTML = area + `<polyline fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>` +
         slice.map((x, idx) => {
           const px = slice.length === 1 ? 70 : 8 + (idx / (slice.length - 1)) * 124;
           const py = 28 - ((x.w - min) / rng) * 20;
@@ -2689,7 +2774,7 @@ function render() {
       const k = S.pd + '-' + j,
             c = S.done[k] || 0,
             all = c === e[1],
-            hold = e[4] ? (S.rest > 0 ? S.rest : e[4]) : 0,
+            hold = e[4] || 0,
             note = S.notes[k] || '';
       return `<div class="row" data-ex-row="${j}">
         <button class="chk ${all ? 'on' : ''}" data-a="exAll" data-k="${j}" aria-label="Toggle all sets">${all ? '✓' : ''}</button>
@@ -2738,8 +2823,27 @@ function render() {
 }
 
 function wcmp(a, b) { return (a.d + (a.t || '')) < (b.d + (b.t || '')) ? -1 : 1; }
+const BM = [['waist', 'Waist'], ['hips', 'Hips'], ['chest', 'Chest'], ['thigh', 'Thigh'], ['arm', 'Upper arm']];
+function renderMeas() {
+  const el = $('#bm-tiles'); if (!el) return;
+  const arr = [...(S.meas || [])].sort((a, b) => a.d < b.d ? -1 : 1);
+  const has = (x, k) => typeof x[k] === 'number';
+  el.innerHTML = BM.map(([k, l]) => {
+    const list = arr.filter(x => has(x, k)), v = list.length ? list[list.length - 1][k] : null;
+    const dd = list.length > 1 ? v - list[0][k] : null;
+    return `<div class="nt"><small>${l}</small><b>${v != null ? v : '--'}</b><em>${dd != null ? (dd > 0 ? '+' : '') + dd.toFixed(1) + ' cm' : 'cm'}</em></div>`;
+  }).join('');
+  $('#bm-list').innerHTML = [...arr].reverse().map(x => `<div class="row"><div class="nm"><span>${new Date(x.d + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</span><small>${BM.filter(([k]) => has(x, k)).map(([k, l]) => l + ' ' + x[k]).join(' · ')}</small></div><button class="x" data-a="bmdel" data-d="${x.d}" aria-label="Delete measurements">✕</button></div>`).join('');
+}
+function applyCl() {
+  document.querySelectorAll('.card.collapsible').forEach(c => {
+    const shut = !!(S.cl && S.cl[c.dataset.k]); c.classList.toggle('shut', shut);
+    const h = c.querySelector('.cl-hd'); if (h) h.setAttribute('aria-expanded', String(!shut));
+  });
+}
 function renderProfile() {
   if (!$('#prof')) return;
+  renderMeas(); applyCl();
   const pr = S.prof || {}, wts = [...(S.weights || [])].sort(wcmp);
   const last = wts[wts.length - 1], first = wts[0];
   const tile = (l, v, u) => `<div class="nt"><small>${l}</small><b>${v}</b><em>${u || '&nbsp;'}</em></div>`;
@@ -2771,7 +2875,7 @@ function renderProfile() {
   const line = pts.map((x, i) => X(i).toFixed(1) + ',' + Y(x.w).toFixed(1)).join(' ');
   const area = pts.length > 1 ? `<polygon fill="url(#gArea)" points="${X(0).toFixed(1)},108 ${line} ${X(pts.length - 1).toFixed(1)},108"/>` : '';
   const goal = pr.goal ? `<line x1="40" x2="310" y1="${Y(pr.goal).toFixed(1)}" y2="${Y(pr.goal).toFixed(1)}" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="310" y="${(Y(pr.goal) - 4).toFixed(1)}" text-anchor="end" font-size="9.5" fill="var(--ok)">goal ${pr.goal}</text>` : '';
-  $('#wh-chart').innerHTML = grid + goal + area + (pts.length > 1 ? `<polyline fill="none" stroke="url(#gA)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${line}"/>` : '') +
+  $('#wh-chart').innerHTML = grid + goal + area + (pts.length > 1 ? `<polyline fill="none" stroke="var(--ac)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${line}"/>` : '') +
     pts.map((x, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(x.w).toFixed(1)}" r="3.4" fill="var(--ac)" stroke="#fff" stroke-width="1.2"/>`).join('') +
     `<text x="40" y="124" font-size="9.5" fill="var(--mu)">${dl(pts[0].d, { day: 'numeric', month: 'short' })}</text><text x="310" y="124" text-anchor="end" font-size="9.5" fill="var(--mu)">${dl(pts[pts.length - 1].d, { day: 'numeric', month: 'short' })}</text>`;
   $('#wh-list').innerHTML = [...wts].reverse().map((x, i, arr) => {
@@ -2790,6 +2894,7 @@ const P = Spring(0, x => {
   ind.style.opacity = clamp(4 - q, 0, 1);
 });
 const sync = () => {
+  document.querySelectorAll('.pg').forEach((p, i) => { p.inert = i !== cur; });
   document.querySelectorAll('.seg button').forEach((b, i) => b.classList.toggle('on', i === cur));
 };
 let lastCur = 0, prevTab = 0;
@@ -2923,6 +3028,33 @@ const SH = {
       showToast('Weight logged 📈');
     }
   },
+  meas: {
+    t: 'Body Measurements 📏',
+    customHtml: () => {
+      const n = new Date(), pad = x => String(x).padStart(2, '0');
+      const d = n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate());
+      const arr = [...(S.meas || [])].sort((a, b) => a.d < b.d ? -1 : 1);
+      const lastOf = k => { const l = arr.filter(x => typeof x[k] === 'number'); return l.length ? l[l.length - 1][k] : ''; };
+      const inp = ([k, l]) => `<label>${l} (cm)<input id="bm_${k}" inputmode="decimal" placeholder="${lastOf(k) || 'cm'}"></label>`;
+      return `<div class="form-grid" style="grid-template-columns:1fr 1fr">${BM.map(inp).join('')}<label>Date<input id="bm_d" type="date" max="${d}" value="${d}"></label></div>
+        <p class="nt-note" style="margin:6px 0 0">Fill only what you measured today. Placeholders show your last values.</p>`;
+    },
+    ok: () => {
+      const d = $('#bm_d').value; if (!d) { showToast('Pick a date'); return false; }
+      const vals = {};
+      for (const [k, l] of BM) {
+        const raw = $('#bm_' + k).value.trim(); if (!raw) continue;
+        const v = parseFloat(raw.replace(',', '.'));
+        if (!(v >= 10 && v <= 250)) { showToast(l + ' should be 10–250 cm'); return false; }
+        vals[k] = Math.round(v * 10) / 10;
+      }
+      if (!Object.keys(vals).length) { showToast('Enter at least one measurement'); return false; }
+      S.meas = S.meas || [];
+      const ex = S.meas.find(x => x.d === d);
+      if (ex) Object.assign(ex, vals); else S.meas.push(Object.assign({ d }, vals));
+      showToast('Measurements saved 📏');
+    }
+  },
   swap: {
     t: 'Swap Meal ⇄',
     customHtml: () => {
@@ -2967,7 +3099,7 @@ const SH = {
   rest: {
     t: 'Rest timer ⏱',
     p: [['30 s', 30], ['45 s', 45], ['60 s', 60], ['90 s', 90], ['2 min', 120], ['Plan default', 0]],
-    f: () => [{ l: 'Timer length (seconds) for the exercise timers below', n: 1, p: 'e.g. 75', val: S.rest > 0 ? S.rest : '' }],
+    f: () => [{ l: 'Rest length (seconds) between sets', n: 1, p: 'e.g. 75', val: S.rest > 0 ? S.rest : '' }],
     ok: v => {
       const n = v[0] === '' ? 0 : +v[0];
       if (n !== 0 && !(n >= 5 && n <= 600)) { showToast('Enter 5–600 seconds'); return false; }
@@ -2983,7 +3115,7 @@ const SH = {
       { l: 'Goal weight (kg)', p: 'e.g. 55', val: S.prof.goal || '' }
     ],
     ok: v => {
-      const h = v[1] === '' ? null : Math.round(+v[1]), goal = v[2] === '' ? null : parseFloat(v[2]);
+      const h = v[1] === '' ? null : Math.round(+v[1]), goal = v[2] === '' ? null : parseFloat(v[2].replace(',', '.'));
       if (h != null && !(h >= 100 && h <= 230)) { showToast('Height should be 100–230 cm'); return false; }
       if (goal != null && !(goal > 20 && goal < 250)) { showToast('Goal weight should be in kg'); return false; }
       S.prof = { name: v[0].slice(0, 24), h, goal };
@@ -3025,7 +3157,7 @@ RTSEC.addEventListener('wheel', () => RS.stop(), { passive: true });
 
 const TM = /^\d{1,2}:\d{2}$/;
 const toMin = t => { const p = String(t || '').split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); };
-const minStr = m => { m = clamp(m, 0, 1439); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+const minStr = m => { m = clamp(m, 0, 1440); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
 const fmt12 = t => { const m = toMin(t), h = Math.floor(m / 60) % 24; return { t: ((h % 12) || 12) + ':' + String(m % 60).padStart(2, '0'), ap: h >= 12 ? 'PM' : 'AM' }; };
 const t12 = t => { const f = fmt12(t); return f.t + ' ' + f.ap; };
 const durTxt = m => { m = Math.max(1, Math.round(m)); const h = Math.floor(m / 60), r = m % 60; return h ? h + 'h' + (r ? ' ' + r + 'm' : '') : m + ' min'; };
@@ -3059,6 +3191,8 @@ function rtDayLbl(dl) {
   return dl.map(i => WK[i]).join(', ');
 }
 
+function setHTML(el, h) { if (el._h !== h) { el._h = h; el.innerHTML = h; } }
+const firstEmoji = s => { s = s.trim(); if (!s) return ''; if (window.Intl && Intl.Segmenter) { for (const g of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s)) return g.segment; } return Array.from(s)[0]; };
 function renderRoutine() {
   const st = rtState(), L = st.list, done = S.rdone[rdKey()] || [];
   const total = L.length, dn = L.filter(r => done.includes(r.id)).length;
@@ -3077,7 +3211,7 @@ function renderRoutine() {
   else if (total && !st.isToday) { lab = WKF[S.rp]; ic = '📅'; ttl = total + ' routine' + (total > 1 ? 's' : ''); sub = 'Tap ↩ Today to see what’s on right now.'; }
   else if (st.cur) { lab = '🎀 Right now'; ic = st.cur.ic || '🌸'; ttl = st.cur.n; sub = 'until ' + t12(minStr(st.cur._e)) + ' · ' + durTxt(st.cur._e - st.now) + ' left'; }
   else if (st.next) { lab = '✨ Up next'; ic = st.next.ic || '🌸'; ttl = st.next.n; sub = 'at ' + t12(st.next.s) + ' · in ' + durTxt(st.next._s - st.now); }
-  else if (total) { lab = '🌙 Today'; ic = '🌙'; ttl = 'All done for today'; sub = 'Rest well, you did great ✨'; }
+  else if (total) { lab = '🌙 Today'; ic = '🌙'; if (dn === total) { ttl = 'All done for today'; sub = 'Rest well, you did great ✨'; } else { ttl = 'Day is wrapping up'; sub = (total - dn) + ' not ticked yet'; } }
   if ($('#rthero')) {
     $('#rthero').innerHTML = `<h3><span>${lab}</span><span>${total ? dn + ' / ' + total + ' done' : ''}</span></h3>
       <div class="rt-big"><div class="rt-bic">${esc(ic)}</div><div class="nm"><b>${esc(ttl)}</b><small>${esc(sub)}</small></div></div>
@@ -3112,7 +3246,7 @@ function renderRoutine() {
     if (total) html += `<div class="rt-tl">${L.map(row).join('')}</div><p class="hint" style="text-align:center;margin:0 16px 14px">Tap a routine to edit · tick ✓ when done · tap ✕ to remove</p>`;
     html += `<button class="add" data-a="rtAdd">＋ Add routine ✨</button>`;
   }
-  if ($('#rtlist')) $('#rtlist').innerHTML = html;
+  if ($('#rtlist')) setHTML($('#rtlist'), html);
 }
 
 function flyBuddy(from, to, ms, done) {
@@ -3193,7 +3327,7 @@ SH.rt = {
       </div>
       <div class="swp-l">Icon (pick one or type any emoji)</div>
       <div class="chips" id="rt_emo">${RT_EMO.map(e => `<button type="button" class="chip ${e === rtEmo && !customIc ? 'sel' : ''}" data-a="rtEmo" data-v="${e}" style="font-size:18px;padding:5px 9px">${e}</button>`).join('')}</div>
-      <label>Custom emoji (optional)<input id="rt_cemo" placeholder="e.g. 🎀 or 🍓" maxlength="4" value="${esc(customIc)}"></label>
+      <label>Custom emoji (optional)<input id="rt_cemo" placeholder="e.g. 🎀 or 🍓" maxlength="12" value="${esc(customIc)}"></label>
       <div class="swp-l">Repeat</div>
       <div class="chips" id="rt_days">
         <button type="button" class="chip ${rtDays.length === 7 ? 'sel' : ''}" id="rt_all" data-a="rtAll">Every day</button>
@@ -3205,7 +3339,7 @@ SH.rt = {
   },
   ok: () => {
     const n = $('#rt_n').value.trim(), note = $('#rt_note').value.trim(), s = $('#rt_s').value, e = $('#rt_e').value;
-    const cemo = $('#rt_cemo').value.trim();
+    const cemo = firstEmoji($('#rt_cemo').value);
     if (!n) { showToast('Give your routine a name'); return false; }
     if (!s) { showToast('Pick a start time'); return false; }
     if (e && toMin(e) <= toMin(s)) { showToast('End time must be after the start'); return false; }
@@ -3286,7 +3420,7 @@ SH.sk = {
       </div>
       <div class="swp-l">Icon (pick one or type any emoji)</div>
       <div class="chips" id="sk_emo">${SK_EMO.map(e => `<button type="button" class="chip ${e === skEmo && !customIc ? 'sel' : ''}" data-a="skEmo" data-v="${e}" style="font-size:18px;padding:5px 9px">${e}</button>`).join('')}</div>
-      <label>Custom emoji (optional)<input id="sk_cemo" placeholder="e.g. 🎀 or 🍓" maxlength="4" value="${esc(customIc)}"></label>
+      <label>Custom emoji (optional)<input id="sk_cemo" placeholder="e.g. 🎀 or 🍓" maxlength="12" value="${esc(customIc)}"></label>
       <div class="swp-l" id="sk_rep_lbl">${isWk ? 'Preferred day (optional)' : 'Repeat'}</div>
       <div class="chips" id="sk_days">
         <button type="button" class="chip ${skDays.length === 7 ? 'sel' : ''}" id="sk_all" data-a="skAll">${isWk ? 'Any day' : 'Every day'}</button>
@@ -3295,7 +3429,7 @@ SH.sk = {
       ${r ? '<button type="button" class="chip" style="width:100%;padding:10px;margin-bottom:12px;color:#e0457b" data-a="skDel">🗑 Delete step</button>' : ''}`;
   },
   ok: () => {
-    const n = $('#sk_n').value.trim(), cemo = $('#sk_cemo').value.trim();
+    const n = $('#sk_n').value.trim(), cemo = firstEmoji($('#sk_cemo').value);
     if (!n) { showToast('Give this step a name'); return false; }
     if (!skDays.length) { showToast('Pick at least one day'); return false; }
     const obj = { n: n.slice(0, 40), ic: cemo || skEmo, t: skWhen, d: [...skDays].sort((a, b) => a - b) };
@@ -3421,6 +3555,12 @@ document.addEventListener('click', e => {
     });
     return;
   }
+  if (a === 'cl') { const c = b.closest('.card'); S.cl = S.cl || {}; S.cl[c.dataset.k] = S.cl[c.dataset.k] ? 0 : 1; save(); applyCl(); return; }
+  if (a === 'bmdel') {
+    askConfirm('Delete these measurements?', () => { S.meas = (S.meas || []).filter(x => x.d !== b.dataset.d); save(); render(); });
+    return;
+  }
+  if (a === 'bm') return openSheet('meas');
   if (a === 'vid') return openVid(PR[S.pd].e[+b.dataset.k][0]);
   if (a === 'vidx') return closeVid();
   if (a === 'swpPick') {
@@ -3591,7 +3731,7 @@ document.addEventListener('click', e => {
     } else download();
     return;
   }
-  if (a === 'impFile') { $('#cfg_file').click(); return; }
+  if (a === 'impFile') { (b.closest('#sheet') ? $('#cfg_file') : $('#data_file')).click(); return; }
   if (a === 'rstWk') {
     askConfirm('Reset this week’s workouts, meals, water, extras, routine and skincare ticks?', () => {
       S.done = {}; S.eat = {}; S.waters = {}; S.mealsByDay = {}; S.swaps = {}; S.rdone = {}; S.skdone = {};
@@ -3705,7 +3845,7 @@ document.addEventListener('click', e => {
     } else {
       S.done[k] = setIdx + 1;
       const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2);
-      if (!D.cir && !D.nr) startTmr(S.rest > 0 ? S.rest : (D.rs || 45), 'Rest · ' + D.e[exIdx][0]);
+      if (!D.cir && !D.nr && !(exIdx === D.e.length - 1 && setIdx + 1 === D.e[exIdx][1])) startTmr(S.rest > 0 ? S.rest : (D.rs || 45), 'Rest · ' + D.e[exIdx][0]);
     }
     const nowC = S.done[k] || 0, maxS = D.e[exIdx][1], all = nowC === maxS;
     const row = document.querySelector(`[data-ex-row="${exIdx}"]`);
@@ -3757,13 +3897,15 @@ addEventListener('resize', () => {
 H = sh.offsetHeight || 420;
 SS.set(H);
 render();
+sync();
 setTimeout(() => jumpNow(true), 700);
 
 document.addEventListener('visibilitychange', () => { if (!document.hidden && roll()) { save(); render(); } });
 setInterval(() => { if (roll()) { save(); render(); } }, 60000);
 
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('cl-hd')) { e.preventDefault(); e.target.click(); } });
 document.addEventListener('change', async e => {
-  if (!e.target || e.target.id !== 'cfg_file') return;
+  if (!e.target || (e.target.id !== 'cfg_file' && e.target.id !== 'data_file')) return;
   const f = e.target.files && e.target.files[0];
   e.target.value = '';
   if (!f) return;
@@ -3774,6 +3916,7 @@ document.addEventListener('change', async e => {
   if (!data || typeof data !== 'object' || Array.isArray(data) || typeof data.v !== 'number') { showToast('That file isn’t a Blushy backup'); return; }
   const when = parsed.exported ? ' from ' + new Date(parsed.exported).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
   askConfirm('Replace everything in the app with this backup' + when + '?', () => {
+    try { localStorage.setItem(K + '.bak', JSON.stringify(S)); } catch (e) {}
     S = data;
     initOrMigrate();
     applyPalette(S.palette);
@@ -3786,15 +3929,84 @@ document.addEventListener('change', async e => {
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }
-(function () {
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  const card = $('#inst-card'), btn = $('#inst');
-  let deferred = null;
-  if (standalone || !card || !btn) return;
-  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) { card.style.display = 'block'; $('#inst-ios').style.display = 'block'; }
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; card.style.display = 'block'; btn.style.display = 'block'; });
-  btn.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; btn.style.display = 'none'; card.style.display = 'none'; });
-  addEventListener('appinstalled', () => { card.style.display = 'none'; showToast('Installed 🎉'); });
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+(function () { /* cute mascot hop every so often */
+  setInterval(() => {
+    if (document.hidden || RM.matches) return;
+    const m = document.querySelectorAll('.mascot-wrap')[cur];
+    if (!m) return;
+    m.classList.add('hop'); setTimeout(() => m.classList.remove('hop'), 1000);
+  }, 14000);
+})();
+(function () { /* install popup + top install button */
+  const RM2 = matchMedia('(prefers-reduced-motion: reduce)');
+  const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (isStandalone()) return;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const SEEN = 'blushy.instSeen';
+  const seen = () => { try { return !!localStorage.getItem(SEEN); } catch (e) { return false; } };
+  const mark = () => { try { localStorage.setItem(SEEN, '1'); } catch (e) {} };
+  const card = $('#inst-card'), pbtn = $('#inst');
+  let deferred = null, pop = null, opener = null, timer = null;
+  const tops = [];
+  document.querySelectorAll('.hd-r').forEach(r => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'inst-top'; b.hidden = true; b.setAttribute('aria-label', 'Install Blushy'); b.textContent = '⬇';
+    b.addEventListener('click', ask); r.insertBefore(b, r.firstChild); tops.push(b);
+  });
+  function refresh() {
+    const ok = !!deferred || ios;
+    tops.forEach(b => b.hidden = !ok);
+    if (card) { card.style.display = ok ? 'block' : 'none'; if (pbtn) pbtn.style.display = deferred ? 'block' : 'none'; const n = $('#inst-ios'); if (n) n.style.display = !deferred && ios ? 'block' : 'none'; }
+  }
+  async function doInstall() {
+    if (!deferred) return;
+    const d = deferred; d.prompt();
+    try { await d.userChoice; } catch (e) {}
+    deferred = null; refresh();
+  }
+  function ask() { if (deferred) doInstall(); else openPop(); }
+  function confetti() {
+    if (RM2.matches) return;
+    const em = ['💖', '✨', '🌸', '💕', '🎀'];
+    for (let i = 0; i < 24; i++) {
+      const e = document.createElement('span'); e.textContent = em[i % 5];
+      e.style.cssText = 'position:fixed;left:50%;top:55%;z-index:30;pointer-events:none;font-size:' + (14 + Math.random() * 14) + 'px';
+      document.body.appendChild(e);
+      const an = Math.random() * 6.283, d = 90 + Math.random() * 170, x = Math.cos(an) * d, y = Math.sin(an) * d;
+      e.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 1 }, { transform: `translate(calc(-50% + ${x}px),calc(-50% + ${y - 60}px)) scale(1) rotate(${Math.random() * 80 - 40}deg)`, opacity: 1, offset: .6 }, { transform: `translate(calc(-50% + ${x}px),calc(-50% + ${y + 80}px)) scale(.8)`, opacity: 0 }], { duration: 1400 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => e.remove();
+    }
+  }
+  function build() {
+    pop = document.createElement('div'); pop.id = 'inst-pop'; pop.setAttribute('aria-hidden', 'true');
+    const hearts = Array.from({ length: 9 }, (_, i) => `<span style="--x:${6 + i * 11}%;--d:${(i * 0.45).toFixed(2)}s">${['💗', '✨', '🌸'][i % 3]}</span>`).join('');
+    const steps = deferred || !ios ? '' : '<ol class="ip-steps"><li>Tap the <b>Share</b> button <span class="ip-arrow">⬆️</span></li><li>Choose <b>Add to Home Screen</b></li><li>Tap <b>Add</b> ✨</li></ol>';
+    pop.innerHTML = `<div class="ip-scrim"></div><div class="ip-card" role="dialog" aria-modal="true" aria-labelledby="ip-t"><div class="ip-hearts" aria-hidden="true">${hearts}</div><svg class="ip-mas" width="76" height="76" aria-hidden="true"><use href="#blushy-mascot"/></svg><h2 id="ip-t">Keep Blushy on your home screen 💖</h2><p>Opens full-screen like a real app, works offline, and keeps your day one tap away.</p>${steps}<button type="button" class="ip-go">${deferred ? 'Install Blushy ✨' : 'Okay, got it 💕'}</button><button type="button" class="ip-later">Maybe later</button></div>`;
+    document.body.appendChild(pop);
+    pop.querySelector('.ip-scrim').addEventListener('click', closePop);
+    pop.querySelector('.ip-later').addEventListener('click', () => { closePop(); showToast('See you soon 💕'); });
+    pop.querySelector('.ip-go').addEventListener('click', () => { const had = !!deferred; closePop(); if (had) doInstall(); });
+  }
+  function openPop() {
+    if (pop) pop.remove();
+    build(); mark(); opener = document.activeElement;
+    pop.getBoundingClientRect(); pop.classList.add('on'); pop.setAttribute('aria-hidden', 'false');
+    setTimeout(() => { const g = pop && pop.querySelector('.ip-go'); if (g) g.focus({ preventScroll: true }); }, 400);
+  }
+  function closePop() {
+    if (!pop) return;
+    const p = pop; pop = null; p.classList.remove('on'); p.setAttribute('aria-hidden', 'true');
+    setTimeout(() => p.remove(), 500);
+    if (opener && opener.focus) opener.focus({ preventScroll: true });
+  }
+  function schedule() { if (seen() || timer) return; timer = setTimeout(() => { if (!pop && !isStandalone()) openPop(); }, 1600); }
+  addEventListener('keydown', e => { if (e.key === 'Escape' && pop) closePop(); });
+  if (pbtn) pbtn.addEventListener('click', doInstall);
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; refresh(); schedule(); });
+  addEventListener('appinstalled', () => { deferred = null; closePop(); tops.forEach(b => b.hidden = true); if (card) card.style.display = 'none'; confetti(); showToast('Installed 🎉 Blushy is on your home screen'); });
+  matchMedia('(display-mode: standalone)').addEventListener && matchMedia('(display-mode: standalone)').addEventListener('change', e => { if (e.matches) { closePop(); tops.forEach(b => b.hidden = true); } });
+  refresh();
+  if (ios) schedule();
 })();
 </script>
 </body>
