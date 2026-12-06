@@ -28,8 +28,8 @@
   --ac: #ff5c93;
   --ac2: #ff94b8;
   --ok: #b07cff;
-  --glass: rgba(255, 255, 255, 0.82);
-  --glass-strong: rgba(255, 255, 255, 0.94);
+  --glass: rgba(255, 255, 255, 0.88);
+  --glass-strong: rgba(255, 255, 255, 0.96);
   --sep: rgba(186, 114, 178, 0.16);
   --fill: rgba(255, 126, 174, 0.11);
   --edge: rgba(255, 255, 255, 0.95);
@@ -123,6 +123,7 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
 .bg-sparkles svg {
   position: absolute;
   opacity: 0.42;
+  will-change: transform;
   animation: driftFloat 12s ease-in-out infinite;
 }
 .bg-sparkles svg:nth-child(1) { top: 7%; left: 6%; width: 22px; animation-duration: 11s; }
@@ -158,6 +159,8 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
   width: 500%;
   height: 100%;
   will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 .pg {
   flex: 0 0 20%;
@@ -167,6 +170,10 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
   -webkit-overflow-scrolling: touch;
   padding: 0 0 calc(130px + env(safe-area-inset-bottom, 0px));
   overscroll-behavior: contain;
+  contain: layout style paint;
+}
+.pg.off, .pg.off *, .pg.off *::before, .pg.off *::after {
+  animation-play-state: paused !important;
 }
 
 /* Header & Interactive Mascot */
@@ -250,9 +257,7 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
 }
 .pill-btn {
   border: 1.5px solid var(--edge);
-  background: var(--glass);
-  -webkit-backdrop-filter: saturate(180%) blur(18px);
-  backdrop-filter: saturate(180%) blur(18px);
+  background: var(--glass-strong);
   border-radius: 99px;
   padding: 6px 11px;
   font-size: 12px;
@@ -272,9 +277,7 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
   height: 36px;
   border-radius: 14px;
   border: 1.5px solid var(--edge);
-  background: var(--glass);
-  -webkit-backdrop-filter: saturate(180%) blur(18px);
-  backdrop-filter: saturate(180%) blur(18px);
+  background: var(--glass-strong);
   display: grid;
   place-content: center;
   padding: 0;
@@ -296,8 +299,6 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
 /* Puffy Frosted-Glass Cards */
 .card {
   background: var(--glass);
-  -webkit-backdrop-filter: saturate(185%) blur(24px);
-  backdrop-filter: saturate(185%) blur(24px);
   border: 1.5px solid var(--edge);
   border-radius: 26px;
   padding: 15px;
@@ -448,8 +449,6 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
   border-radius: 18px;
   padding: 10px 0 12px;
   background: var(--glass);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
   box-shadow: var(--sh-soft);
   font-weight: 800;
   font-size: 12.5px;
@@ -719,8 +718,6 @@ h3 {
   background: var(--glass);
   color: var(--tx);
   border: 1.5px solid var(--edge);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
   box-shadow: var(--sh-soft);
 }
 .pd {
@@ -1278,10 +1275,19 @@ select option {
 }
 .rt-row.past .rt-rail::before { background: linear-gradient(var(--ac), var(--ok)); opacity: 0.55; }
 .rt-row.past .rt-rail i { background: var(--ac); border-color: var(--ac); }
-.rt-row.cur .rt-rail i { background: var(--ac); border-color: #fff; animation: rtPulse 1.8s ease-out infinite; }
+.rt-row.cur .rt-rail i { background: var(--ac); border-color: #fff; }
+.rt-row.cur .rt-rail i::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: rgba(255, 92, 147, 0.45);
+  animation: rtPulse 1.8s ease-out infinite;
+  pointer-events: none;
+}
 @keyframes rtPulse {
-  0% { box-shadow: 0 0 0 0 rgba(255, 92, 147, 0.55); }
-  100% { box-shadow: 0 0 0 12px rgba(255, 92, 147, 0); }
+  0% { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
 }
 .rt-body {
   display: flex;
@@ -1293,8 +1299,6 @@ select option {
   background: var(--glass);
   border: 1.5px solid var(--edge);
   box-shadow: var(--sh);
-  -webkit-backdrop-filter: saturate(180%) blur(24px);
-  backdrop-filter: saturate(180%) blur(24px);
 }
 .rt-row.cur .rt-body {
   border-color: var(--ac2);
@@ -2520,30 +2524,45 @@ function renderProfile() {
 
 /* ---------- 5-Tab Spring Pager ---------- */
 const pg = $('#pager'), track = $('#track'), ind = $('#ind');
-let W = pg.clientWidth, d = null;
+const PGS = [...document.querySelectorAll('.pg')], SEGS = [...document.querySelectorAll('.seg button')];
+let W = pg.clientWidth, d = null, lastIndOp = -1;
 const P = Spring(0, x => {
   track.style.transform = `translate3d(${x}px,0,0)`;
   const q = -x / W;
   ind.style.transform = `translate3d(${Math.min(q, 3) * 100}%,0,0)`;
-  ind.style.opacity = clamp(4 - q, 0, 1);
+  const op = clamp(4 - q, 0, 1);
+  if (op !== lastIndOp) { lastIndOp = op; ind.style.opacity = op; }
 });
 const sync = () => {
-  document.querySelectorAll('.pg').forEach((p, i) => { p.inert = i !== cur; });
-  document.querySelectorAll('.seg button').forEach((b, i) => b.classList.toggle('on', i === cur));
+  PGS.forEach((p, i) => {
+    const inactive = i !== cur;
+    p.inert = inactive;
+    p.classList.toggle('off', inactive);
+  });
+  SEGS.forEach((b, i) => b.classList.toggle('on', i === cur));
 };
 let lastCur = 0, prevTab = 0;
 const tabChanged = () => {
-  if (cur === 0 && lastCur !== 0) setTimeout(() => { if (cur === 0) jumpNow(true); }, 420);
   if (cur !== 4) prevTab = cur;
   lastCur = cur;
 };
+const settlePg = (r = 0.28, damp = 1) => {
+  const target = -cur * W;
+  if (Math.abs(P.x - target) > 0.5 || Math.abs(P.v) > 2) P.to(target, damp, r);
+};
 const go = i => {
-  if (i === cur && i === 0) jumpNow(true);
-  cur = i; P.to(-i * W, 1, 0.4); sync(); tabChanged();
+  if (i === cur) {
+    if (i === 0) jumpNow(false);
+    return;
+  }
+  cur = i;
+  sync();
+  tabChanged();
+  P.to(-i * W, 1, 0.28);
 };
 
 pg.addEventListener('pointerdown', e => {
-  P.stop();
+  if (P.raf) P.stop();
   d = { id: e.pointerId, x: e.clientX, y: e.clientY, s: P.x, l: 0 };
   hist = [[e.clientX, e.timeStamp]];
 });
@@ -2554,7 +2573,7 @@ pg.addEventListener('pointermove', e => {
     if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
       d.l = 1; pg.setPointerCapture(e.pointerId); d.x = e.clientX; d.s = P.x;
     } else if (Math.abs(dy) > 10) {
-      d = null; P.to(-cur * W, 1, 0.4);
+      d = null; settlePg(0.28);
     }
     return;
   }
@@ -2566,13 +2585,13 @@ pg.addEventListener('pointermove', e => {
 const endPg = () => {
   if (!d) return;
   const l = d.l; d = null;
-  if (!l) { P.to(-cur * W, 1, 0.4); return; }
+  if (!l) { settlePg(0.28); return; }
   const v = vel();
   cur = clamp(Math.round(-(P.x + v * PROJ) / W), 0, 4);
   P.v = v;
-  P.to(-cur * W, Math.abs(v) > 600 ? 0.85 : 1, 0.4);
   sync();
   tabChanged();
+  P.to(-cur * W, Math.abs(v) > 600 ? 0.9 : 1, 0.28);
 };
 pg.addEventListener('pointerup', endPg);
 pg.addEventListener('pointercancel', endPg);
@@ -3318,7 +3337,7 @@ const SH = {
     }
   },
   cfg: {
-    t: 'Settings & Backup ⚙️',
+    t: 'Settings ⚙️',
     btn: 'Done',
     customHtml: () => {
       const styleLbl = (GMS.find(x => x[0] === (S.gm || 'cut')) || GMS[0])[1];
@@ -3330,7 +3349,6 @@ const SH = {
         <span>🎯 ${calGoal().toLocaleString()} kcal · ${goalSub}</span>
         <span style="color:var(--ac)">Edit ✎</span>
       </button>
-      <button type="button" class="chip" style="width:100%;padding:10px;margin-bottom:10px" data-a="rstWk">↺ Reset This Week</button>
       <p class="nt-note" style="margin:0 0 8px">Need to export or restore a backup? Scroll to <b>💾 Your data</b> at the bottom of Profile.</p>`;
     },
     ok: () => {}
@@ -3990,13 +4008,6 @@ document.addEventListener('click', e => {
     return;
   }
   if (a === 'impFile') { $('#data_file').click(); return; }
-  if (a === 'rstWk') {
-    askConfirm('Reset this week’s workouts, food log, water, routine and skincare ticks?', () => {
-      S.done = {}; S.waters = {}; S.log = {}; S.rdone = {}; S.skdone = {};
-      save(); render(); closeSheet(); showToast('Week reset ↺');
-    });
-    return;
-  }
   if (a === 'td') {
     if (cur === 0) S.rp = wd();
     else if (cur === 1) S.sp = wd();
@@ -4147,7 +4158,13 @@ if (startParam && startParam in startTabMap) {
   P.set(-cur * W);
 }
 sync();
-if (cur === 0) setTimeout(() => jumpNow(true), 700);
+if (cur === 0) {
+  const st0 = rtState(), t0 = st0.cur || st0.next;
+  if (t0) {
+    const el0 = RTSEC.querySelector(`[data-rt="${t0._chkId}"]`);
+    if (el0) RTSEC.scrollTop = clamp(el0.offsetTop - 150, 0, Math.max(0, RTSEC.scrollHeight - RTSEC.clientHeight));
+  }
+}
 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (roll()) { save(); render(); } else syncSkinOrder(); } });
 setInterval(() => { if (roll()) { save(); render(); } else syncSkinOrder(); }, 60000);
