@@ -171,7 +171,7 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
 
 /* Header & Interactive Mascot */
 .top-hd {
-  padding: 16px 18px 12px;
+  padding: 14px 18px 10px;
 }
 .hd {
   display: flex;
@@ -299,15 +299,15 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
   -webkit-backdrop-filter: saturate(185%) blur(24px);
   backdrop-filter: saturate(185%) blur(24px);
   border: 1.5px solid var(--edge);
-  border-radius: 28px;
-  padding: 18px;
-  margin: 0 16px 14px;
+  border-radius: 26px;
+  padding: 15px;
+  margin: 0 16px 11px;
   box-shadow: var(--sh);
   position: relative;
 }
 .hero {
   display: flex;
-  gap: 18px;
+  gap: 14px;
   align-items: center;
   background: linear-gradient(135deg, var(--glass-strong), rgba(255, 170, 208, 0.22));
 }
@@ -318,8 +318,8 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
 /* Progress Rings & Stats */
 .rw {
   position: relative;
-  width: 112px;
-  height: 112px;
+  width: 96px;
+  height: 96px;
   flex: none;
   background: none;
   border: 0;
@@ -328,6 +328,8 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
 }
 .rw svg {
   display: block;
+  width: 96px;
+  height: 96px;
   transform: rotate(-90deg);
 }
 .rw circle {
@@ -355,7 +357,7 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
   text-align: center;
 }
 .rc b {
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 700;
   line-height: 1;
   color: var(--tx);
@@ -438,7 +440,7 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 6px;
-  margin: 0 16px 14px;
+  margin: 0 16px 11px;
 }
 .days button {
   position: relative;
@@ -495,7 +497,7 @@ h3 {
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 12px 0;
+  padding: 10px 0;
   border-top: 1px dashed var(--sep);
 }
 .row:first-of-type {
@@ -694,32 +696,7 @@ h3 {
   font-weight: 800;
   color: var(--mu);
 }
-.wk-dots {
-  display: flex;
-  gap: 3px;
-}
-.wk-dots i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--sep);
-}
-.wk-dots i.ex { background: var(--ok); }
-.wk-dots i.dt { background: var(--ac); }
-.wt-box {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--sep);
-}
-.wt-spark {
-  flex: 1;
-  height: 36px;
-  max-width: 150px;
-}
+
 
 
 
@@ -727,8 +704,8 @@ h3 {
 .add {
   display: block;
   width: calc(100% - 32px);
-  margin: 0 16px 14px;
-  padding: 15px 16px;
+  margin: 0 16px 11px;
+  padding: 13px 16px;
   border: 0;
   border-radius: 22px;
   background: linear-gradient(135deg, var(--ac2), var(--ac) 58%, var(--ok));
@@ -769,19 +746,7 @@ h3 {
   border: 2px solid var(--edge);
   box-shadow: 0 8px 20px rgba(255, 92, 147, 0.22);
 }
-.club-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 3px;
-  padding: 3px 10px;
-  border-radius: 99px;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--ac);
-  background: rgba(255, 92, 147, 0.12);
-  border: 1px dashed var(--edge-ac);
-}
+
 
 /* Toast Notification */
 .toast {
@@ -1213,12 +1178,7 @@ select option {
 }
 
 /* Stat Tile & Sheet Label Styles */
-.kc {
-  color: var(--ac);
-  font-size: 12px;
-  font-weight: 700;
-  margin-top: 2px;
-}
+
 .nt-g {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1249,32 +1209,7 @@ select option {
 }
 
 /* Routine & Skincare Timeline Styles */
-.rt-actions {
-  display: flex;
-  gap: 8px;
-  margin: 0 0 4px;
-  padding: 4px 16px 12px;
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  background: linear-gradient(to bottom, var(--bg) 62%, transparent);
-}
-.rt-addbtn {
-  flex: 1;
-  border: 0;
-  border-radius: 20px;
-  padding: 12px 12px;
-  font-weight: 800;
-  font-size: 14px;
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background: linear-gradient(135deg, var(--ac2), var(--ac) 60%, var(--ok));
-  box-shadow: 0 8px 22px rgba(255, 92, 147, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  transition: transform 0.14s;
-}
+
 .rt-big {
   display: flex;
   align-items: center;
@@ -1558,26 +1493,38 @@ select option {
 .wfx { position: absolute; z-index: 6; pointer-events: none; font-size: 16px; line-height: 1; will-change: transform; }
 .wfx.wring { width: 22px; height: 9px; border: 2px solid #5bbcff; border-radius: 50%; }
 .wfx.wsp { width: 5px; height: 5px; border-radius: 50%; background: #7fd0ff; }
-.hyd { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
-#hyg { position: relative; flex: none; width: 84px; height: 110px; }
-#hyg svg { display: block; transform-origin: 50% 100%; }
-.hy-water { transition: transform 1s cubic-bezier(.2, 1.15, .4, 1); }
+.hyd-card {
+  padding: 11px 14px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(235, 249, 255, 0.92), rgba(255, 242, 250, 0.86));
+  border-color: rgba(140, 214, 255, 0.45);
+}
+.hyd { display: flex; align-items: center; gap: 11px; }
+#hyg { position: relative; flex: none; width: 40px; height: 50px; }
+#hyg svg { width: 40px; height: 50px; display: block; transform-origin: 50% 100%; }
+.hy-water { transition: transform .85s cubic-bezier(.2, 1.15, .4, 1); }
 .hy-wave { animation: hySl 2.6s linear infinite; }
 .hy-wave2 { animation: hySl 4.4s linear infinite reverse; }
 @keyframes hySl { to { transform: translateX(40px); } }
 .hy-b { animation: hyB 3.4s ease-in infinite; }
 @keyframes hyB { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-34px); opacity: 0; } }
-.hy-side { flex: 1; min-width: 0; }
-.hy-big b { font: 700 32px 'Fredoka', system-ui, sans-serif; color: #3aa6f0; }
-.hy-big span { font-size: 13px; color: var(--mu); margin-left: 6px; }
-.hy-ml { font-size: 12.5px; color: var(--mu); }
-.hy-dots { display: flex; gap: 5px; margin: 8px 0 12px; }
-.hy-dot { width: 14px; height: 6px; border-radius: 99px; background: rgba(91, 188, 255, .25); transition: background .4s; }
-.hy-dot.on { background: linear-gradient(90deg, #9be7ff, #3aa6f0); }
-.hy-btns { display: flex; gap: 8px; }
-.hy-add { flex: 1; border: 0; border-radius: 16px; padding: 12px; font: 700 15px 'Fredoka', system-ui, sans-serif; color: #fff; background: linear-gradient(135deg, #7fd8ff, #3aa6f0); box-shadow: 0 6px 16px rgba(58, 166, 240, .35); transition: transform .15s; }
-.hy-add:active { transform: scale(.95); }
-.hy-minus { width: 46px; border: 0; border-radius: 16px; background: rgba(91, 188, 255, .16); color: #3aa6f0; font: 700 22px system-ui, sans-serif; }
+.hy-mid { flex: 1; min-width: 0; }
+.hy-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.hy-top b { font: 700 15px 'Fredoka', system-ui, sans-serif; color: #2794e6; }
+.hy-top small { font-size: 11.5px; font-weight: 700; color: var(--mu); }
+.hy-dots { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: 7px; }
+.hy-dot { height: 6px; border-radius: 99px; background: rgba(91, 188, 255, .24); transition: background .35s, transform .2s; }
+.hy-dot.on { background: linear-gradient(90deg, #8ee2ff, #3aa6f0); }
+.hy-btns { display: flex; align-items: center; gap: 6px; flex: none; }
+.hy-minus { width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(91, 188, 255, .18); color: #2794e6; font: 700 18px/1 system-ui, sans-serif; display: grid; place-content: center; transition: transform .12s; }
+.hy-add { height: 36px; border: 0; border-radius: 99px; padding: 0 13px; font: 700 13.5px 'Fredoka', system-ui, sans-serif; color: #fff; background: linear-gradient(135deg, #7fd8ff, #3aa6f0); box-shadow: 0 5px 14px rgba(58, 166, 240, .35); white-space: nowrap; transition: transform .12s; }
+.hy-add:active, .hy-minus:active { transform: scale(.93); }
+.meal-empty { padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.meal-empty h3 { margin: 0; font-size: 14.5px; }
+.ex-head { cursor: pointer; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ex-head .ex-ed { font-size: 11.5px; color: var(--mu); opacity: .75; flex: none; }
+.ex-meta { color: var(--mu); font-size: 12.5px; margin-top: 1px; }
+.ex-meta b { color: var(--ac); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .hy-wave, .hy-wave2, .hy-b { animation: none !important; } }
 .fd-act { display: flex; gap: 8px; margin-top: 10px; }
 .fd-act .add { flex: 1; margin: 0; }
@@ -1685,14 +1632,13 @@ select option {
             </div>
             <div class="hd-r">
               <button class="pill-btn td-rt" data-a="td">↩ Today</button>
-              <button class="thm-btn" data-a="pal" aria-label="Switch pastel palette">🎨</button>
               <button class="thm-btn" data-a="tab" data-i="4" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
             </div>
           </div>
         </header>
 
-        <div class="card" id="rthero"></div>
         <div class="days" id="rdays"></div>
+        <div class="card" id="rthero"></div>
         <div id="rtlist"></div>
       </section>
 
@@ -1709,19 +1655,19 @@ select option {
             </div>
             <div class="hd-r">
               <button class="pill-btn td-sk" data-a="td">↩ Today</button>
-              <button class="thm-btn" data-a="pal" aria-label="Switch pastel palette">🎨</button>
               <button class="thm-btn" data-a="tab" data-i="4" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
             </div>
           </div>
         </header>
 
-        <div class="card" id="skhero"></div>
         <div class="days" id="skdays"></div>
-        <div class="card sk-am-card" id="skam"></div>
-        <div class="card sk-pm-card" id="skpm"></div>
+        <div class="card" id="skhero"></div>
+        <div id="sk-daily">
+          <div class="card sk-am-card" id="skam"></div>
+          <div class="card sk-pm-card" id="skpm"></div>
+        </div>
         <div class="card sk-wk-card" id="skweekly"></div>
         <button class="add" data-a="skAdd">＋ Add skincare step 🌸</button>
-        <div class="card" id="skwk"></div>
       </section>
 
       <!-- ==================== TAB 2: EXERCISE ==================== -->
@@ -1737,11 +1683,12 @@ select option {
             </div>
             <div class="hd-r">
               <button class="pill-btn td-ex" data-a="td">↩ Today</button>
-              <button class="thm-btn" data-a="pal" aria-label="Switch pastel palette">🎨</button>
               <button class="thm-btn" data-a="tab" data-i="4" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
             </div>
           </div>
         </header>
+
+        <div class="days" id="days"></div>
 
         <div class="card hero">
           <button class="rw" data-a="nextSet" aria-label="Complete next set">
@@ -1758,30 +1705,8 @@ select option {
           </div>
         </div>
 
-        <div class="days" id="days"></div>
-
-        <div class="card">
-          <h3><span id="dt"></span><span id="dr" style="display:flex;align-items:center;gap:6px"></span></h3>
-          <div id="cir"></div>
-          <div id="exl"></div>
-          <button class="add alt" data-a="exAdd" style="width:100%;margin:12px 0 0">＋ Add exercise 💪</button>
-        </div>
-
-        <div class="card">
-          <h3><span>🌸 Weekly Consistency &amp; Weight</span><span id="wkstrk"></span></h3>
-          <div class="wk-grid" id="wkgrid"></div>
-          <div class="wt-box">
-            <div>
-              <small style="color:var(--mu);font-size:11.5px;display:block;font-weight:700">Current weight</small>
-              <b id="wtval" style="font-size:19px">-- kg</b>
-            </div>
-            <svg class="wt-spark" id="wtspark" viewBox="0 0 140 36"></svg>
-            <button class="note-pill has" data-a="wt">+ Log weight</button>
-          </div>
-        </div>
-
-        <div class="card collapsible" data-k="wu">
-          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="true"><span>🔥 2-Min Warm-Up (Mon–Sat)</span><i class="cl-chev" aria-hidden="true"></i></h3>
+        <div class="card collapsible" data-k="wu" data-shut="1">
+          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="false"><span>🔥 2-Min Warm-Up (Mon–Sat)</span><i class="cl-chev" aria-hidden="true"></i></h3>
           <div class="cl-wrap"><div class="cl-in">
             <div class="row"><span class="tip-num">1</span><div class="nm"><span>March in place</span><small>30 s — swing your arms gently to warm up.</small></div></div>
             <div class="row"><span class="tip-num">2</span><div class="nm"><span>Arm circles</span><small>30 s — forward and backward to open shoulders.</small></div></div>
@@ -1790,8 +1715,15 @@ select option {
           </div></div>
         </div>
 
-        <div class="card collapsible" data-k="prog">
-          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="true"><span>🎀 4-Week Progression</span><i class="cl-chev" aria-hidden="true"></i></h3>
+        <div class="card">
+          <h3><span id="dt"></span><span id="dr" style="display:flex;align-items:center;gap:6px"></span></h3>
+          <div id="cir"></div>
+          <div id="exl"></div>
+          <button class="add alt" data-a="exAdd" style="width:100%;margin:10px 0 0">＋ Add exercise 💪</button>
+        </div>
+
+        <div class="card collapsible" data-k="prog" data-shut="1">
+          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="false"><span>🎀 4-Week Progression</span><i class="cl-chev" aria-hidden="true"></i></h3>
           <div class="cl-wrap"><div class="cl-in">
             <div class="row"><span class="tip-num">1</span><div class="nm"><span>Week 1 · Smooth form</span><small>Do 2–3 sets per move and stop with 2–3 clean reps left in the tank.</small></div></div>
             <div class="row"><span class="tip-num">2</span><div class="nm"><span>Week 2 · Slow tempo</span><small>Complete all 3 sets using a 3-second lowering phase on squats, lunges, push-ups, and dips.</small></div></div>
@@ -1799,6 +1731,8 @@ select option {
             <div class="row"><span class="tip-num">4</span><div class="nm"><span>Week 4+ · Level up</span><small>Lower your push-up surface, lean further back on doorframe rows, or hold a filled water bottle/backpack.</small></div></div>
           </div></div>
         </div>
+
+
       </section>
 
       <!-- ==================== TAB 3: DIET & CALORIES ==================== -->
@@ -1814,11 +1748,12 @@ select option {
             </div>
             <div class="hd-r">
               <button class="pill-btn td-dt" data-a="td">↩ Today</button>
-              <button class="thm-btn" data-a="pal" aria-label="Switch pastel palette">🎨</button>
               <button class="thm-btn" data-a="tab" data-i="4" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
             </div>
           </div>
         </header>
+
+        <div class="days" id="dd"></div>
 
         <div class="card">
           <div class="hero" style="padding:0;background:none;border:0;box-shadow:none;margin:0">
@@ -1838,10 +1773,7 @@ select option {
           <div class="m-bars" id="mbars"></div>
         </div>
 
-        <div class="days" id="dd"></div>
-
-        <div class="card">
-          <h3><span>💧 Hydration</span><span id="wtxt">0 / 8 glasses (0.0 L)</span></h3>
+        <div class="card hyd-card">
           <div class="hyd" id="wrow"></div>
         </div>
 
@@ -1873,6 +1805,11 @@ select option {
           <div id="prof"></div>
         </div>
 
+        <div class="card collapsible" data-k="st">
+          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="true"><span>🔥 Streaks &amp; badges</span><i class="cl-chev" aria-hidden="true"></i></h3>
+          <div class="cl-wrap"><div class="cl-in"><div id="st_c"></div></div></div>
+        </div>
+
         <div class="card collapsible" data-k="wt">
           <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="true"><span>⚖️ Weight history</span><i class="cl-chev" aria-hidden="true"></i></h3>
           <div class="cl-wrap"><div class="cl-in">
@@ -1883,8 +1820,8 @@ select option {
           </div></div>
         </div>
 
-        <div class="card collapsible" data-k="bm">
-          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="true"><span>📏 Body measurements</span><i class="cl-chev" aria-hidden="true"></i></h3>
+        <div class="card collapsible" data-k="bm" data-shut="1">
+          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="false"><span>📏 Body measurements</span><i class="cl-chev" aria-hidden="true"></i></h3>
           <div class="cl-wrap"><div class="cl-in">
           <div class="nt-g" id="bm-tiles" style="grid-template-columns:repeat(3,1fr)"></div>
           <button class="add alt" data-a="bm" style="width:100%;margin:12px 0 6px">+ Log measurements 🌸</button>
@@ -1892,24 +1829,19 @@ select option {
           </div></div>
         </div>
 
-        <div class="card collapsible" data-k="st">
-          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="true"><span>🔥 Streaks &amp; badges</span><i class="cl-chev" aria-hidden="true"></i></h3>
-          <div class="cl-wrap"><div class="cl-in"><div id="st_c"></div></div></div>
-        </div>
-
-        <div class="card collapsible" data-k="lw">
-          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="true"><span>📊 Last week</span><i class="cl-chev" aria-hidden="true"></i></h3>
+        <div class="card collapsible" data-k="lw" data-shut="1">
+          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="false"><span>📊 Last week</span><i class="cl-chev" aria-hidden="true"></i></h3>
           <div class="cl-wrap"><div class="cl-in"><div id="lw_c"></div></div></div>
         </div>
 
-        <div class="card collapsible" data-k="cy">
-          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="true"><span>🌸 Cycle (optional)</span><i class="cl-chev" aria-hidden="true"></i></h3>
-          <div class="cl-wrap"><div class="cl-in"><div id="cy_c"></div></div></div>
+        <div class="card collapsible" data-k="ph" data-shut="1">
+          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="false"><span>📸 Progress photos</span><i class="cl-chev" aria-hidden="true"></i></h3>
+          <div class="cl-wrap"><div class="cl-in"><div id="ph_c"></div></div></div>
         </div>
 
-        <div class="card collapsible" data-k="ph">
-          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="true"><span>📸 Progress photos</span><i class="cl-chev" aria-hidden="true"></i></h3>
-          <div class="cl-wrap"><div class="cl-in"><div id="ph_c"></div></div></div>
+        <div class="card collapsible" data-k="cy" data-shut="1">
+          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="false"><span>🌸 Cycle (optional)</span><i class="cl-chev" aria-hidden="true"></i></h3>
+          <div class="cl-wrap"><div class="cl-in"><div id="cy_c"></div></div></div>
         </div>
 
         <div class="card">
@@ -2173,7 +2105,6 @@ function roll() {
   }
   return changed;
 }
-roll();
 
 /* 3 Switchable Kawaii Pastel Palettes */
 const PALS = [
@@ -2428,7 +2359,6 @@ function updateStatsOnly() {
   });
 
   renderCircuitBanner();
-  renderConsistencyAndWeight();
   R1.to(tot ? dn / tot * 100 : 0);
   R2.to(pct);
 }
@@ -2449,54 +2379,7 @@ function renderCircuitBanner() {
   </div>`;
 }
 
-function renderConsistencyAndWeight() {
-  let activeDays = 0;
-  if ($('#wkgrid')) {
-    $('#wkgrid').innerHTML = WK.map((w, i) => {
-      const P_i = getPlan(i),
-            exTot = P_i.e.reduce((a, e) => a + e[1], 0),
-            exDn = P_i.e.reduce((a, e, j) => a + Math.min(e[1], S.done[i + '-' + j] || 0), 0),
-            dtDn = ((S.log && S.log[i]) || []).length > 0 ? 1 : 0;
-      if (exDn > 0 || dtDn > 0) activeDays++;
-      return `<div class="wk-cell">
-        <span>${w}</span>
-        <div class="wk-dots">
-          <i class="${exTot > 0 && exDn >= exTot ? 'ex' : ''}" title="Workout"></i>
-          <i class="${dtDn ? 'dt' : ''}" title="Diet"></i>
-        </div>
-      </div>`;
-    }).join('');
-  }
-  if ($('#wkstrk')) $('#wkstrk').textContent = `✨ ${activeDays}/7 days active`;
 
-  const wts = [...(S.weights || [])].sort(wcmp);
-  if (!wts.length) {
-    if ($('#wtval')) $('#wtval').textContent = '-- kg';
-    if ($('#wtspark')) $('#wtspark').innerHTML = `<line x1="4" y1="18" x2="136" y2="18" stroke="var(--sep)" stroke-dasharray="3 3" stroke-width="1.5"/>`;
-  } else {
-    const last = wts[wts.length - 1], first = wts[0];
-    const diff = (last.w - first.w).toFixed(1);
-    if ($('#wtval')) $('#wtval').innerHTML = `${last.w} kg <small style="font-size:11.5px;color:${'var(--mu)'}">${diff > 0 ? '+' + diff : diff} kg since start</small>`;
-    const slice = wts.slice(-8);
-    const min = Math.min(...slice.map(x => x.w)) - 0.5,
-          max = Math.max(...slice.map(x => x.w)) + 0.5,
-          rng = Math.max(1, max - min);
-    const pts = slice.map((x, idx) => {
-      const px = slice.length === 1 ? 70 : 8 + (idx / (slice.length - 1)) * 124;
-      const py = 28 - ((x.w - min) / rng) * 20;
-      return `${px.toFixed(1)},${py.toFixed(1)}`;
-    }).join(' ');
-    const area = slice.length > 1 ? `<polygon fill="url(#gArea)" points="8,34 ${pts} 132,34"/>` : '';
-    if ($('#wtspark')) {
-      $('#wtspark').innerHTML = area + `<polyline fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>` +
-        slice.map((x, idx) => {
-          const px = slice.length === 1 ? 70 : 8 + (idx / (slice.length - 1)) * 124;
-          const py = 28 - ((x.w - min) / rng) * 20;
-          return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="var(--ac)"/>`;
-        }).join('');
-    }
-  }
-}
 
 function render() {
   const D = getPlan(S.pd);
@@ -2508,9 +2391,7 @@ function render() {
   if ($('.td-ex')) $('.td-ex').classList.toggle('on', S.pd !== wd());
   if ($('.td-dt')) $('.td-dt').classList.toggle('on', S.mp !== wd());
 
-  const w = clamp(S.waters[S.mp] || 0, 0, 8);
-  if ($('#wtxt')) $('#wtxt').textContent = `${(w * 0.25).toFixed(2).replace(/0$/, '')} / 2 L`;
-  renderHydr(w);
+  renderHydr(clamp(S.waters[S.mp] || 0, 0, 8));
 
   if ($('#dd')) {
     $('#dd').innerHTML = WKF.map((dayName, i) => {
@@ -2544,15 +2425,13 @@ function render() {
       return `<div class="row" data-ex-row="${j}">
         <button class="chk ${all ? 'on' : ''}" data-a="exAll" data-k="${j}" aria-label="Toggle all sets">${all ? '✓' : ''}</button>
         <div class="nm">
-          <span class="ex-title ${all ? 'fin' : ''}">${esc(e[0])}</span>
-          <small>${esc(e[2])}</small>
+          <div class="ex-head" data-a="exEdit" data-k="${j}" role="button" tabindex="0" aria-label="Edit ${esc(e[0])}"><span class="ex-title ${all ? 'fin' : ''}" style="font-weight:700">${esc(e[0])}</span><span class="ex-ed">✎</span></div>
+          <small class="ex-meta">${esc(e[2])} · <b>🔥 ~${kc * e[1]} kcal</b></small>
           ${e[3] ? `<small class="tp">${esc(e[3])}</small>` : ''}
-          <small class="kc">🔥 ~${kc} kcal per ${e[1] > 1 ? 'set' : 'session'}${e[1] > 1 ? ' · ~' + kc * e[1] + ' total' : ''}</small>
           <div class="sets-wrap">
             <div class="sets">${Array.from({ length: e[1] }, (_, i) => `<button data-a="s" data-k="${j}" data-i="${i}" class="${i < c ? 'on' : ''}" aria-label="Set ${i + 1}">${i + 1}</button>`).join('')}</div>
             <button class="note-pill has" data-a="vid" data-k="${j}" aria-label="Watch demo video">▶ Watch</button>
-            <button class="note-pill ${note ? 'has' : ''}" data-a="note" data-k="${j}">📝 ${note ? esc(note.length > 26 ? note.slice(0, 26) + '…' : note) : 'Note'}</button>
-            <button class="note-pill" data-a="exEdit" data-k="${j}" aria-label="Edit exercise">✎ Edit</button>
+            <button class="note-pill ${note ? 'has' : ''}" data-a="note" data-k="${j}">📝 ${note ? esc(note.length > 22 ? note.slice(0, 22) + '…' : note) : 'Note'}</button>
             ${hold ? `<button class="tmr-btn" data-a="holdTmr" data-s="${hold}" data-l="${esc(e[0])}">⏱ ${hold}s</button>` : ''}
           </div>
         </div>
@@ -2583,9 +2462,14 @@ function renderMeas() {
   }).join('');
   $('#bm-list').innerHTML = [...arr].reverse().map(x => `<div class="row"><div class="nm"><span>${new Date(x.d + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</span><small>${BM.filter(([k]) => has(x, k)).map(([k, l]) => l + ' ' + x[k]).join(' · ')}</small></div><button class="x" data-a="bmdel" data-d="${x.d}" aria-label="Delete measurements">✕</button></div>`).join('');
 }
+function isCardShut(c) {
+  const k = c.dataset.k;
+  if (S.cl && k in S.cl) return !!S.cl[k];
+  return c.dataset.shut === '1';
+}
 function applyCl() {
   document.querySelectorAll('.card.collapsible').forEach(c => {
-    const shut = !!(S.cl && S.cl[c.dataset.k]); c.classList.toggle('shut', shut);
+    const shut = isCardShut(c); c.classList.toggle('shut', shut);
     const h = c.querySelector('.cl-hd'); if (h) h.setAttribute('aria-expanded', String(!shut));
   });
 }
@@ -2604,7 +2488,6 @@ function renderProfile() {
       <div class="prof-av"><svg width="46" height="46"><use href="#blushy-mascot"/></svg></div>
       <div>
         <div style="font-family:'Fredoka',sans-serif;font-size:21px;font-weight:600;color:var(--tx)">${pr.name ? esc(pr.name) : 'Add your details'}</div>
-        <span class="club-pill">🎀 Blushy Club Member</span>
       </div>
     </div>
     <div class="nt-g" style="margin-bottom:6px">${tile('Height', pr.h ? ftIn(pr.h) : '--', '')}${tile('Weight', last ? last.w : '--', 'kg')}${tile('BMI', bmi ? bmi.toFixed(1) : '--', '')}${tile('Healthy weight', gr ? gr[0] + '–' + gr[1] : '--', 'kg')}</div>
@@ -2728,42 +2611,48 @@ function renderHydr(w) {
   const row = $('#wrow'); if (!row) return;
   if (!$('#hyg')) {
     const P = 'M10 6 H70 L62 96 Q61 100 57 100 H23 Q19 100 18 96 Z', wave = 'M-40 6 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V120 H-40 Z';
-    row.innerHTML = `<div id="hyg"><svg viewBox="0 0 80 104" width="84" height="110" aria-hidden="true">
+    row.innerHTML = `<div id="hyg"><svg viewBox="0 0 80 104" width="40" height="50" aria-hidden="true">
         <defs><clipPath id="hyc"><path d="${P}"/></clipPath><linearGradient id="hyw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9be7ff"/><stop offset="1" stop-color="#3aa6f0"/></linearGradient></defs>
-        <g clip-path="url(#hyc)"><rect width="80" height="104" fill="#fff" fill-opacity=".55"/>
+        <g clip-path="url(#hyc)"><rect width="80" height="104" fill="#fff" fill-opacity=".65"/>
           <g class="hy-water"><path class="hy-wave2" d="${wave}" fill="#9be7ff" fill-opacity=".55" transform="translate(-14 -3)"/><path class="hy-wave" d="${wave}" fill="url(#hyw)"/>
-            <circle class="hy-b" cx="26" cy="90" r="2.4" fill="#fff" fill-opacity=".7"/><circle class="hy-b" style="animation-delay:1s" cx="48" cy="96" r="1.8" fill="#fff" fill-opacity=".7"/><circle class="hy-b" style="animation-delay:2s" cx="38" cy="100" r="2.1" fill="#fff" fill-opacity=".7"/></g></g>
-        <path d="${P}" fill="none" stroke="#7cc8f5" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 15 L21 74" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/></svg></div>
-      <div class="hy-side"><div class="hy-big"><b id="hy_n">0</b><span>/ 8 glasses</span></div><div class="hy-ml" id="hy_ml"></div>
+            <circle class="hy-b" cx="26" cy="90" r="2.6" fill="#fff" fill-opacity=".75"/><circle class="hy-b" style="animation-delay:1s" cx="48" cy="96" r="2" fill="#fff" fill-opacity=".75"/></g></g>
+        <path d="${P}" fill="none" stroke="#6ec2f5" stroke-width="3.2" stroke-linejoin="round"/><path d="M18 16 L22 72" stroke="#fff" stroke-opacity=".85" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+      <div class="hy-mid">
+        <div class="hy-top"><b id="hy_n">💧 0 / 8</b><small id="hy_ml">0 / 2 L</small></div>
         <div class="hy-dots">${'<i class="hy-dot"></i>'.repeat(8)}</div>
-        <div class="hy-btns"><button type="button" class="hy-minus" data-a="watSub" aria-label="Remove a glass">−</button><button type="button" class="hy-add" id="hy_add" data-a="watAdd">💧 Add glass</button></div></div>`;
+      </div>
+      <div class="hy-btns">
+        <button type="button" class="hy-minus" data-a="watSub" aria-label="Remove a glass">−</button>
+        <button type="button" class="hy-add" id="hy_add" data-a="watAdd">+1 💧</button>
+      </div>`;
   }
   const lv = w / 8, wt = $('.hy-water');
   wt.style.transitionDelay = HY_D;
   wt.style.transform = `translateY(${lv ? 100 - lv * 92 - 6 : 101}px)`;
-  $('#hy_n').textContent = w;
-  $('#hy_ml').textContent = (w * 250).toLocaleString() + ' ml of 2,000 ml';
+  $('#hy_n').textContent = `💧 ${w} / 8`;
+  $('#hy_ml').textContent = `${(w * 0.25).toFixed(2).replace(/\.?0+$/, '')} / 2 L`;
   document.querySelectorAll('.hy-dot').forEach((d, i) => d.classList.toggle('on', i < w));
-  $('#hy_add').textContent = w >= 8 ? 'Goal reached 💙' : '💧 Add glass';
+  $('#hy_add').textContent = w >= 8 ? 'Done 💙' : '+1 💧';
 }
 function waterFx(f) {
-  const g = $('#hyg'); if (!g || RM.matches) return;
+  const g = $('#hyg');
+  if (!g || RM.matches) { if (f.done) showToast('Hydration goal reached 💙'); return; }
   vib(14);
-  const lv = f.b / 8, y = (lv ? 100 - lv * 92 : 100) * 110 / 104, x = 42;
+  const lv = f.b / 8, y = (lv ? 100 - lv * 92 : 100) * 50 / 104, x = 20;
   const mk = (txt, cls, px, py) => { const e = document.createElement('span'); e.className = 'wfx ' + cls; e.textContent = txt; e.style.left = px + 'px'; e.style.top = py + 'px'; g.appendChild(e); return e; };
   const go = (e, kf, o) => { const an = e.animate(kf, { fill: 'both', ...o }); an.onfinish = () => e.remove(); };
-  go(mk('💧', '', x, 0), [{ transform: 'translate(-50%,-34px) scale(.7,1.35)', opacity: 0 }, { opacity: 1, offset: .25 }, { transform: `translate(-50%,${y - 8}px) scale(.85,1.25)`, opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.5,0,1,.65)' });
-  go(mk('', 'wring', x, y), [{ transform: 'translate(-50%,-50%) scale(.3)', opacity: .9 }, { transform: 'translate(-50%,-50%) scale(2.4)', opacity: 0 }], { duration: 640, delay: 330, easing: 'ease-out' });
+  go(mk('💧', '', x, 0), [{ transform: 'translate(-50%,-24px) scale(.7,1.3)', opacity: 0 }, { opacity: 1, offset: .25 }, { transform: `translate(-50%,${y - 6}px) scale(.85,1.2)`, opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.5,0,1,.65)' });
+  go(mk('', 'wring', x, y), [{ transform: 'translate(-50%,-50%) scale(.3)', opacity: .9 }, { transform: 'translate(-50%,-50%) scale(1.9)', opacity: 0 }], { duration: 640, delay: 330, easing: 'ease-out' });
   for (let k = 0; k < 8; k++) {
-    const an = (-165 + k * 19) * Math.PI / 180, d = 18 + Math.random() * 18;
-    go(mk('', 'wsp', x, y), [{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(an) * d}px),calc(-50% + ${Math.sin(an) * d - 8}px))`, opacity: 1, offset: .55 }, { transform: `translate(calc(-50% + ${Math.cos(an) * d * 1.2}px),calc(-50% + ${Math.sin(an) * d + 16}px)) scale(.3)`, opacity: 0 }], { duration: 580, delay: 330, easing: 'cubic-bezier(.2,.7,.4,1)' });
+    const an = (-165 + k * 19) * Math.PI / 180, d = 12 + Math.random() * 14;
+    go(mk('', 'wsp', x, y), [{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(an) * d}px),calc(-50% + ${Math.sin(an) * d - 6}px))`, opacity: 1, offset: .55 }, { transform: `translate(calc(-50% + ${Math.cos(an) * d * 1.2}px),calc(-50% + ${Math.sin(an) * d + 12}px)) scale(.3)`, opacity: 0 }], { duration: 580, delay: 330, easing: 'cubic-bezier(.2,.7,.4,1)' });
   }
   g.firstElementChild.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06,.94)', offset: .3 }, { transform: 'scale(.97,1.05)', offset: .65 }, { transform: 'scale(1)' }], { duration: 520, delay: 330, easing: 'ease-out' });
   if (f.done) {
     setTimeout(() => {
-      for (let k = 0; k < 12; k++) go(mk(k % 3 ? '🫧' : '💙', '', 10 + Math.random() * 64, 90), [{ transform: 'translate(-50%,0) scale(.5)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: `translate(calc(-50% + ${(Math.random() - .5) * 60}px),-${70 + Math.random() * 60}px) scale(1.1)`, opacity: 0 }], { duration: 1300 + Math.random() * 700, delay: k * 70, easing: 'ease-out' });
+      for (let k = 0; k < 10; k++) go(mk(k % 3 ? '🫧' : '💙', '', 6 + Math.random() * 28, 42), [{ transform: 'translate(-50%,0) scale(.5)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: `translate(calc(-50% + ${(Math.random() - .5) * 44}px),-${36 + Math.random() * 42}px) scale(1.05)`, opacity: 0 }], { duration: 1100 + Math.random() * 600, delay: k * 70, easing: 'ease-out' });
       showToast('Hydration goal reached 💙');
-    }, 800);
+    }, 650);
   }
 }
 const vibOK = () => !S.mute && navigator.vibrate;
@@ -3205,7 +3094,10 @@ function renderFoodLog() {
   const L = (S.log && S.log[S.mp]) || [];
   el.innerHTML = FSL.map(([ic, nm], s) => {
     const items = L.filter(e => e.s === s), kc = Math.round(items.reduce((a, e) => a + fdN(e.b, e.g).k, 0));
-    return `<div class="card"><h3><span>${ic} ${nm}</span><span>${kc} kcal</span></h3>${items.map(e => { const n = fdN(e.b, e.g); return `<div class="row"><div class="nm" data-a="fedit" data-id="${e.id}" style="cursor:pointer"><span>${esc(e.n)} · ${e.g} g</span><small>${Math.round(n.k)} kcal · P ${n.p.toFixed(1)} · C ${n.c.toFixed(1)} · F ${n.f.toFixed(1)}</small></div><button class="x" data-a="fdel" data-id="${e.id}" aria-label="Remove">✕</button></div>`; }).join('')}<div class="fd-act"><button class="add alt" data-a="fadd" data-s="${s}">＋ Add food</button>${items.length ? `<button class="add alt" data-a="msave" data-s="${s}">⭐ Save meal</button>` : ''}</div></div>`;
+    if (!items.length) {
+      return `<div class="card meal-empty"><h3><span>${ic} ${nm}</span><span style="color:var(--mu);font-size:12.5px;margin-left:6px">0 kcal</span></h3><button class="note-pill has" data-a="fadd" data-s="${s}">＋ Add</button></div>`;
+    }
+    return `<div class="card"><h3><span>${ic} ${nm}</span><span>${kc} kcal</span></h3>${items.map(e => { const n = fdN(e.b, e.g); return `<div class="row"><div class="nm" data-a="fedit" data-id="${e.id}" style="cursor:pointer"><span>${esc(e.n)} · ${e.g} g</span><small>${Math.round(n.k)} kcal · P ${n.p.toFixed(1)} · C ${n.c.toFixed(1)} · F ${n.f.toFixed(1)}</small></div><button class="x" data-a="fdel" data-id="${e.id}" aria-label="Remove">✕</button></div>`; }).join('')}<div class="fd-act"><button class="add alt" data-a="fadd" data-s="${s}">＋ Add food</button><button class="add alt" data-a="msave" data-s="${s}">⭐ Save meal</button></div></div>`;
   }).join('');
 }
 function fdSearch() {
@@ -3224,7 +3116,7 @@ function fdSearch() {
   }).join('') : '<p class="hint" style="margin:8px 0">No match. Tap “Create my own food” 💕</p>';
 }
 function fdShow() {
-  $('#fd_res').style.display = 'none'; $('#fd_acts').style.display = 'none'; $('#fd_scan').style.display = 'none'; $('#fd_new').style.display = 'none'; $('#fd_sel').style.display = 'block';
+  $('#fd_q').style.display = 'none'; $('#fd_res').style.display = 'none'; $('#fd_acts').style.display = 'none'; $('#fd_scan').style.display = 'none'; $('#fd_new').style.display = 'none'; $('#fd_sel').style.display = 'block';
   $('#sv').style.display = 'block';
   $('#fd_n').textContent = FD.sel.n; wlSet('fd_g', FD.g || FD.sel.sv || 100); fdPv();
 }
@@ -3346,7 +3238,7 @@ const SH = {
   cyc: {
     t: 'Log period start 🌸',
     customHtml: () => `<label>First day of your period<input id="cy_d" type="date" max="${localDay()}" value="${localDay()}"></label><p class="nt-note" style="margin:6px 0 0">Stays on this phone. Estimates only, not medical advice.</p>`,
-    ok: () => { const d = $('#cy_d').value; if (!d) { showToast('Pick a date'); return false; } S.cyc = S.cyc || { on: 1, starts: [] }; S.cyc.on = 1; S.cyc.starts = [...new Set([...S.cyc.starts, d])].sort().slice(-12); showToast('Saved 🌸'); }
+    ok: () => { const d = $('#cy_d').value; if (!d) { showToast('Pick a date'); return false; } if (d > localDay()) { showToast('That date is in the future'); return false; } S.cyc = S.cyc || { on: 1, starts: [] }; S.cyc.on = 1; S.cyc.starts = [...new Set([...S.cyc.starts, d])].sort().slice(-12); showToast('Saved 🌸'); }
   },
   meas: {
     t: 'Body Measurements 📏',
@@ -3365,6 +3257,7 @@ const SH = {
     },
     ok: () => {
       const d = $('#bm_d').value; if (!d) { showToast('Pick a date'); return false; }
+      if (d > localDay()) { showToast('That date is in the future'); return false; }
       const vals = {}; BM.forEach(([k]) => { if (BMV[k] != null) vals[k] = BMV[k]; });
       if (!Object.keys(vals).length) { showToast('Tap a measurement and scroll to its value'); return false; }
       S.meas = S.meas || [];
@@ -3437,14 +3330,8 @@ const SH = {
         <span>🎯 ${calGoal().toLocaleString()} kcal · ${goalSub}</span>
         <span style="color:var(--ac)">Edit ✎</span>
       </button>
-      <div class="swp-l" style="margin-top:2px">Backup</div>
-      <div style="display:flex;gap:8px;margin-bottom:8px">
-        <button type="button" class="chip" style="flex:1;padding:10px" data-a="expFile">⬇ Export backup</button>
-        <button type="button" class="chip" style="flex:1;padding:10px" data-a="impFile">⬆ Import backup</button>
-      </div>
-      <p class="nt-note" style="margin:0 0 12px">Export saves everything (workouts, meals, weights, profile) as a file. Import that file on any device to restore it.</p>
-      <button type="button" class="chip" style="width:100%;padding:10px;margin-bottom:12px" data-a="rstWk">↺ Reset This Week</button>
-      <input type="file" id="cfg_file" accept=".json,application/json" hidden>`;
+      <button type="button" class="chip" style="width:100%;padding:10px;margin-bottom:10px" data-a="rstWk">↺ Reset This Week</button>
+      <p class="nt-note" style="margin:0 0 8px">Need to export or restore a backup? Scroll to <b>💾 Your data</b> at the bottom of Profile.</p>`;
     },
     ok: () => {}
   }
@@ -3474,9 +3361,9 @@ function rtList(day) {
     const s = toMin(r.s);
     let e = r.e && TM.test(r.e) ? toMin(r.e) : (i < L.length - 1 ? toMin(L[i + 1].s) : s + 60);
     if (e <= s) e = r.e && TM.test(r.e) ? 1440 : s + 30;
-    return { ...r, _s: s, _e: Math.min(e, 1440) };
+    return { ...r, _s: s, _e: Math.min(e, 1440), _chkId: String(r.id), _carry: false };
   });
-  const pv = (day + 6) % 7, carry = S.routine.filter(r => rtOk(r) && r.d.includes(pv) && r.e && TM.test(r.e) && toMin(r.e) < toMin(r.s)).map(r => ({ ...r, _s: 0, _e: toMin(r.e) }));
+  const pv = (day + 6) % 7, carry = S.routine.filter(r => rtOk(r) && r.d.includes(pv) && r.e && TM.test(r.e) && toMin(r.e) < toMin(r.s)).map(r => ({ ...r, s: '00:00', _s: 0, _e: toMin(r.e), _chkId: r.id + '-c', _carry: true }));
   return own.concat(carry).sort((a, b) => a._s - b._s);
 }
 function rtState() {
@@ -3498,15 +3385,16 @@ function rtDayLbl(dl) {
 
 function setHTML(el, h) { if (el._h !== h) { el._h = h; el.innerHTML = h; } }
 const firstEmoji = s => { s = s.trim(); if (!s) return ''; if (window.Intl && Intl.Segmenter) { for (const g of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s)) return g.segment; } return Array.from(s)[0]; };
+const rtHas = (arr, chkId) => arr.some(x => String(x) === String(chkId));
 function renderRoutine() {
   const st = rtState(), L = st.list, done = S.rdone[rdKey()] || [];
-  const total = L.length, dn = L.filter(r => done.includes(r.id)).length;
+  const total = L.length, dn = L.filter(r => rtHas(done, r._chkId)).length;
   if ($('.td-rt')) $('.td-rt').classList.toggle('on', S.rp !== wd());
 
   if ($('#rdays')) {
     $('#rdays').innerHTML = Array.from({ length: 7 }, (_, i) => {
       const l = rtList(i), dd = S.rdone[isoWeekKey() + '-' + i] || [];
-      const ok = l.length && l.every(r => dd.includes(r.id));
+      const ok = l.length && l.every(r => rtHas(dd, r._chkId));
       return `<button data-a="rtSel" data-i="${i}" class="${i === S.rp ? 'on' : ''} ${ok ? 'ok' : ''} ${i === wd() ? 'td' : ''}" aria-label="${WKF[i]}">${WK[i]}</button>`;
     }).join('');
   }
@@ -3524,19 +3412,19 @@ function renderRoutine() {
   }
 
   const row = r => {
-    const isDone = done.includes(r.id), isCur = !!(st.cur && st.cur.id === r.id), past = st.isToday && r._e <= st.now;
+    const isDone = rtHas(done, r._chkId), isCur = !!(st.cur && st.cur._chkId === r._chkId), past = st.isToday && r._e <= st.now;
     const f = fmt12(r.s), parts = [], dl = rtDayLbl(r.d);
     if (r.e) parts.push('until ' + t12(r.e));
-    if (dl) parts.push(dl);
+    if (dl && !r._carry) parts.push(dl);
     const pct = isCur ? clamp(Math.round((st.now - r._s) / (r._e - r._s) * 100), 3, 100) : 0;
-    return `<div class="rt-row ${isCur ? 'cur' : ''} ${past ? 'past' : ''}" data-rt="${r.id}">
+    return `<div class="rt-row ${isCur ? 'cur' : ''} ${past ? 'past' : ''}" data-rt="${r._chkId}">
       <div class="rt-time"><b>${f.t}</b><small>${f.ap}</small></div>
       <div class="rt-rail"><i></i></div>
       <div class="rt-body">
         ${isCur ? '<span class="rt-flag">🎀 Now</span>' : ''}
         <span class="rt-ic">${esc(r.ic || '🌸')}</span>
         <div class="nm" data-a="rtEdit" data-id="${r.id}"><span class="${isDone ? 'fin' : ''}">${esc(r.n)}</span>${r.note ? `<small class="tp">${esc(r.note)}</small>` : ''}${parts.length ? `<small>${esc(parts.join(' · '))}</small>` : ''}${isCur ? `<div class="rt-prog"><i style="width:${pct}%"></i></div>` : ''}</div>
-        <button class="chk ${isDone ? 'on' : ''}" data-a="rtChk" data-id="${r.id}" aria-label="Mark done">${isDone ? '✓' : ''}</button>
+        <button class="chk ${isDone ? 'on' : ''}" data-a="rtChk" data-chk="${r._chkId}" aria-label="Mark done">${isDone ? '✓' : ''}</button>
         <button class="x" data-a="rtDelRow" data-id="${r.id}" aria-label="Remove routine" style="margin-left:0">✕</button>
       </div>
     </div>`;
@@ -3548,7 +3436,7 @@ function renderRoutine() {
       <p class="hint" style="margin:6px 0 14px">Build your routine from scratch with your own times, icons, notes, and repeat days!</p>
       <button type="button" class="add" data-a="rtAdd" style="width:100%;margin:0">＋ Add routine from scratch ✨</button></div>`;
   } else {
-    if (total) html += `<div class="rt-tl">${L.map(row).join('')}</div><p class="hint" style="text-align:center;margin:0 16px 14px">Tap a routine to edit · tick ✓ when done · tap ✕ to remove</p>`;
+    if (total) html += `<div class="rt-tl">${L.map(row).join('')}</div>`;
     html += `<button class="add" data-a="rtAdd">＋ Add routine ✨</button>`;
   }
   if ($('#rtlist')) setHTML($('#rtlist'), html);
@@ -3595,7 +3483,7 @@ function jumpNow(auto) {
     if (!auto) showToast(S.routine.length ? 'All done for today 🌙' : 'Add your first routine 🌸');
     return;
   }
-  const el = RTSEC.querySelector(`[data-rt="${t.id}"]`), btn = document.querySelector('.seg button[data-i="0"]');
+  const el = RTSEC.querySelector(`[data-rt="${t._chkId}"]`), btn = document.querySelector('.seg button[data-i="0"]');
   if (!el || !btn) return;
   const sr = RTSEC.getBoundingClientRect(), start = RTSEC.scrollTop, max = Math.max(0, RTSEC.scrollHeight - RTSEC.clientHeight);
   const top = clamp(start + el.getBoundingClientRect().top - sr.top - 150, 0, max);
@@ -3608,7 +3496,7 @@ function jumpNow(auto) {
   RS.set(start);
   RS.to(top, 0.82, 0.7);
   flyBuddy(from, to, ms, () => {
-    const live = RTSEC.querySelector(`[data-rt="${t.id}"]`) || el;
+    const live = RTSEC.querySelector(`[data-rt="${t._chkId}"]`) || el;
     live.classList.add('arrive');
     burst(to.x, to.y);
     setTimeout(() => { live.classList.remove('arrive'); RTBUSY = false; }, 1900);
@@ -3665,6 +3553,15 @@ const skWkKey = () => isoWeekKey() + '-wk';
 const skFor = day => S.skin.filter(r => skOk(r) && (r.t === 'am' || r.t === 'pm') && r.d.includes(day));
 const skWeekly = () => S.skin.filter(r => skOk(r) && r.t === 'wk');
 
+function syncSkinOrder() {
+  const amEl = $('#skam'), pmEl = $('#skpm'), dailyWrap = $('#sk-daily');
+  if (!dailyWrap || !amEl || !pmEl) return;
+  if (new Date().getHours() >= 17) {
+    if (dailyWrap.firstElementChild !== pmEl) dailyWrap.append(pmEl, amEl);
+  } else {
+    if (dailyWrap.firstElementChild !== amEl) dailyWrap.append(amEl, pmEl);
+  }
+}
 function renderSkin() {
   const td = wd(), sel = S.sp, isToday = sel === td;
   const L = skFor(sel), done = S.skdone[skKey(sel)] || [];
@@ -3696,8 +3593,10 @@ function renderSkin() {
     const l = L.filter(r => r.t === t);
     return `<h3><span>${title}</span><span>${l.filter(r => done.includes(r.id)).length} / ${l.length}</span></h3>` + (l.length ? l.map(rows).join('') : '<p class="hint">Nothing scheduled today.</p>');
   };
-  $('#skam').innerHTML = card('am', '☀️ Morning Glow');
-  $('#skpm').innerHTML = card('pm', '🌙 Night Care');
+  const amEl = $('#skam'), pmEl = $('#skpm'), dailyWrap = $('#sk-daily');
+  amEl.innerHTML = card('am', '☀️ Morning Glow');
+  pmEl.innerHTML = card('pm', '🌙 Night Care');
+  syncSkinOrder();
 
   /* Weekly Skincare Treatments Card */
   const wkRows = wkL.map(r => {
@@ -3708,14 +3607,9 @@ function renderSkin() {
       <button class="chk ${on ? 'on' : ''}" data-a="skWkChk" data-id="${r.id}" aria-label="Mark weekly step done">${on ? '✓' : ''}</button>
       <button class="x" data-a="skDelRow" data-id="${r.id}" aria-label="Remove skincare step" style="margin-left:0">✕</button></div>`;
   }).join('');
-  $('#skweekly').innerHTML = `<h3><span>🌸 Weekly Care</span><span style="display:flex;align-items:center;gap:6px">${wkTot ? wkDn + ' / ' + wkTot : ''}<button type="button" class="note-pill has" data-a="skAddWk" style="height:25px;padding:0 9px;font-size:11px">＋ Add</button></span></h3>` +
+  $('#skweekly').innerHTML = `<h3><span>🌸 Weekly Care</span><span>${wkTot ? wkDn + ' / ' + wkTot : ''}</span></h3>` +
     (wkTot ? `<div class="m-bar" style="margin:4px 0 6px"><i style="width:${Math.round(wkDn / wkTot * 100)}%;background:linear-gradient(90deg,#6cd9bc,var(--ac))"></i></div>` + wkRows
-      : '<p class="hint">Add weekly pamper steps like face masks, exfoliation, or lip scrubs ✨</p>');
-
-  $('#skwk').innerHTML = `<h3><span>💖 This week</span></h3><div class="wk-grid">${Array.from({ length: 7 }, (_, i) => {
-    const l = skFor(i), dd = S.skdone[skKey(i)] || [], ok = l.length && l.every(r => dd.includes(r.id));
-    return `<div class="wk-cell" style="${i === td ? 'outline:2px solid var(--ac);outline-offset:-2px' : ''}">${WK[i]}<span style="font-size:15px">${ok ? '💖' : l.length ? '·' : '–'}</span></div>`;
-  }).join('')}</div>`;
+      : '<p class="hint">Add weekly pamper steps like face masks, exfoliation, or lip scrubs below ✨</p>');
 }
 
 SH.sk = {
@@ -3778,6 +3672,7 @@ function openSheet(m) {
 }
 function closeSheet(d = 1, v = 0) {
   stopScan();
+  H = Math.max(sh.offsetHeight || 0, 420);
   isOpen = 0;
   sh.style.bottom = '0px';
   scrim.style.pointerEvents = 'none';
@@ -3793,10 +3688,11 @@ $('#sv').onclick = () => {
 scrim.onclick = () => closeSheet();
 $('#vid').addEventListener('click', e => { if (e.target === $('#vid')) closeVid(); });
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeVid(); closeCfm(); if (isOpen) closeSheet(); }
+  if (e.key === 'Escape') { const phv = $('#phv'); if (phv) phv.remove(); closeVid(); closeCfm(); if (isOpen) closeSheet(); }
   if (e.key === 'Enter' && isOpen && document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.id !== 'fd_q' && !/^(fn_|bc_)/.test(document.activeElement.id)) $('#sv').click();
 });
 grab.addEventListener('pointerdown', e => {
+  H = Math.max(sh.offsetHeight || 0, 420);
   SS.stop();
   sd = { id: e.pointerId, y: e.clientY, s: SS.x, l: 0 };
   hist = [[e.clientY, e.timeStamp]];
@@ -3840,15 +3736,6 @@ document.addEventListener('click', e => {
     affirmIdx++;
     return;
   }
-  if (a === 'pal') {
-    const idx = PALS.findIndex(p => p[0] === (S.palette || 'strawberry'));
-    const next = PALS[(idx + 1) % PALS.length];
-    S.palette = next[0];
-    applyPalette(S.palette);
-    save();
-    showToast(next[1]);
-    return;
-  }
   if (a === 'setPal') {
     S.palette = b.dataset.v;
     applyPalette(S.palette);
@@ -3880,9 +3767,9 @@ document.addEventListener('click', e => {
     }
     FD.sel = x; FD.g = 0; fdShow(); return;
   }
-  if (a === 'fchg') { FD.sel = null; $('#fd_sel').style.display = 'none'; $('#fd_res').style.display = 'block'; $('#fd_acts').style.display = 'flex'; $('#sv').style.display = 'none'; return; }
+  if (a === 'fchg') { FD.sel = null; $('#fd_sel').style.display = 'none'; $('#fd_q').style.display = ''; $('#fd_res').style.display = 'block'; $('#fd_acts').style.display = 'flex'; $('#sv').style.display = 'none'; return; }
   if (a === 'fg') { wlSet('fd_g', +b.dataset.g); if (FD.sel) fdPv(); return; }
-  if (a === 'fnew') { $('#fd_new').style.display = $('#fd_new').style.display === 'none' ? 'block' : 'none'; return; }
+  if (a === 'fnew') { const on = $('#fd_new').style.display === 'none'; if (on) { stopScan(); $('#fd_scan').style.display = 'none'; } $('#fd_new').style.display = on ? 'block' : 'none'; return; }
   if (a === 'fnewok') {
     const n = $('#fn_n').value.trim().slice(0, 40), num = id => { const v = parseFloat(($('#' + id).value || '').replace(',', '.')); return isNaN(v) ? null : v; };
     const sv = num('fn_s') || 100, k = num('fn_k'), p = num('fn_p') || 0, c = num('fn_c') || 0, f = num('fn_f') || 0;
@@ -3894,7 +3781,7 @@ document.addEventListener('click', e => {
   }
   if (a === 'msave') { const sl = +b.dataset.s, items = ((S.log && S.log[S.mp]) || []).filter(e => e.s === sl); if (!items.length) return; const name = FSL[sl][1] + ': ' + items.slice(0, 2).map(e => e.n.split(' (')[0]).join(' + ') + (items.length > 2 ? ' +' + (items.length - 2) : ''); S.sm = [{ n: name, items: items.map(e => ({ n: e.n, g: e.g, b: e.b })) }, ...(S.sm || []).filter(m => m.n !== name)].slice(0, 20); save(); showToast('Meal saved ⭐ Find it when adding food'); return; }
   if (a === 'msdel') { S.sm.splice(+b.dataset.i, 1); save(); fdSearch(); return; }
-  if (a === 'fscan') { const p = $('#fd_scan'), on = p.style.display === 'none'; p.style.display = on ? 'block' : 'none'; if (on) startScan(); else stopScan(); return; }
+  if (a === 'fscan') { const p = $('#fd_scan'), on = p.style.display === 'none'; if (on) $('#fd_new').style.display = 'none'; p.style.display = on ? 'block' : 'none'; if (on) startScan(); else stopScan(); return; }
   if (a === 'fbc') { const c = $('#bc_in').value.replace(/\D/g, ''); if (c.length < 8) { $('#bc_s').textContent = 'Enter the full barcode digits'; return; } stopScan(); bcLookup(c); return; }
   if (a === 'snd') { S.mute = S.mute ? 0 : 1; save(); renderExtras(); if (!S.mute) { beep(); } return; }
   if (a === 'gm') { S.gm = b.dataset.v; save(); $('#gm_ch').innerHTML = gmChips(); $('#gm_n').innerHTML = gmNote(); render(); return; }
@@ -3906,7 +3793,7 @@ document.addEventListener('click', e => {
   if (a === 'phCmp') { phShow([PH_L[0], PH_L[PH_L.length - 1]]); return; }
   if (a === 'phDel') { askConfirm('Delete this photo?', async () => { try { await phTx('readwrite', st => st.delete(+b.dataset.id)); } catch (e) {} phRender(); }); return; }
   if (a === 'bmc') { BMC = b.dataset.k; $('#bm_ch').innerHTML = bmChips(); bmGo(); return; }
-  if (a === 'cl') { const c = b.closest('.card'); S.cl = S.cl || {}; S.cl[c.dataset.k] = S.cl[c.dataset.k] ? 0 : 1; save(); applyCl(); return; }
+  if (a === 'cl') { const c = b.closest('.card'); S.cl = S.cl || {}; S.cl[c.dataset.k] = isCardShut(c) ? 0 : 1; save(); applyCl(); return; }
   if (a === 'bmdel') {
     askConfirm('Delete these measurements?', () => { S.meas = (S.meas || []).filter(x => x.d !== b.dataset.d); save(); render(); });
     return;
@@ -3939,13 +3826,13 @@ document.addEventListener('click', e => {
     askConfirm('Reset ' + WK[S.pd] + '’s workout back to the default plan?', () => {
       if (S.workouts) delete S.workouts[S.pd];
       Object.keys(S.done).forEach(k => { if (k.startsWith(S.pd + '-')) delete S.done[k]; });
+      Object.keys(S.notes).forEach(k => { if (k.startsWith(S.pd + '-')) delete S.notes[k]; });
       save(); render(); showToast('Workout reset ↺');
     });
     return;
   }
   if (a === 'skSel') { S.sp = i; save(); renderSkin(); return; }
   if (a === 'skAdd') { activeSk = null; skEmo = '🧴'; skWhen = 'am'; skDays = [0, 1, 2, 3, 4, 5, 6]; SH.sk.t = 'New skincare step 🌸'; return openSheet('sk'); }
-  if (a === 'skAddWk') { activeSk = null; skEmo = '🎭'; skWhen = 'wk'; skDays = [0, 1, 2, 3, 4, 5, 6]; SH.sk.t = 'New weekly skincare 🌸'; return openSheet('sk'); }
   if (a === 'skEdit') {
     const r = S.skin.find(x => String(x.id) === b.dataset.id);
     if (!r) return;
@@ -4013,12 +3900,11 @@ document.addEventListener('click', e => {
     return openSheet('rt');
   }
   if (a === 'profBack') return go(prevTab);
-  if (a === 'rtToday') { S.rp = wd(); save(); renderRoutine(); return; }
   if (a === 'rtSel') { S.rp = i; save(); renderRoutine(); return; }
   if (a === 'rtChk') {
-    const id = +b.dataset.id, k = rdKey(), L = S.rdone[k] = S.rdone[k] || [], ix = L.indexOf(id);
+    const cid = b.dataset.chk, k = rdKey(), L = S.rdone[k] = S.rdone[k] || [], ix = L.findIndex(x => String(x) === String(cid));
     if (ix >= 0) L.splice(ix, 1); else {
-      L.push(id); showToast('Lovely, done 💖');
+      L.push(cid); showToast('Lovely, done 💖');
       const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2);
     }
     save(); renderRoutine();
@@ -4062,7 +3948,7 @@ document.addEventListener('click', e => {
   if (a === 'rtDel') {
     askConfirm('Delete this routine?', () => {
       S.routine = S.routine.filter(x => String(x.id) !== String(activeRt));
-      Object.keys(S.rdone).forEach(k => { S.rdone[k] = (S.rdone[k] || []).filter(x => String(x) !== String(activeRt)); });
+      Object.keys(S.rdone).forEach(k => { S.rdone[k] = (S.rdone[k] || []).filter(x => String(x) !== String(activeRt) && String(x) !== activeRt + '-c'); });
       save(); renderRoutine(); closeSheet(); showToast('Routine deleted');
     });
     return;
@@ -4071,7 +3957,7 @@ document.addEventListener('click', e => {
     const delId = b.dataset.id;
     askConfirm('Remove this routine?', () => {
       S.routine = S.routine.filter(x => String(x.id) !== String(delId));
-      Object.keys(S.rdone).forEach(k => { S.rdone[k] = (S.rdone[k] || []).filter(x => String(x) !== String(delId)); });
+      Object.keys(S.rdone).forEach(k => { S.rdone[k] = (S.rdone[k] || []).filter(x => String(x) !== String(delId) && String(x) !== delId + '-c'); });
       save(); renderRoutine(); showToast('Routine removed 🗑️');
     });
     return;
@@ -4103,7 +3989,7 @@ document.addEventListener('click', e => {
     } else download();
     return;
   }
-  if (a === 'impFile') { (b.closest('#sheet') ? $('#cfg_file') : $('#data_file')).click(); return; }
+  if (a === 'impFile') { $('#data_file').click(); return; }
   if (a === 'rstWk') {
     askConfirm('Reset this week’s workouts, food log, water, routine and skincare ticks?', () => {
       S.done = {}; S.waters = {}; S.log = {}; S.rdone = {}; S.skdone = {};
@@ -4203,7 +4089,7 @@ document.addEventListener('click', e => {
       if (chk) { chk.classList.toggle('on', all); chk.textContent = all ? '✓' : ''; }
       if (title) title.classList.toggle('fin', all);
       row.querySelectorAll('.sets button').forEach((sb, idx) => sb.classList.toggle('on', idx < nowC));
-      save(); updateStatsOnly();
+      save(); updateStatsOnly(); renderExtras();
       return;
     }
   }
@@ -4213,7 +4099,7 @@ document.addEventListener('click', e => {
 
 /* Squishy Press Feedback */
 document.addEventListener('pointerdown', e => {
-  const b = e.target.closest('.add,.chk,.x,.seg button,.days button,.sets button,.tmr-btn,.wat-btn,.chip,.thm-btn,.pill-btn,.rw,.cir-btn,.note-pill,.swap-btn,.swp-o,.groc-item,.rt-addbtn,.mascot-wrap,.vid-card button,.cfm-btns button');
+  const b = e.target.closest('.add,.chk,.x,.seg button,.days button,.sets button,.tmr-btn,.chip,.thm-btn,.pill-btn,.rw,.cir-btn,.note-pill,.mascot-wrap,.vid-card button,.cfm-btns button,.hy-add,.hy-minus');
   if (!b) return;
   b.classList.add('pd');
   const u = () => { b.classList.remove('pd'); removeEventListener('pointerup', u); removeEventListener('pointercancel', u); };
@@ -4249,6 +4135,7 @@ document.addEventListener('input', e => {
   }
 });
 
+if (roll()) save();
 H = sh.offsetHeight || 420;
 SS.set(H);
 render();
@@ -4262,10 +4149,10 @@ if (startParam && startParam in startTabMap) {
 sync();
 if (cur === 0) setTimeout(() => jumpNow(true), 700);
 
-document.addEventListener('visibilitychange', () => { if (!document.hidden && roll()) { save(); render(); } });
-setInterval(() => { if (roll()) { save(); render(); } }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (roll()) { save(); render(); } else syncSkinOrder(); } });
+setInterval(() => { if (roll()) { save(); render(); } else syncSkinOrder(); }, 60000);
 
-document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('cl-hd')) { e.preventDefault(); e.target.click(); } });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && (e.target.classList.contains('cl-hd') || e.target.classList.contains('ex-head'))) { e.preventDefault(); e.target.click(); } });
 document.addEventListener('change', async e => {
   if (e.target.id !== 'ph_file' || !e.target.files[0]) return;
   try {
@@ -4277,7 +4164,7 @@ document.addEventListener('change', async e => {
   e.target.value = '';
 });
 document.addEventListener('change', async e => {
-  if (!e.target || (e.target.id !== 'cfg_file' && e.target.id !== 'data_file')) return;
+  if (!e.target || e.target.id !== 'data_file') return;
   const f = e.target.files && e.target.files[0];
   e.target.value = '';
   if (!f) return;
