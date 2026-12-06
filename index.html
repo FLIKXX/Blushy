@@ -1666,6 +1666,180 @@ select option {
   .sp-badge, .sp-badge::before, .sp-badge::after, .sp-bar i { animation: none !important; }
   .sp-bar i { width: 100%; }
 }
+
+#splash.gone { display: none; }
+
+/* Living Hello Kitty Digital Pet Companion */
+#pet-dock {
+  position: fixed;
+  right: max(10px, calc(50% - 250px));
+  bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  pointer-events: none;
+  transition: bottom 0.28s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.25s;
+}
+#pet-dock.lift { bottom: calc(154px + env(safe-area-inset-bottom, 0px)); }
+#pet-dock[hidden] { display: none; }
+#pet-bub {
+  max-width: 215px;
+  padding: 9px 13px;
+  margin-bottom: 10px;
+  border-radius: 18px 18px 4px 18px;
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1.5px solid var(--edge);
+  box-shadow: 0 10px 26px rgba(255, 92, 147, 0.22);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--tx);
+  opacity: 0;
+  transform: translateY(8px) scale(0.92);
+  transform-origin: bottom right;
+  transition: opacity 0.25s, transform 0.3s cubic-bezier(0.2, 1.3, 0.4, 1);
+  pointer-events: none;
+  cursor: pointer;
+}
+#pet-bub.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+#pet-btn {
+  pointer-events: auto;
+  position: relative;
+  width: 64px;
+  height: 74px;
+  flex: none;
+  padding: 2px 0 0;
+  border-radius: 24px;
+  border: 2px solid #fff;
+  background: linear-gradient(155deg, rgba(255, 236, 245, 0.96), rgba(238, 224, 255, 0.94));
+  box-shadow: 0 12px 26px rgba(255, 92, 147, 0.30), inset 0 1.5px 0 #fff;
+  display: grid;
+  place-content: center;
+  animation: petBreathe 3.2s ease-in-out infinite;
+  transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+#pet-btn.joy { animation: petJoy 0.72s cubic-bezier(0.3, 1.7, 0.5, 1) !important; }
+#pet-btn .pet-tag {
+  position: absolute;
+  top: -8px;
+  right: -5px;
+  font-size: 16px;
+  line-height: 1;
+  pointer-events: none;
+  animation: mdFloat 2.2s ease-in-out infinite;
+}
+.pet-svg { overflow: visible; }
+.pet-svg .p-eyes { transform-origin: 40px 37.5px; animation: petBlink 4.6s infinite; }
+.pet-svg .p-happy, .pet-svg .p-sad { opacity: 0; transition: opacity 0.18s; }
+.pet-svg.happy .p-eyes, .pet-svg.excited .p-eyes, .pet-svg.sad .p-eyes { opacity: 0; animation: none; }
+.pet-svg.happy .p-happy, .pet-svg.excited .p-happy { opacity: 1; }
+.pet-svg.happy .p-cheek, .pet-svg.excited .p-cheek { fill: #ff6fa5; opacity: 0.92; }
+.pet-svg.sad .p-sad { opacity: 1; }
+.pet-svg.sleepy .p-eyes { transform: scaleY(0.22); animation: none; }
+.pet-svg .p-bow { transform-origin: 0px 0px; animation: petBow 4.2s ease-in-out infinite; }
+.pet-svg .p-arm-l { transform-origin: 26px 59px; transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.pet-svg .p-arm-r { transform-origin: 54px 59px; transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.pet-svg.happy .p-arm-l, .pet-svg.excited .p-arm-l { animation: petWaveL 0.45s ease-in-out infinite alternate; }
+.pet-svg.happy .p-arm-r, .pet-svg.excited .p-arm-r { animation: petWaveR 0.45s ease-in-out infinite alternate; }
+@keyframes petBreathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.03, 0.98); }
+}
+@keyframes petJoy {
+  0% { transform: scale(1); }
+  28% { transform: translateY(-13px) scale(1.14, 0.92) rotate(-6deg); }
+  62% { transform: translateY(2px) scale(0.94, 1.07) rotate(5deg); }
+  100% { transform: scale(1); }
+}
+@keyframes petBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes petBow {
+  0%, 84%, 100% { transform: rotate(0deg) scale(1); }
+  92% { transform: rotate(9deg) scale(1.07); }
+}
+@keyframes petWaveL {
+  from { transform: rotate(12deg); }
+  to { transform: rotate(36deg) translateY(-2px); }
+}
+@keyframes petWaveR {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(-36deg) translateY(-2px); }
+}
+/* Pet Home Sheet */
+.pet-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 12px 12px;
+  margin-bottom: 12px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(255, 226, 238, 0.65), rgba(235, 222, 255, 0.55));
+  border: 1.5px solid var(--edge);
+}
+.pet-mood-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  margin-bottom: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ac);
+}
+.pet-avatar-btn {
+  border: 0;
+  background: none;
+  padding: 2px;
+  cursor: pointer;
+  animation: petBreathe 2.8s ease-in-out infinite;
+}
+.pet-avatar-btn.joy { animation: petJoy 0.65s cubic-bezier(0.3, 1.7, 0.5, 1) !important; }
+.pet-say {
+  margin-top: 6px;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tx);
+  text-align: center;
+  box-shadow: var(--sh-soft);
+}
+.pet-acts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.pet-acts button {
+  border: 1.5px solid var(--edge);
+  border-radius: 18px;
+  padding: 10px 6px;
+  background: var(--fill);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--tx);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: transform 0.14s;
+}
+.pet-acts button span { font-size: 20px; }
+@media (prefers-reduced-motion: reduce) {
+  #pet-btn, #pet-btn .pet-tag, .pet-svg .p-eyes, .pet-svg .p-bow, .pet-svg .p-arm-l, .pet-svg .p-arm-r, .pet-avatar-btn { animation: none !important; }
+}
 </style>
 </head>
 <body>
@@ -1965,6 +2139,94 @@ select option {
   </div>
 </div>
 
+<!-- Living Hello Kitty Digital Pet -->
+<div id="pet-dock" aria-live="polite">
+  <button type="button" id="pet-bub" data-a="petBub"></button>
+  <button type="button" id="pet-btn" data-a="petOpen" aria-label="Open Blushy Kitty digital pet">
+    <span class="pet-tag" id="pet-tag">💖</span>
+    <svg class="pet-svg" id="pet-svg" viewBox="0 0 80 96" width="56" height="67" aria-hidden="true">
+      <!-- Left & Right Cute Arms (raise up when happy/excited!) -->
+      <g class="p-arm-l">
+        <ellipse cx="22.5" cy="61.5" rx="7.5" ry="5.5" transform="rotate(-28 22.5 61.5)" fill="#fff" stroke="#472242" stroke-width="2.4"/>
+        <path d="M25 56.5 Q20 57.5 19.5 62.5 Q24 63 27 60.5 Z" fill="#ffe0ec"/>
+      </g>
+      <g class="p-arm-r">
+        <ellipse cx="57.5" cy="61.5" rx="7.5" ry="5.5" transform="rotate(28 57.5 61.5)" fill="#fff" stroke="#472242" stroke-width="2.4"/>
+        <path d="M55 56.5 Q60 57.5 60.5 62.5 Q56 63 53 60.5 Z" fill="#ffe0ec"/>
+      </g>
+      <!-- Cute Little White Feet -->
+      <ellipse cx="32" cy="84.5" rx="7.2" ry="5" fill="#fff" stroke="#472242" stroke-width="2.4"/>
+      <ellipse cx="48" cy="84.5" rx="7.2" ry="5" fill="#fff" stroke="#472242" stroke-width="2.4"/>
+      <!-- Full Cute Hello Kitty Body & Pink Overalls Dress -->
+      <path d="M26 54 Q23 68 25 81 Q40 85 55 81 Q57 68 54 54 Q40 50 26 54 Z" fill="#fff" stroke="#472242" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M26.5 62 Q24 72 25.5 81 Q40 85 54.5 81 Q56 72 53.5 62 Z" fill="#ff5c93" stroke="#472242" stroke-width="2.4" stroke-linejoin="round"/>
+      <!-- Overalls Straps & Yellow Buttons -->
+      <path d="M29.5 53 L29.5 64 L35 64 L35 53.5 Z" fill="#ff5c93" stroke="#472242" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M45 53.5 L45 64 L50.5 64 L50.5 53 Z" fill="#ff5c93" stroke="#472242" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32.2" cy="64.5" r="2.5" fill="#ffd646" stroke="#472242" stroke-width="1.4"/>
+      <circle cx="47.8" cy="64.5" r="2.5" fill="#ffd646" stroke="#472242" stroke-width="1.4"/>
+      <!-- Sweet Center Pocket Heart -->
+      <path d="M40 76.5 C37 74.2 35.5 72.3 36.8 70.8 C37.8 69.7 39.2 70.3 40 71.4 C40.8 70.3 42.2 69.7 43.2 70.8 C44.5 72.3 43 74.2 40 76.5 Z" fill="#ffd6e8"/>
+      <!-- Kitty Ears (merged seamlessly with oval head) -->
+      <path d="M21 29.5 Q19 9.5 34 18.5" fill="#fff" stroke="#472242" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M46 18.5 Q61 9.5 59 29.5" fill="#fff" stroke="#472242" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- Wide Oval Kitty Head -->
+      <ellipse cx="40" cy="36" rx="22" ry="17" fill="#fff" stroke="#472242" stroke-width="2.4"/>
+      <!-- Seamless White Ear Interior & Soft Pink Left Ear -->
+      <path d="M22.2 30 Q20.8 12.5 33.5 19.8 Z" fill="#fff"/>
+      <path d="M46.5 19.8 Q59.2 12.5 57.8 30 Z" fill="#fff"/>
+      <path d="M24.2 27 Q23.6 16.5 31.2 21.3 Z" fill="#ffd6e8"/>
+      <!-- Rosy Cheeks -->
+      <ellipse class="p-cheek" cx="26.5" cy="42" rx="4.1" ry="2.4" fill="#ffa2ca" opacity="0.78"/>
+      <ellipse class="p-cheek" cx="53.5" cy="42" rx="4.1" ry="2.4" fill="#ffa2ca" opacity="0.78"/>
+      <!-- Default Blinking Oval Eyes -->
+      <g class="p-eyes">
+        <ellipse cx="30" cy="37.5" rx="2.1" ry="2.8" fill="#472242"/>
+        <circle cx="29.2" cy="36.4" r="0.85" fill="#fff"/>
+        <ellipse cx="50" cy="37.5" rx="2.1" ry="2.8" fill="#472242"/>
+        <circle cx="49.2" cy="36.4" r="0.85" fill="#fff"/>
+      </g>
+      <!-- Happy / Excited Curved Eyes (^ ^) -->
+      <g class="p-happy" fill="none" stroke="#472242" stroke-width="2.4" stroke-linecap="round">
+        <path d="M27 38.2 Q30 34.2 33 38.2"/>
+        <path d="M47 38.2 Q50 34.2 53 38.2"/>
+      </g>
+      <!-- Pouting / Needs Love Eyes -->
+      <g class="p-sad">
+        <ellipse cx="30" cy="38" rx="2.3" ry="2.9" fill="#472242"/>
+        <circle cx="29.2" cy="36.8" r="1.05" fill="#fff"/>
+        <circle cx="30.8" cy="39" r="0.55" fill="#fff"/>
+        <ellipse cx="50" cy="38" rx="2.3" ry="2.9" fill="#472242"/>
+        <circle cx="49.2" cy="36.8" r="1.05" fill="#fff"/>
+        <circle cx="50.8" cy="39" r="0.55" fill="#fff"/>
+        <path d="M26.5 33.8 L32.5 32.2" stroke="#472242" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M53.5 33.8 L47.5 32.2" stroke="#472242" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <!-- Signature Yellow Oval Nose -->
+      <ellipse cx="40" cy="41.5" rx="2.9" ry="2" fill="#ffd646" stroke="#472242" stroke-width="1.35"/>
+      <!-- 3 Whiskers Each Side -->
+      <g stroke="#472242" stroke-width="2" stroke-linecap="round">
+        <line x1="13.5" y1="33" x2="21.5" y2="35"/>
+        <line x1="12.5" y1="39.5" x2="20.8" y2="39"/>
+        <line x1="14.5" y1="46" x2="22" y2="43.5"/>
+        <line x1="66.5" y1="33" x2="58.5" y2="35"/>
+        <line x1="67.5" y1="39.5" x2="59.2" y2="39"/>
+        <line x1="65.5" y1="46" x2="58" y2="43.5"/>
+      </g>
+      <!-- Signature Pink Bow LOCKED onto Right Ear (outer position + inner wiggle!) -->
+      <g transform="translate(52.5 20.5) rotate(22)">
+        <g class="p-bow">
+          <ellipse cx="-6.2" cy="0" rx="5.6" ry="4.8" fill="#ff4c8a" stroke="#472242" stroke-width="2"/>
+          <ellipse cx="6.2" cy="0" rx="5.6" ry="4.8" fill="#ff4c8a" stroke="#472242" stroke-width="2"/>
+          <ellipse cx="-4.3" cy="0.2" rx="2" ry="1.5" fill="#ff8ab5" stroke="#472242" stroke-width="1.2"/>
+          <ellipse cx="4.3" cy="0.2" rx="2" ry="1.5" fill="#ff8ab5" stroke="#472242" stroke-width="1.2"/>
+          <circle cx="0" cy="0" r="3.2" fill="#ff3a7e" stroke="#472242" stroke-width="2"/>
+        </g>
+      </g>
+    </svg>
+  </button>
+</div>
+
 <!-- Bottom Segmented Nav Dock -->
 <nav class="seg">
   <i class="ind" id="ind"></i>
@@ -2145,6 +2407,11 @@ function initOrMigrate() {
   }
   S.skdone = S.skdone && typeof S.skdone === 'object' && !Array.isArray(S.skdone) ? S.skdone : {};
   if (S.goal !== 0 && !(S.goal >= 1200 && S.goal <= 4000)) S.goal = 0;
+  if (!S.gm) S.gm = 'keep';
+  if (!S.pet || typeof S.pet !== 'object') S.pet = { happy: 80, treats: 3, xp: 0, hide: 0 };
+  if (typeof S.pet.happy !== 'number') S.pet.happy = 80;
+  if (typeof S.pet.treats !== 'number') S.pet.treats = 3;
+  if (typeof S.pet.xp !== 'number') S.pet.xp = 0;
 }
 initOrMigrate();
 
@@ -2360,7 +2627,7 @@ function startTmr(sec, lbl) {
   TMR.lbl = lbl || 'Rest Timer';
   TMR.run = 1;
   TMR.end = Date.now() + TMR.rem * 1000;
-  $('#tbar').classList.add('on'); wakeOn();
+  $('#tbar').classList.add('on'); if ($('#pet-dock')) $('#pet-dock').classList.add('lift'); wakeOn();
   updTmr();
   TMR.iv = setInterval(tickTmr, 250);
 }
@@ -2372,7 +2639,7 @@ function updTmr() {
 function stopTmr() {
   clearInterval(TMR.iv);
   TMR.run = 0; wakeOff();
-  $('#tbar').classList.remove('on');
+  $('#tbar').classList.remove('on'); if ($('#pet-dock')) $('#pet-dock').classList.remove('lift');
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { tickTmr(); if (TMR.run) wakeOn(); } });
 
@@ -2528,7 +2795,11 @@ function renderProfile() {
         <div style="font-family:'Fredoka',sans-serif;font-size:21px;font-weight:600;color:var(--tx)">${pr.name ? esc(pr.name) : 'Add your details'}</div>
       </div>
     </div>
-    <div class="nt-g" style="margin-bottom:6px">${tile('Height', pr.h ? ftIn(pr.h) : '--', '')}${tile('Weight', last ? last.w : '--', 'kg')}${tile('BMI', bmi ? bmi.toFixed(1) : '--', '')}${tile('Healthy weight', gr ? gr[0] + '–' + gr[1] : '--', 'kg')}</div>
+    <div class="nt-g" style="margin-bottom:8px">${tile('Height', pr.h ? ftIn(pr.h) : '--', '')}${tile('Weight', last ? last.w : '--', 'kg')}${tile('BMI', bmi ? bmi.toFixed(1) : '--', '')}${tile('Healthy weight', gr ? gr[0] + '–' + gr[1] : '--', 'kg')}</div>
+    <button type="button" class="chip" data-a="g" style="width:100%;padding:10px 12px;margin:2px 0 4px;display:flex;justify-content:space-between;align-items:center">
+      <span>🎯 Daily calorie goal · <b>${calGoal().toLocaleString()} kcal</b> (${S.goal >= 1200 ? 'Custom' : 'Auto · ' + (GMS.find(x => x[0] === (S.gm || 'keep')) || GMS[1])[1]})</span>
+      <span style="color:var(--ac);flex:none;margin-left:6px">Edit ✎</span>
+    </button>
     ${gr && last ? `<p class="nt-note" style="margin:6px 0 0">${last.w >= gr[0] && last.w <= gr[1] ? 'You’re in your healthy weight range 🎉' : last.w > gr[1] ? f1(last.w - gr[1], 1) + ' kg above your healthy weight range' : f1(gr[0] - last.w, 1) + ' kg below your healthy weight range'}</p>` : ''}`;
   const chg = last ? last.w - first.w : 0;
   $('#wh-stats').innerHTML = tile('Start', first ? first.w : '--', 'kg') + tile('Now', last ? last.w : '--', 'kg') + tile('Change', last ? (chg > 0 ? '+' : '') + chg.toFixed(1) : '--', 'kg') + tile('Entries', wts.length, '');
@@ -2719,7 +2990,7 @@ const wlRange = (a, b, st = 1) => { const r = []; for (let v = a; v <= b + 1e-9;
 const wlRow = (...p) => `<div class="wl">${p.join('')}</div>`, wlU = t => `<b>${t}</b>`;
 const localDay = () => { const n = new Date(), p = x => String(x).padStart(2, '0'); return n.getFullYear() + '-' + p(n.getMonth() + 1) + '-' + p(n.getDate()); };
 function logWeight(d, kg) { S.weights = S.weights.filter(x => x.d !== d); S.weights.push({ d, w: kg }); S.weights.sort(wcmp); }
-const calcGoal = (hcm, kg, age) => clamp(Math.round((10 * kg + 6.25 * hcm - 5 * (age || 25) - 161) * 1.55 * ({ cut: .85, keep: 1, gain: 1.1 }[S.gm] || .85) / 25) * 25, 1200, 3000);
+const calcGoal = (hcm, kg, age) => clamp(Math.round((10 * kg + 6.25 * hcm - 5 * (age || 25) - 161) * 1.55 * ({ cut: .85, keep: 1, gain: 1.1 }[S.gm] || 1) / 25) * 25, 1200, 3000);
 function autoGoal() {
   const h = S.prof && S.prof.h, lw = S.weights && S.weights.length ? [...S.weights].sort(wcmp).pop().w : null;
   return h && lw ? calcGoal(h, lw, S.prof.age) : 1700;
@@ -2799,7 +3070,7 @@ function weekSummary() {
   return { workouts: st.wk, waterDays: st.wa, logDays: st.lg, avgK: nd ? Math.round(kc / nd) : 0, avgP: nd ? Math.round(pr / nd) : 0, dW: ws.length > 1 ? Math.round((ws[ws.length - 1].w - ws[0].w) * 10) / 10 : null };
 }
 const GMS = [['cut', 'Lose gently'], ['keep', 'Maintain'], ['gain', 'Build']];
-const gmChips = () => GMS.map(([v, l]) => `<button type="button" class="bm-chip ${(S.gm || 'cut') === v ? 'on' : ''}" data-a="gm" data-v="${v}">${l}</button>`).join('');
+const gmChips = () => GMS.map(([v, l]) => `<button type="button" class="bm-chip ${(S.gm || 'keep') === v ? 'on' : ''}" data-a="gm" data-v="${v}">${l}</button>`).join('');
 const gmNote = () => `Auto goal: <b>${autoGoal().toLocaleString()} kcal</b>, an estimate from your height, weight, age and workouts. For bigger changes, talk to a doctor or dietitian.`;
 function mascotMood() {
   const t = wd(), h = new Date().getHours(), p = getPlan(t), dn = p.e.reduce((a, e, j) => a + Math.min(e[1], S.done[t + '-' + j] || 0), 0), tot = p.e.reduce((a, e) => a + e[1], 0);
@@ -3370,6 +3641,7 @@ const SH = {
       }
       S.rf = [{ n: FD.sel.n, b: FD.sel.b, sv: g }, ...(S.rf || []).filter(x => x.n !== FD.sel.n)].slice(0, 8);
       showToast(FD.edit ? 'Updated ✨' : 'Added 🍓');
+      if (!FD.edit) petReact('food');
     }
   },
   cyc: {
@@ -3462,7 +3734,7 @@ const SH = {
     t: 'Settings ⚙️',
     btn: 'Done',
     customHtml: () => {
-      const styleLbl = (GMS.find(x => x[0] === (S.gm || 'cut')) || GMS[0])[1];
+      const styleLbl = (GMS.find(x => x[0] === (S.gm || 'keep')) || GMS[1])[1];
       const goalSub = S.goal >= 1200 ? 'Custom target' : 'Auto · ' + styleLbl;
       return `<div class="swp-l">Pastel Theme Palette</div>
       <div class="chips" id="cfg_pal">${PALS.map(([id, lbl]) => `<button type="button" class="chip ${(S.palette || 'strawberry') === id ? 'sel' : ''}" data-a="setPal" data-v="${id}">${lbl}</button>`).join('')}</div>
@@ -3471,14 +3743,247 @@ const SH = {
         <span>🎯 ${calGoal().toLocaleString()} kcal · ${goalSub}</span>
         <span style="color:var(--ac)">Edit ✎</span>
       </button>
+      <div class="swp-l">Hello Kitty Digital Pet</div>
+      <button type="button" class="chip" style="width:100%;padding:11px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center" data-a="petToggle">
+        <span>🎀 Blushy Kitty companion</span>
+        <span style="color:var(--ac)" id="cfg_pet_lbl">${S.pet && S.pet.hide ? 'Hidden' : 'Visible ✨'}</span>
+      </button>
       <p class="nt-note" style="margin:0 0 8px">Need to export or restore a backup? Scroll to <b>💾 Your data</b> at the bottom of Profile.</p>`;
     },
     ok: () => {}
   }
 };
 
+
+/* ---------- Living Hello Kitty Digital Pet ---------- */
+let petBubTm = 0, petEmoTm = 0, petBubTab = -1, petLastLine = '', petTempMood = '';
+const petLvl = () => Math.floor((S.pet.xp || 0) / 10) + 1;
+const petTitle = lv => lv >= 10 ? 'Soulmate 👑' : lv >= 6 ? 'Glow Twin ✨' : lv >= 3 ? 'Bestie 💖' : 'New Friend 🎀';
+
+function petEmotionState() {
+  if (petTempMood) return petTempMood;
+  const hr = new Date().getHours();
+  if (hr >= 22 || hr < 5) return 'sleepy';
+  if ((S.pet && S.pet.happy || 80) < 40) return 'sad';
+  if ((S.pet && S.pet.happy || 80) >= 92) return 'happy';
+  return 'idle';
+}
+function petMoodLabel(m) {
+  return ({ excited: '🎉 Super Happy!', happy: '💖 Happy & Proud', sleepy: '💤 Sleepy', sad: '🥺 Needs a hug', idle: '🎀 Cheering you on' })[m] || '🎀 Cheering you on';
+}
+
+function petNudge() {
+  const hr = new Date().getHours(), t = wd();
+  const name = S.prof && S.prof.name ? S.prof.name : 'bestie';
+  if (hr >= 22 || hr < 5) return { msg: `Getting sleepy, ${name}… rest well tonight 🌙💤`, tab: -1, mood: 'sleepy' };
+
+  const st = rtState();
+  if (st.cur) {
+    const done = S.rdone[isoWeekKey() + '-' + t] || [];
+    if (!rtHas(done, st.cur._chkId)) return { msg: `Time for ${st.cur.n}! I believe in you 🎀`, tab: 0, mood: 'cheer' };
+  }
+  const w = S.waters[t] || 0;
+  if (hr >= 10 && w < Math.min(8, Math.floor((hr - 7) / 2))) {
+    return { msg: `Psst ${name}~ let’s sip some water together! (${w}/8) 💧`, tab: 3, mood: 'cheer' };
+  }
+  const sk = skFor(t), skD = S.skdone[skKey(t)] || [];
+  const amLeft = sk.filter(r => r.t === 'am' && !skD.includes(r.id)).length;
+  const pmLeft = sk.filter(r => r.t === 'pm' && !skD.includes(r.id)).length;
+  if (hr < 13 && amLeft) return { msg: `Morning glow time! ${amLeft} skincare step${amLeft > 1 ? 's' : ''} left ✨🧴`, tab: 1, mood: 'cheer' };
+  if (hr >= 19 && pmLeft) return { msg: `Wind down with your night skincare, ${name} 🌙🧴`, tab: 1, mood: 'cheer' };
+
+  const p = getPlan(t), tot = p.e.reduce((a, e) => a + e[1], 0), dn = p.e.reduce((a, e, j) => a + Math.min(e[1], S.done[t + '-' + j] || 0), 0);
+  if (tot && dn < tot && !p.nr && hr >= 8 && hr <= 21) {
+    const nextEx = p.e.find((e, j) => (S.done[t + '-' + j] || 0) < e[1]);
+    return { msg: dn === 0 ? `Ready for ${nextEx ? nextEx[0] : 'today’s workout'}? Even 1 set counts! 💪🎀` : `You’re ${dn}/${tot} sets in! Keep going, superstar 💪✨`, tab: 2, mood: 'cheer' };
+  }
+  if (!((S.log && S.log[t]) || []).length && hr >= 11) {
+    return { msg: `Don’t forget to log your yummy meals today 🍓`, tab: 3, mood: 'cheer' };
+  }
+  const cheers = [
+    `You’re doing amazing today, ${name}! 💖`,
+    `Tap me anytime for a hug or pep talk 🎀`,
+    `So proud of how consistent you are ✨🌸`,
+    `Main character energy all day! 🍓💕`
+  ];
+  return { msg: cheers[Math.floor(Math.random() * cheers.length)], tab: -1, mood: 'happy' };
+}
+
+function petApplyEmotion(el, mood) {
+  if (!el) return;
+  el.classList.remove('happy', 'excited', 'sleepy', 'sad');
+  if (mood === 'happy' || mood === 'excited' || mood === 'sleepy' || mood === 'sad') el.classList.add(mood);
+}
+
+function petRenderDock() {
+  const dock = $('#pet-dock');
+  if (!dock) return;
+  dock.hidden = !!(S.pet && S.pet.hide);
+  const svg = $('#pet-svg'), tag = $('#pet-tag');
+  if (!svg || !tag) return;
+  const mood = petEmotionState();
+  petApplyEmotion(svg, mood);
+  tag.textContent = ({ excited: '🎉', happy: '💖', sleepy: '💤', sad: '🥺', idle: '🎀' })[mood] || '🎀';
+}
+
+function petSay(msg, tab = -1, emo = '') {
+  if (!S.pet || S.pet.hide) return;
+  const bub = $('#pet-bub'), btn = $('#pet-btn');
+  if (!bub || !btn) return;
+  petBubTab = tab;
+  petLastLine = msg;
+  bub.textContent = msg;
+  bub.classList.add('on');
+  clearTimeout(petBubTm);
+  petBubTm = setTimeout(() => bub.classList.remove('on'), 5000);
+  if (emo) {
+    petTempMood = emo;
+    petRenderDock();
+    clearTimeout(petEmoTm);
+    petEmoTm = setTimeout(() => { petTempMood = ''; petRenderDock(); }, emo === 'excited' ? 4200 : 3200);
+    btn.classList.remove('joy'); void btn.offsetWidth; btn.classList.add('joy');
+    const r = btn.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + 8);
+  }
+}
+
+function petReact(kind, bigWin = false) {
+  S.pet = S.pet || { happy: 80, treats: 3, xp: 0, hide: 0 };
+  S.pet.happy = clamp((S.pet.happy || 70) + (bigWin ? 14 : 7), 0, 100);
+  S.pet.xp = (S.pet.xp || 0) + (bigWin ? 3 : 1);
+  S.pet.treats = clamp((S.pet.treats || 0) + (bigWin ? 2 : 1), 0, 99);
+  const lines = {
+    rt: bigWin ? ['ALL routines finished!! I’m SO proud of you!! 🎉💖'] : ['Yay!! One more routine ticked off! 🎀✨', 'Look at you staying on track! 💖', 'So organized, bestie! +1 treat 🍓'],
+    sk: bigWin ? ['Full skincare glow complete!! Sparkling queen!! ✨💖'] : ['Glow-up queen!! ✨🧴💖', 'Your skin is thanking you right now 🌸', 'Radiant & glowing! +1 treat 🍓'],
+    ex: bigWin ? ['WORKOUT COMPLETE!! You crushed it!! 💪🎉💖'] : ['Strong & unstoppable!! 💪🎀', 'That set was fire! Keep shining ✨', 'So proud of you! +1 treat 🍓'],
+    wat: bigWin ? ['8/8 water glasses!! Hydration queen!! 💧🎉💙'] : ['Hydration queen! 💧💙', 'Refreshing sip! Your skin loves this ✨', 'Splashy glow! +1 treat 🍓'],
+    food: ['Yummy! Logged like a pro 🍓✨', 'Fueling your body right! 💖', 'Great job tracking! +1 treat 🍓']
+  };
+  const arr = lines[kind] || ['So proud of you! 💖'];
+  petSay(arr[Math.floor(Math.random() * arr.length)], -1, bigWin ? 'excited' : 'happy');
+}
+
+function petUpdateSheet() {
+  const lv = petLvl(), mood = petEmotionState();
+  if ($('#pet_h')) $('#pet_h').textContent = Math.round(S.pet.happy) + '%';
+  if ($('#pet_t')) $('#pet_t').textContent = S.pet.treats;
+  if ($('#pet_lv')) $('#pet_lv').textContent = 'Lv. ' + lv;
+  if ($('#pet_ttl')) $('#pet_ttl').textContent = petTitle(lv);
+  if ($('#pet_hbar')) $('#pet_hbar').style.width = clamp(S.pet.happy, 0, 100) + '%';
+  if ($('#pet_mood')) $('#pet_mood').textContent = petMoodLabel(mood);
+  petApplyEmotion($('#pet_big_svg'), mood);
+}
+
+SH.pet = {
+  t: 'Blushy Kitty 🎀',
+  btn: 'Close',
+  customHtml: () => {
+    const lv = petLvl(), nudge = petNudge(), mood = petEmotionState();
+    const say = petLastLine || nudge.msg;
+    return `<div class="pet-stage">
+        <div class="pet-mood-pill" id="pet_mood">${petMoodLabel(mood)}</div>
+        <button type="button" class="pet-avatar-btn" id="pet_big" data-a="petPat" aria-label="Pet Blushy Kitty">
+          <svg class="pet-svg ${mood !== 'idle' ? mood : ''}" id="pet_big_svg" viewBox="0 0 80 96" width="110" height="132">
+      <!-- Left & Right Cute Arms (raise up when happy/excited!) -->
+      <g class="p-arm-l">
+        <ellipse cx="22.5" cy="61.5" rx="7.5" ry="5.5" transform="rotate(-28 22.5 61.5)" fill="#fff" stroke="#472242" stroke-width="2.4"/>
+        <path d="M25 56.5 Q20 57.5 19.5 62.5 Q24 63 27 60.5 Z" fill="#ffe0ec"/>
+      </g>
+      <g class="p-arm-r">
+        <ellipse cx="57.5" cy="61.5" rx="7.5" ry="5.5" transform="rotate(28 57.5 61.5)" fill="#fff" stroke="#472242" stroke-width="2.4"/>
+        <path d="M55 56.5 Q60 57.5 60.5 62.5 Q56 63 53 60.5 Z" fill="#ffe0ec"/>
+      </g>
+      <!-- Cute Little White Feet -->
+      <ellipse cx="32" cy="84.5" rx="7.2" ry="5" fill="#fff" stroke="#472242" stroke-width="2.4"/>
+      <ellipse cx="48" cy="84.5" rx="7.2" ry="5" fill="#fff" stroke="#472242" stroke-width="2.4"/>
+      <!-- Full Cute Hello Kitty Body & Pink Overalls Dress -->
+      <path d="M26 54 Q23 68 25 81 Q40 85 55 81 Q57 68 54 54 Q40 50 26 54 Z" fill="#fff" stroke="#472242" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M26.5 62 Q24 72 25.5 81 Q40 85 54.5 81 Q56 72 53.5 62 Z" fill="#ff5c93" stroke="#472242" stroke-width="2.4" stroke-linejoin="round"/>
+      <!-- Overalls Straps & Yellow Buttons -->
+      <path d="M29.5 53 L29.5 64 L35 64 L35 53.5 Z" fill="#ff5c93" stroke="#472242" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M45 53.5 L45 64 L50.5 64 L50.5 53 Z" fill="#ff5c93" stroke="#472242" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32.2" cy="64.5" r="2.5" fill="#ffd646" stroke="#472242" stroke-width="1.4"/>
+      <circle cx="47.8" cy="64.5" r="2.5" fill="#ffd646" stroke="#472242" stroke-width="1.4"/>
+      <!-- Sweet Center Pocket Heart -->
+      <path d="M40 76.5 C37 74.2 35.5 72.3 36.8 70.8 C37.8 69.7 39.2 70.3 40 71.4 C40.8 70.3 42.2 69.7 43.2 70.8 C44.5 72.3 43 74.2 40 76.5 Z" fill="#ffd6e8"/>
+      <!-- Kitty Ears (merged seamlessly with oval head) -->
+      <path d="M21 29.5 Q19 9.5 34 18.5" fill="#fff" stroke="#472242" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M46 18.5 Q61 9.5 59 29.5" fill="#fff" stroke="#472242" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- Wide Oval Kitty Head -->
+      <ellipse cx="40" cy="36" rx="22" ry="17" fill="#fff" stroke="#472242" stroke-width="2.4"/>
+      <!-- Seamless White Ear Interior & Soft Pink Left Ear -->
+      <path d="M22.2 30 Q20.8 12.5 33.5 19.8 Z" fill="#fff"/>
+      <path d="M46.5 19.8 Q59.2 12.5 57.8 30 Z" fill="#fff"/>
+      <path d="M24.2 27 Q23.6 16.5 31.2 21.3 Z" fill="#ffd6e8"/>
+      <!-- Rosy Cheeks -->
+      <ellipse class="p-cheek" cx="26.5" cy="42" rx="4.1" ry="2.4" fill="#ffa2ca" opacity="0.78"/>
+      <ellipse class="p-cheek" cx="53.5" cy="42" rx="4.1" ry="2.4" fill="#ffa2ca" opacity="0.78"/>
+      <!-- Default Blinking Oval Eyes -->
+      <g class="p-eyes">
+        <ellipse cx="30" cy="37.5" rx="2.1" ry="2.8" fill="#472242"/>
+        <circle cx="29.2" cy="36.4" r="0.85" fill="#fff"/>
+        <ellipse cx="50" cy="37.5" rx="2.1" ry="2.8" fill="#472242"/>
+        <circle cx="49.2" cy="36.4" r="0.85" fill="#fff"/>
+      </g>
+      <!-- Happy / Excited Curved Eyes (^ ^) -->
+      <g class="p-happy" fill="none" stroke="#472242" stroke-width="2.4" stroke-linecap="round">
+        <path d="M27 38.2 Q30 34.2 33 38.2"/>
+        <path d="M47 38.2 Q50 34.2 53 38.2"/>
+      </g>
+      <!-- Pouting / Needs Love Eyes -->
+      <g class="p-sad">
+        <ellipse cx="30" cy="38" rx="2.3" ry="2.9" fill="#472242"/>
+        <circle cx="29.2" cy="36.8" r="1.05" fill="#fff"/>
+        <circle cx="30.8" cy="39" r="0.55" fill="#fff"/>
+        <ellipse cx="50" cy="38" rx="2.3" ry="2.9" fill="#472242"/>
+        <circle cx="49.2" cy="36.8" r="1.05" fill="#fff"/>
+        <circle cx="50.8" cy="39" r="0.55" fill="#fff"/>
+        <path d="M26.5 33.8 L32.5 32.2" stroke="#472242" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M53.5 33.8 L47.5 32.2" stroke="#472242" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <!-- Signature Yellow Oval Nose -->
+      <ellipse cx="40" cy="41.5" rx="2.9" ry="2" fill="#ffd646" stroke="#472242" stroke-width="1.35"/>
+      <!-- 3 Whiskers Each Side -->
+      <g stroke="#472242" stroke-width="2" stroke-linecap="round">
+        <line x1="13.5" y1="33" x2="21.5" y2="35"/>
+        <line x1="12.5" y1="39.5" x2="20.8" y2="39"/>
+        <line x1="14.5" y1="46" x2="22" y2="43.5"/>
+        <line x1="66.5" y1="33" x2="58.5" y2="35"/>
+        <line x1="67.5" y1="39.5" x2="59.2" y2="39"/>
+        <line x1="65.5" y1="46" x2="58" y2="43.5"/>
+      </g>
+      <!-- Signature Pink Bow LOCKED onto Right Ear (outer position + inner wiggle!) -->
+      <g transform="translate(52.5 20.5) rotate(22)">
+        <g class="p-bow">
+          <ellipse cx="-6.2" cy="0" rx="5.6" ry="4.8" fill="#ff4c8a" stroke="#472242" stroke-width="2"/>
+          <ellipse cx="6.2" cy="0" rx="5.6" ry="4.8" fill="#ff4c8a" stroke="#472242" stroke-width="2"/>
+          <ellipse cx="-4.3" cy="0.2" rx="2" ry="1.5" fill="#ff8ab5" stroke="#472242" stroke-width="1.2"/>
+          <ellipse cx="4.3" cy="0.2" rx="2" ry="1.5" fill="#ff8ab5" stroke="#472242" stroke-width="1.2"/>
+          <circle cx="0" cy="0" r="3.2" fill="#ff3a7e" stroke="#472242" stroke-width="2"/>
+        </g>
+      </g>
+          </svg>
+        </button>
+        <div class="pet-say" id="pet_say">${esc(say)}</div>
+      </div>
+      <div class="nt-g" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px">
+        <div class="nt"><small>Happiness</small><b id="pet_h">${Math.round(S.pet.happy)}%</b><em>mood</em></div>
+        <div class="nt"><small>Treats</small><b id="pet_t">${S.pet.treats}</b><em>🍓 earned</em></div>
+        <div class="nt"><small>Bond</small><b id="pet_lv">Lv. ${lv}</b><em id="pet_ttl">${petTitle(lv)}</em></div>
+      </div>
+      <div class="m-bar" style="margin-bottom:12px"><i id="pet_hbar" style="width:${clamp(S.pet.happy, 0, 100)}%;background:linear-gradient(90deg,var(--ac2),var(--ac))"></i></div>
+      <div class="pet-acts">
+        <button type="button" data-a="petPat"><span>🤍</span>Pet</button>
+        <button type="button" data-a="petFeed"><span>🍓</span>Feed treat</button>
+        <button type="button" data-a="petCheer"><span>✨</span>Cheer me</button>
+      </div>
+      <p class="nt-note" style="margin:0 0 8px;text-align:center">Finish routines, skincare, workouts, water &amp; meals to make Kitty happy &amp; earn 🍓 treats!</p>`;
+  },
+  ok: () => {}
+};
+
 /* ---------- Daily Routine ---------- */
-const RT_EMO = ['🌅', '☕', '💧', '🥣', '🧘‍♀️', '💪', '🚶‍♀️', '📚', '💼', '🍎', '🛁', '🧴', '🎧', '🌸', '😴', '✨'];
+const RT_EMO = ['🌅', '🛏️', '🪥', '🚿', '🧴', '💄', '💧', '☕', '🍵', '🥣', '🍳', '🥗', '💊', '🧘‍♀️', '💪', '🚶‍♀️', '📚', '💻', '💼', '📝', '🧹', '🧺', '🍎', '🛁', '💅', '🎧', '📱', '🌙', '😴', '🌸', '🎀', '✨'];
 let activeRt = null, rtEmo = '🌸', rtDays = [0, 1, 2, 3, 4, 5, 6], RTBUSY = false;
 const RTSEC = $('#rtpg');
 const RS = Spring(0, y => { if (RTSEC) RTSEC.scrollTop = y; });
@@ -3854,6 +4359,57 @@ document.addEventListener('click', e => {
   if (!b) return;
   const a = b.dataset.a, i = +b.dataset.i;
 
+  if (a === 'petOpen') return openSheet('pet');
+  if (a === 'petBub') {
+    if (petBubTab >= 0 && petBubTab !== cur) go(petBubTab);
+    else openSheet('pet');
+    return;
+  }
+  if (a === 'petToggle') {
+    S.pet = S.pet || { happy: 80, treats: 3, xp: 0, hide: 0 };
+    S.pet.hide = S.pet.hide ? 0 : 1;
+    save();
+    petRenderDock();
+    if ($('#cfg_pet_lbl')) $('#cfg_pet_lbl').textContent = S.pet.hide ? 'Hidden' : 'Visible ✨';
+    showToast(S.pet.hide ? 'Kitty is taking a nap 🌙' : 'Kitty is back! 🎀');
+    return;
+  }
+  if (a === 'petPat') {
+    S.pet.happy = clamp((S.pet.happy || 70) + 5, 0, 100);
+    S.pet.xp = (S.pet.xp || 0) + 1;
+    save(); petUpdateSheet(); petRenderDock(); beep();
+    const big = $('#pet_big'), svg = $('#pet_big_svg'), say = $('#pet_say');
+    if (big) { big.classList.remove('joy'); void big.offsetWidth; big.classList.add('joy'); const r = big.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); }
+    petTempMood = 'happy'; clearTimeout(petEmoTm); petEmoTm = setTimeout(() => { petTempMood = ''; petRenderDock(); petUpdateSheet(); }, 2200); petUpdateSheet(); petRenderDock();
+    const purrs = ['Purrr~ that feels so nice! 💖', 'Hehe~ love you, bestie! 🎀✨', 'Best head pats ever! 🌸💕', 'You always make me smile! ✨'];
+    if (say) say.textContent = purrs[Math.floor(Math.random() * purrs.length)];
+    return;
+  }
+  if (a === 'petFeed') {
+    if ((S.pet.treats || 0) <= 0) {
+      if ($('#pet_say')) $('#pet_say').textContent = 'No treats left! Complete a habit to earn 🍓 treats!';
+      return;
+    }
+    S.pet.treats -= 1;
+    S.pet.happy = clamp((S.pet.happy || 70) + 14, 0, 100);
+    S.pet.xp = (S.pet.xp || 0) + 3;
+    save(); petUpdateSheet(); petRenderDock(); beep();
+    const big = $('#pet_big'), svg = $('#pet_big_svg'), say = $('#pet_say');
+    if (big) { big.classList.remove('joy'); void big.offsetWidth; big.classList.add('joy'); const r = big.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); }
+    petTempMood = 'excited'; clearTimeout(petEmoTm); petEmoTm = setTimeout(() => { petTempMood = ''; petRenderDock(); petUpdateSheet(); }, 2600); petUpdateSheet(); petRenderDock();
+    const yums = ['Yummy strawberry milk!! 🍓💖', 'Nom nom~ best treat ever! 🍰✨', 'So sweet! Thank you, bestie! 🎀💕'];
+    if (say) say.textContent = yums[Math.floor(Math.random() * yums.length)];
+    return;
+  }
+  if (a === 'petCheer') {
+    const n = petNudge();
+    petLastLine = n.msg;
+    if ($('#pet_say')) $('#pet_say').textContent = n.msg;
+    const big = $('#pet_big');
+    if (big) { big.classList.remove('joy'); void big.offsetWidth; big.classList.add('joy'); }
+    beep();
+    return;
+  }
   if (a === 'mascot') {
     b.classList.remove('hop');
     void b.offsetWidth;
@@ -3972,6 +4528,8 @@ document.addEventListener('click', e => {
     if (ix >= 0) L.splice(ix, 1); else {
       L.push(id); showToast('Glow up 💖');
       const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2);
+      const skAllDone = skFor(S.sp).every(x => L.includes(x.id));
+      petReact('sk', skAllDone);
     }
     save(); renderSkin();
     return;
@@ -3981,6 +4539,7 @@ document.addEventListener('click', e => {
     if (ix >= 0) L.splice(ix, 1); else {
       L.push(id); showToast('Weekly glow up ✨💖');
       const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2);
+      petReact('sk');
     }
     save(); renderSkin();
     return;
@@ -4033,6 +4592,8 @@ document.addEventListener('click', e => {
     if (ix >= 0) L.splice(ix, 1); else {
       L.push(cid); showToast('Lovely, done 💖');
       const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2);
+      const rtAllDone = rtList(S.rp).every(x => rtHas(L, x._chkId));
+      petReact('rt', rtAllDone);
     }
     save(); renderRoutine();
     return;
@@ -4155,7 +4716,7 @@ document.addEventListener('click', e => {
     const cw = S.waters[S.mp] || 0, nw = clamp(cw + (a === 'watAdd' ? 1 : -1), 0, 8);
     if (nw === cw) { if (a === 'watAdd') showToast('Daily water goal reached 💙'); return; }
     S.waters[S.mp] = nw; HY_D = a === 'watAdd' ? '.3s' : '0s'; save(); render();
-    if (a === 'watAdd') waterFx({ a: cw, b: nw, done: nw === 8 });
+    if (a === 'watAdd') { waterFx({ a: cw, b: nw, done: nw === 8 }); petReact('wat', nw === 8); }
     return;
   }
   if (a === 'cirRound') {
@@ -4171,13 +4732,19 @@ document.addEventListener('click', e => {
         if ((S.done[k] || 0) < nextR) S.done[k] = nextR;
       });
       if (nextR < D.cir) startTmr(S.rest > 0 ? S.rest : (D.rs || 30), `Circuit Round ${nextR}/${D.cir} Rest`);
+      petReact('ex', nextR >= D.cir);
     }
     save(); render();
     return;
   }
   if (a === 'exAll') {
     const D = getPlan(S.pd), k = S.pd + '-' + b.dataset.k, max = D.e[+b.dataset.k][1];
-    S.done[k] = S.done[k] === max ? 0 : max;
+    const markingDone = S.done[k] !== max;
+    S.done[k] = markingDone ? max : 0;
+    if (markingDone) {
+      const allWkDone = D.e.every((e, j) => (S.done[S.pd + '-' + j] || 0) >= e[1]);
+      petReact('ex', allWkDone);
+    }
     save(); render();
     return;
   }
@@ -4195,6 +4762,8 @@ document.addEventListener('click', e => {
     } else {
       S.done[k] = setIdx + 1;
       const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2);
+      const allWkDone = D.e.every((e, j) => (S.done[S.pd + '-' + j] || 0) >= e[1]);
+      petReact('ex', allWkDone);
       if (!D.cir && !D.nr && !(exIdx === D.e.length - 1 && setIdx + 1 === D.e[exIdx][1])) startTmr(S.rest > 0 ? S.rest : (D.rs || 45), 'Rest · ' + D.e[exIdx][0]);
     }
     const nowC = S.done[k] || 0, maxS = D.e[exIdx][1], all = nowC === maxS;
@@ -4272,19 +4841,49 @@ if (cur === 0) {
 (function () {
   const sp = $('#splash');
   if (!sp) return;
-  const hide = () => {
-    if (sp._h) return;
-    sp._h = 1;
-    sp.classList.add('out');
-    setTimeout(() => sp.remove(), RM.matches ? 50 : 450);
-  };
-  const minWait = new Promise(r => setTimeout(r, RM.matches ? 0 : 520));
+  let hideTm = 0, hiddenAt = 0;
+  function showSplash(ms, subTxt) {
+    clearTimeout(hideTm);
+    const sub = sp.querySelector('.sp-sub');
+    if (sub && subTxt) sub.textContent = subTxt;
+    sp.classList.remove('gone', 'out');
+    sp.offsetHeight;
+    hideTm = setTimeout(() => {
+      sp.classList.add('out');
+      setTimeout(() => sp.classList.add('gone'), RM.matches ? 40 : 440);
+    }, RM.matches ? 80 : ms);
+  }
+  const minWait = new Promise(r => setTimeout(r, RM.matches ? 60 : 950));
   const fontsWait = (document.fonts && document.fonts.ready)
-    ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))])
+    ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1100))])
     : Promise.resolve();
-  Promise.all([minWait, fontsWait]).then(hide);
-  setTimeout(hide, 1400);
+  Promise.all([minWait, fontsWait]).then(() => {
+    sp.classList.add('out');
+    setTimeout(() => sp.classList.add('gone'), RM.matches ? 40 : 440);
+  });
+  setTimeout(() => {
+    if (!sp.classList.contains('out')) {
+      sp.classList.add('out');
+      setTimeout(() => sp.classList.add('gone'), RM.matches ? 40 : 440);
+    }
+  }, 1800);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { hiddenAt = Date.now(); }
+    else if (hiddenAt && Date.now() - hiddenAt > 30000) {
+      hiddenAt = 0;
+      showSplash(700, 'Welcome back… 🎀');
+    }
+  });
 })();
+/* Start living Hello Kitty pet */
+petRenderDock();
+setTimeout(() => { if (!document.hidden) { const n = petNudge(); petSay(n.msg, n.tab, false); } }, 2200);
+setInterval(() => {
+  if (document.hidden || isOpen) return;
+  petRenderDock();
+  const n = petNudge();
+  petSay(n.msg, n.tab, false);
+}, 180000);
 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (roll()) { save(); render(); } else { syncSkinOrder(); syncGreeting(); } } });
 setInterval(() => { if (roll()) { save(); render(); } else { syncSkinOrder(); syncGreeting(); } }, 60000);
