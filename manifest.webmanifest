@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Blushy · Routine, Skincare, Fitness & Diet",
+  "name": "Blushy \u00b7 Routine, Skincare, Fitness & Diet",
   "short_name": "Blushy",
-  "description": "Daily routine, skincare, workouts, diet chart, calories and weight tracking.",
+  "description": "Daily routine, skincare, workouts, food & calorie logger, and weight tracking.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -14,6 +14,47 @@
     "health",
     "fitness",
     "lifestyle"
+  ],
+  "shortcuts": [
+    {
+      "name": "Log Food",
+      "short_name": "Diet",
+      "description": "Open your daily food & calorie logger",
+      "url": "./?tab=diet",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Today's Workout",
+      "short_name": "Exercise",
+      "description": "Jump straight to today's workout",
+      "url": "./?tab=exercise",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Skincare",
+      "short_name": "Skincare",
+      "description": "Check off morning, night, and weekly skincare",
+      "url": "./?tab=skincare",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ],
   "icons": [
     {
