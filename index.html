@@ -200,23 +200,25 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
   gap: 11px;
   min-width: 0;
 }
-.mascot-wrap {
+#glow-btn {
+  position: relative;
   width: 48px;
   height: 48px;
   flex: none;
   border-radius: 18px;
   padding: 0;
-  background: linear-gradient(145deg, rgba(255, 222, 236, 0.94), rgba(235, 220, 255, 0.90));
+  background: var(--glass-strong);
   border: 1.5px solid var(--edge);
-  box-shadow: 0 8px 18px rgba(255, 92, 147, 0.22), inset 0 1px 0 #fff;
+  box-shadow: 0 8px 18px rgba(255, 92, 147, 0.18), inset 0 1px 0 #fff;
   display: grid;
   place-content: center;
-  animation: mascotBob 3.4s ease-in-out infinite;
   transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
-.mascot-wrap.hop {
-  animation: mascotHop 0.55s cubic-bezier(0.3, 1.7, 0.5, 1) !important;
-}
+#glow-btn svg { display: block; width: 42px; height: 42px; transform: rotate(-90deg); }
+#glow-btn circle { fill: none; stroke-width: 4.5; stroke-linecap: round; }
+#glow-btn .g-bg { stroke: var(--fill); }
+#glow-btn .g-fg { stroke: url(#gA); stroke-dasharray: 100.53; stroke-dashoffset: 100.53; transition: stroke-dashoffset 0.5s cubic-bezier(0.2, 0.9, 0.3, 1); }
+#glow-btn span { position: absolute; inset: 0; display: grid; place-content: center; font: 700 11.5px 'Fredoka', sans-serif; color: var(--ac); }
 @keyframes mascotBob {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-3.5px) rotate(-2.5deg); }
@@ -626,45 +628,7 @@ h3 {
   box-shadow: 0 4px 10px rgba(255, 92, 147, 0.25);
 }
 
-/* Circuit Banner & Sub-Pills */
-.cir-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 11px 13px;
-  margin: 8px 0 6px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, rgba(255, 92, 147, 0.13), rgba(176, 124, 255, 0.15));
-  border: 1px solid var(--edge-ac);
-}
-.cir-bar b {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--tx);
-  display: block;
-}
-.cir-bar small {
-  font-size: 11.5px;
-  color: var(--mu);
-}
-.cir-btn {
-  border: 0;
-  border-radius: 14px;
-  padding: 8px 13px;
-  background: linear-gradient(135deg, var(--ac2), var(--ac));
-  color: #fff;
-  font-size: 12px;
-  font-weight: 800;
-  white-space: nowrap;
-  box-shadow: 0 5px 14px rgba(255, 92, 147, 0.32);
-  transition: transform 0.12s;
-}
-.cir-btn.done {
-  background: var(--fill);
-  color: var(--mu);
-  box-shadow: none;
-}
+/* Sub-Pills */
 .note-pill {
   max-width: 100%;
   height: 29px;
@@ -686,25 +650,7 @@ h3 {
   color: var(--ac);
 }
 
-/* Consistency & Weight Sparkline */
-.wk-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-  margin-top: 8px;
-}
-.wk-cell {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 8px 4px;
-  border-radius: 14px;
-  background: var(--fill);
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--mu);
-}
+
 
 
 
@@ -716,12 +662,13 @@ h3 {
   margin: 0 16px 11px;
   padding: 13px 16px;
   border: 0;
-  border-radius: 22px;
-  background: linear-gradient(135deg, var(--ac2), var(--ac) 58%, var(--ok));
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--ac2), var(--ac));
   color: #fff;
   font-weight: 800;
   font-size: 15px;
-  box-shadow: 0 10px 26px rgba(255, 92, 147, 0.34), inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.1px;
+  box-shadow: 0 8px 20px rgba(255, 92, 147, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transition: transform 0.14s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.14s;
 }
 .add.alt {
@@ -1392,22 +1339,84 @@ select option {
   pointer-events: none;
 }
 .rt-empty {
-  text-align: center;
-  padding: 28px 18px;
+  padding: 18px 16px 16px;
 }
-.rt-empty .big {
+.rt-emp-hd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.rt-emp-ic {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 15px;
+  display: grid;
+  place-content: center;
+  background: var(--fill);
+  color: var(--ac);
+}
+.rt-emp-hd b {
   display: block;
-  font-size: 46px;
-  margin-bottom: 6px;
-  animation: mascotBob 2.6s ease-in-out infinite;
-}
-.rt-empty b {
   font-family: "Fredoka", sans-serif;
-  font-size: 18px;
+  font-size: 17px;
+  color: var(--tx);
+  line-height: 1.2;
+}
+.rt-emp-hd small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--mu);
+  margin-top: 2px;
+}
+.rt-emp-lbl {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--mu);
+  margin: 0 0 8px;
+}
+.rt-starters {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.rt-st {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 16px;
+  border: 1px dashed var(--edge-ac);
+  background: rgba(255, 255, 255, 0.58);
+  text-align: left;
+  transition: transform 0.14s, background 0.18s;
+}
+.rt-st:active { transform: scale(0.98); }
+.rt-st .st-tm {
+  width: 56px;
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--mu);
+  font-variant-numeric: tabular-nums;
+}
+.rt-st .st-ic { font-size: 18px; line-height: 1; }
+.rt-st .st-nm { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 700; color: var(--tx); }
+.rt-st .st-add {
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--fill);
+  color: var(--ac);
+  font-size: 11.5px;
+  font-weight: 800;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bg-sparkles svg, .mascot-wrap, .rt-flag, .rt-row.cur .rt-rail i, .rt-row.arrive .rt-body, .rt-row.arrive .rt-rail i, .rt-empty .big {
+  .bg-sparkles svg, .rt-flag, .rt-row.cur .rt-rail i, .rt-row.arrive .rt-body, .rt-row.arrive .rt-rail i {
     animation: none !important;
   }
   * { transition: none !important; }
@@ -1424,7 +1433,7 @@ select option {
 .t-acts button { padding: 10px 12px; min-height: 38px; }
 .chk { width: 36px; height: 36px; }
 .note-pill { min-height: 32px; }
-@media (prefers-reduced-motion: reduce) { .mascot-wrap.hop, .chk.pop { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .chk.pop { animation: none !important; } }
 #inst-pop { position: fixed; inset: 0; z-index: 19; display: flex; align-items: flex-end; justify-content: center; visibility: hidden; pointer-events: none; }
 #inst-pop.on { visibility: visible; pointer-events: auto; }
 .ip-scrim { position: absolute; inset: 0; background: rgba(80, 30, 70, .28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .35s; }
@@ -1468,11 +1477,7 @@ select option {
 .wl-i { height: 32px; scroll-snap-align: center; font: 600 17px/32px 'Fredoka', system-ui, sans-serif; color: var(--mu); opacity: .6; transition: transform .2s, color .2s, opacity .2s; }
 .wl-i.on { color: var(--ac); opacity: 1; transform: scale(1.15); }
 .wl b { color: var(--mu); font-size: 13px; min-width: 14px; }
-.wl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; align-items: end; }
-.wl-cell { min-width: 0; }
-.wl-cell > span { display: block; text-align: center; font-size: 12px; font-weight: 600; color: var(--mu); }
-.wl-cell small { font-weight: 500; opacity: .85; }
-.wl-cell .wl-col { flex: 1; width: auto; }
+
 .bmi { padding: 4px 2px 2px; }
 .bmi-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
 .bmi-top b { font: 700 26px 'Fredoka', system-ui, sans-serif; color: var(--ac); }
@@ -1544,9 +1549,7 @@ select option {
 .fd-act .add { flex: 1; margin: 0; }
 .fd-row { display: flex; align-items: center; }
 .fd-row .fd-it { flex: 1; }
-.bc-row { display: flex; gap: 6px; margin-top: 8px; }
-.bc-row input { flex: 1; min-width: 0; }
-.bc-row .add { margin: 0; }
+
 .st-row { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-top: 8px; }
 .st-bar { display: flex; gap: 4px; margin-top: 4px; }
 .st-bar i { flex: 1; height: 7px; border-radius: 99px; background: rgba(255, 92, 147, .15); transition: background .4s; }
@@ -1557,23 +1560,11 @@ select option {
 .cy-top { display: flex; align-items: baseline; justify-content: space-between; }
 .cy-top b { font: 700 24px 'Fredoka', system-ui, sans-serif; color: var(--ac); }
 .cy-top span { font-size: 13px; font-weight: 600; color: var(--mu); }
-.ph-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.ph-it { position: relative; }
-.ph-it img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: block; }
-.ph-it small { display: block; text-align: center; font-size: 11px; color: var(--mu); margin-top: 2px; }
-.ph-it .x { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 255, 255, .85); font-size: 11px; }
-#phv { position: fixed; inset: 0; z-index: 40; background: rgba(20, 10, 25, .92); display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px; }
-#phv figure { margin: 0; flex: 1; min-width: 0; text-align: center; color: #fff; font-size: 13px; }
-#phv img { width: 100%; max-height: 78vh; object-fit: contain; border-radius: 12px; }
-#phv .ph-acts { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 14px; display: flex; gap: 8px; }
-#phv .ph-acts button { height: 38px; min-width: 38px; padding: 0 12px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .2); color: #fff; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+
 .upd { position: fixed; left: 0; right: 0; margin: 0 auto; width: max-content; max-width: calc(100vw - 32px); bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 25; border: 0; border-radius: 99px; padding: 11px 18px; font: 700 14px 'Fredoka', system-ui, sans-serif; color: #fff; background: linear-gradient(135deg, #ff94b8, #ff5c93); box-shadow: 0 8px 22px rgba(255, 92, 147, .45); animation: updPop .45s cubic-bezier(.2, 1.35, .4, 1) both; }
 @keyframes updPop { from { transform: translateY(18px) scale(.88); opacity: 0; } to { transform: none; opacity: 1; } }
-.mascot-wrap { position: relative; }
-.mascot-wrap[data-e] { overflow: visible; }
-.mascot-wrap[data-e]::after { content: attr(data-e); position: absolute; top: -8px; right: -6px; font-size: 16px; animation: mdFloat 2.4s ease-in-out infinite; pointer-events: none; }
 @keyframes mdFloat { 50% { transform: translateY(-4px) rotate(8deg); } }
-@media (prefers-reduced-motion: reduce) { .mascot-wrap[data-e]::after, .upd { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .upd { animation: none !important; } }
 
 /* App Loading / Splash Screen */
 #splash {
@@ -1840,6 +1831,48 @@ select option {
 @media (prefers-reduced-motion: reduce) {
   #pet-btn, #pet-btn .pet-tag, .pet-svg .p-eyes, .pet-svg .p-bow, .pet-svg .p-arm-l, .pet-svg .p-arm-r, .pet-avatar-btn { animation: none !important; }
 }
+
+/* Undo Toast Support */
+.toast.has-undo { pointer-events: auto; display: inline-flex; align-items: center; gap: 10px; padding: 7px 10px 7px 16px; }
+.toast-undo { border: 0; border-radius: 99px; padding: 5px 11px; background: rgba(255, 255, 255, 0.94); color: var(--ac); font: 800 12px 'Nunito', sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+
+/* 1-Tap Quick Log Food Strip */
+.qstrip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 0 16px 10px; -webkit-overflow-scrolling: touch; }
+.qstrip::-webkit-scrollbar { display: none; }
+.qstrip:empty { display: none; padding: 0; }
+.qchip { flex: none; border: 1.5px solid var(--edge); background: var(--glass); border-radius: 99px; padding: 7px 12px; font-size: 12px; font-weight: 800; color: var(--tx); box-shadow: var(--sh-soft); display: inline-flex; align-items: center; gap: 5px; transition: transform 0.14s; }
+.qchip small { color: var(--ac); font-weight: 800; }
+
+/* Guided Workout Card inside Sheet */
+.gw-box { text-align: center; padding: 14px 12px; border-radius: 24px; background: linear-gradient(145deg, rgba(255, 230, 240, 0.7), rgba(235, 224, 255, 0.6)); border: 1.5px solid var(--edge); margin-bottom: 12px; }
+.gw-step { display: inline-block; padding: 3px 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.85); color: var(--ac); font-size: 11.5px; font-weight: 800; margin-bottom: 6px; }
+.gw-name { font: 700 22px/1.15 'Fredoka', sans-serif; color: var(--tx); margin: 2px 0 4px; }
+.gw-reps { font-size: 14px; font-weight: 800; color: var(--ac); margin-bottom: 6px; }
+.gw-tip { font-size: 12.5px; color: var(--mu); line-height: 1.4; margin: 0 0 10px; }
+.gw-rest { font: 700 28px/1.1 'Fredoka', sans-serif; color: var(--ok); margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
+.gw-sub { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+/* Draggable Pet Dock & Unlockable Gear */
+#pet-dock.left { flex-direction: row-reverse; }
+#pet-dock.left #pet-bub { border-radius: 18px 18px 18px 4px; transform-origin: bottom left; }
+#pet-btn { touch-action: none; cursor: grab; }
+#pet-btn.drag { cursor: grabbing; animation: none !important; transform: scale(1.06); }
+.pet-svg .g-item { display: none; }
+.pet-svg[data-gear="headband"] .g-headband { display: inline; }
+.pet-svg[data-gear="bottle"] .g-bottle { display: inline; }
+.pet-svg[data-gear="dumbbell"] .g-dumbbell { display: inline; }
+.pet-svg[data-gear="mask"] .g-mask { display: inline; }
+.pet-gears { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px; }
+.pet-gears button { border: 1.5px solid var(--edge); background: var(--fill); border-radius: 14px; padding: 6px 10px; font-size: 12px; font-weight: 800; color: var(--tx); }
+.pet-gears button.sel { border-color: var(--ac); background: rgba(255, 92, 147, 0.14); color: var(--ac); }
+.pet-gears button.lk { opacity: 0.45; }
+
+/* Glow Breakdown Sheet */
+.gl-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px; background: var(--fill); margin-bottom: 8px; cursor: pointer; }
+.gl-row .nm b { font-size: 14px; color: var(--tx); }
+.gl-row .nm small { font-size: 12px; color: var(--mu); }
+.ver-badge { display: flex; justify-content: space-between; align-items: center; padding: 10px 13px; margin: 10px 0 8px; border-radius: 14px; background: var(--fill); font-size: 12.5px; font-weight: 800; color: var(--mu); }
+.ver-badge b { color: var(--ac); }
 </style>
 </head>
 <body>
@@ -1906,7 +1939,7 @@ select option {
 <div id="splash" aria-label="Loading Blushy">
   <div class="sp-badge"><svg width="84" height="84" aria-hidden="true"><use href="#blushy-mascot"/></svg></div>
   <div class="sp-title">Blushy</div>
-  <div class="sp-sub">Getting your glow ready… 🎀</div>
+  <div class="sp-sub">Daily routine &amp; self-care</div>
   <div class="sp-bar"><i></i></div>
 </div>
 
@@ -1924,7 +1957,10 @@ select option {
   <header class="top-hd">
     <div class="hd">
       <div class="hd-l">
-        <button type="button" class="mascot-wrap" data-a="mascot" aria-label="Tap Blushy Kitty for an affirmation"><svg width="42" height="42"><use href="#blushy-mascot"/></svg></button>
+        <button type="button" id="glow-btn" data-a="glow" aria-label="Today's Daily Glow Score">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle class="g-bg" cx="20" cy="20" r="16"/><circle class="g-fg" id="glow-ring" cx="20" cy="20" r="16"/></svg>
+          <span id="glow-pct">0%</span>
+        </button>
         <div class="hd-txt">
           <div class="eyebrow"><span class="date-lbl"></span></div>
           <h1 class="hi-lbl">Hello ✨</h1>
@@ -1934,7 +1970,7 @@ select option {
         <button class="pill-btn" id="td-btn" data-a="td">↩ Today</button>
         <button class="pill-btn" id="hd-back" data-a="profBack">‹ Back</button>
         <button class="thm-btn" id="hd-prof" data-a="tab" data-i="4" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
-        <button class="thm-btn" id="hd-cfg" data-a="cfg" aria-label="Settings & Backup" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+        <button class="thm-btn" id="hd-cfg" data-a="cfg" aria-label="Settings & Backup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       </div>
     </div>
   </header>
@@ -1957,7 +1993,7 @@ select option {
           <div class="card sk-pm-card" id="skpm"></div>
         </div>
         <div class="card sk-wk-card" id="skweekly"></div>
-        <button class="add" data-a="skAdd">＋ Add skincare step 🌸</button>
+        <button class="add" data-a="skAdd">＋ Add skincare step</button>
       </section>
 
       <!-- ==================== TAB 2: EXERCISE ==================== -->
@@ -1987,21 +2023,12 @@ select option {
           </div></div>
         </div>
 
+        <button class="add" id="gw-cta" data-a="gwOpen">▶ Start Guided Workout</button>
+
         <div class="card">
           <h3><span id="dt"></span><span id="dr" style="display:flex;align-items:center;gap:6px"></span></h3>
-          <div id="cir"></div>
           <div id="exl"></div>
-          <button class="add alt" data-a="exAdd" style="width:100%;margin:10px 0 0">＋ Add exercise 💪</button>
-        </div>
-
-        <div class="card collapsible" data-k="prog" data-shut="1">
-          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="false"><span>🎀 4-Week Progression</span><i class="cl-chev" aria-hidden="true"></i></h3>
-          <div class="cl-wrap"><div class="cl-in">
-            <div class="row"><span class="tip-num">1</span><div class="nm"><span>Week 1 · Smooth form</span><small>Do 2–3 sets per move and stop with 2–3 clean reps left in the tank.</small></div></div>
-            <div class="row"><span class="tip-num">2</span><div class="nm"><span>Week 2 · Slow tempo</span><small>Complete all 3 sets using a 3-second lowering phase on squats, lunges, push-ups, and dips.</small></div></div>
-            <div class="row"><span class="tip-num">3</span><div class="nm"><span>Week 3 · Top of range</span><small>Aim for the top of every rep or hold range (12 push-ups, 15 squats, 45 s plank).</small></div></div>
-            <div class="row"><span class="tip-num">4</span><div class="nm"><span>Week 4+ · Level up</span><small>Lower your push-up surface, lean further back on doorframe rows, or hold a filled water bottle/backpack.</small></div></div>
-          </div></div>
+          <button class="add alt" data-a="exAdd" style="width:100%;margin:10px 0 0">＋ Add exercise</button>
         </div>
 
 
@@ -2030,6 +2057,8 @@ select option {
         <div class="card hyd-card">
           <div class="hyd" id="wrow"></div>
         </div>
+
+        <div class="qstrip" id="qfoods" aria-label="Quick add recent foods"></div>
 
         <div id="plan"></div>
       </section>
@@ -2070,26 +2099,11 @@ select option {
           <div class="cl-wrap"><div class="cl-in"><div id="lw_c"></div></div></div>
         </div>
 
-        <div class="card collapsible" data-k="ph" data-shut="1">
-          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="false"><span>📸 Progress photos</span><i class="cl-chev" aria-hidden="true"></i></h3>
-          <div class="cl-wrap"><div class="cl-in"><div id="ph_c"></div></div></div>
-        </div>
-
         <div class="card collapsible" data-k="cy" data-shut="1">
           <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="false"><span>🌸 Cycle (optional)</span><i class="cl-chev" aria-hidden="true"></i></h3>
           <div class="cl-wrap"><div class="cl-in"><div id="cy_c"></div></div></div>
         </div>
-
-        <div class="card">
-          <h3><span>💾 Your data</span></h3>
-          <p class="nt-note" style="margin:0 0 10px">Back up everything (workouts, meals, weights, measurements, routines) as a file, or restore from one.</p>
-          <div style="display:flex;gap:8px">
-            <button class="add alt" data-a="expFile" style="flex:1;margin:0">⬇ Export</button>
-            <button class="add alt" data-a="impFile" style="flex:1;margin:0">⬆ Import</button>
-          </div>
-          <button class="add alt" data-a="snd" id="snd_btn" style="width:100%;margin:8px 0 0">🔔 Sounds &amp; haptics: On</button>
-          <input type="file" id="data_file" accept=".json,application/json" hidden>
-        </div>
+        <input type="file" id="data_file" accept=".json,application/json" hidden>
 
         <div class="card" id="inst-card" style="display:none">
           <h3><span>📲 Install Blushy</span></h3>
@@ -2223,6 +2237,30 @@ select option {
           <circle cx="0" cy="0" r="3.2" fill="#ff3a7e" stroke="#472242" stroke-width="2"/>
         </g>
       </g>
+      <!-- Unlockable Gear: Skincare Spa Headband -->
+      <g class="g-item g-headband">
+        <path d="M22 25 Q40 16.5 58 25" fill="none" stroke="#ff94c2" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M22 25 Q40 16.5 58 25" fill="none" stroke="#472242" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0"/>
+        <ellipse cx="40" cy="18.5" rx="6" ry="3.8" fill="#ffb8d9" stroke="#472242" stroke-width="1.6"/>
+        <circle cx="40" cy="18.5" r="2.2" fill="#ff5c93" stroke="#472242" stroke-width="1.3"/>
+      </g>
+      <!-- Unlockable Gear: Cozy Sleep Mask -->
+      <g class="g-item g-mask">
+        <path d="M23 26.5 Q40 20.5 57 26.5 Q55 32.5 40 31.5 Q25 32.5 23 26.5 Z" fill="#c9a3ff" stroke="#472242" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M37.5 26.5 L40 25 L42.5 26.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+      </g>
+      <!-- Unlockable Gear: Cute Water Bottle (right paw) -->
+      <g class="g-item g-bottle" transform="translate(61 52) rotate(12)">
+        <rect x="-4" y="-2" width="8" height="14" rx="3.2" fill="#8ee2ff" stroke="#472242" stroke-width="1.7"/>
+        <rect x="-2.6" y="-5" width="5.2" height="3.2" rx="1.2" fill="#3aa6f0" stroke="#472242" stroke-width="1.5"/>
+        <line x1="-1.5" y1="2" x2="-1.5" y2="9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+      <!-- Unlockable Gear: Tiny Pink Dumbbell (right paw) -->
+      <g class="g-item g-dumbbell" transform="translate(62 57) rotate(-25)">
+        <line x1="-7" y1="0" x2="7" y2="0" stroke="#472242" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="-10" y="-4.2" width="4.2" height="8.4" rx="1.8" fill="#ff5c93" stroke="#472242" stroke-width="1.6"/>
+        <rect x="5.8" y="-4.2" width="4.2" height="8.4" rx="1.8" fill="#ff5c93" stroke="#472242" stroke-width="1.6"/>
+      </g>
     </svg>
   </button>
 </div>
@@ -2257,6 +2295,7 @@ select option {
 </div>
 
 <script>
+const APP_VER = 'v33';
 const $ = s => document.querySelector(s),
       RM = matchMedia('(prefers-reduced-motion:reduce)');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)),
@@ -2323,13 +2362,22 @@ const push = (p, t) => { hist.push([p, t]); while (hist.length > 2 && t - hist[0
 const vel = () => { const a = hist[0], b = hist[hist.length - 1], dt = b[1] - a[1]; return dt > 8 ? (b[0] - a[0]) / dt * 1e3 : 0; };
 const PROJ = 0.099;
 
-function showToast(msg) {
+let toastUndoCb = null;
+function showToast(msg, undoFn = null) {
   const t = $('#toast');
   if (!t) return;
-  t.textContent = msg;
+  toastUndoCb = typeof undoFn === 'function' ? undoFn : null;
+  if (toastUndoCb) {
+    t.classList.add('has-undo');
+    t.innerHTML = `<span>${esc(msg)}</span><button type="button" class="toast-undo" data-a="toastUndo">Undo</button>`;
+  } else {
+    t.classList.remove('has-undo');
+    t.textContent = msg;
+  }
   t.classList.add('on');
   clearTimeout(t._tm);
-  t._tm = setTimeout(() => t.classList.remove('on'), 1900 + Math.min(1800, String(msg).length * 30));
+  const dur = toastUndoCb ? 3600 : (1900 + Math.min(1800, String(msg).length * 30));
+  t._tm = setTimeout(() => { t.classList.remove('on'); toastUndoCb = null; }, dur);
 }
 
 /* ---------- ISO Week & State Persistence ('fitday2') ---------- */
@@ -2408,10 +2456,11 @@ function initOrMigrate() {
   S.skdone = S.skdone && typeof S.skdone === 'object' && !Array.isArray(S.skdone) ? S.skdone : {};
   if (S.goal !== 0 && !(S.goal >= 1200 && S.goal <= 4000)) S.goal = 0;
   if (!S.gm) S.gm = 'keep';
-  if (!S.pet || typeof S.pet !== 'object') S.pet = { happy: 80, treats: 3, xp: 0, hide: 0 };
+  if (!S.pet || typeof S.pet !== 'object') S.pet = { happy: 80, treats: 3, xp: 0, hide: 0, gear: 'auto', pos: null };
   if (typeof S.pet.happy !== 'number') S.pet.happy = 80;
   if (typeof S.pet.treats !== 'number') S.pet.treats = 3;
   if (typeof S.pet.xp !== 'number') S.pet.xp = 0;
+  if (!S.pet.gear) S.pet.gear = 'auto';
 }
 initOrMigrate();
 
@@ -2439,21 +2488,7 @@ const PALS = [
   ['peach', '🍑 Peach Cream'],
   ['lavender', '💜 Lavender Cloud']
 ];
-const AFFIRMS = [
-  'You’re glowing today, bestie! 💖',
-  'Main character energy 🎀✨',
-  'Sip some water & shine 💧🌸',
-  'So proud of you! 🍓',
-  'Little steps make magic ✨🌷',
-  'Your future self loves you 💕',
-  'Soft, strong & unstoppable 🎀',
-  'Radiating pure pastel joy ☁️💖',
-  'You deserve every good thing 🌸',
-  'Glow from the inside out ✨💧',
-  'Pretty, healthy & thriving 🍓',
-  'Keep shining, sweetheart! 🌟'
-];
-let affirmIdx = 0;
+
 function applyPalette(p) {
   setTimeout(() => { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = ({ peach: '#fff6f0', lavender: '#f8f4ff' })[S.palette] || '#fff3f7'; }, 0);
   if (!p || p === 'strawberry' || !PALS.some(x => x[0] === p)) {
@@ -2635,6 +2670,11 @@ function updTmr() {
   $('#tclk').textContent = fmtS(TMR.rem);
   $('#tlbl').textContent = TMR.lbl;
   $('#tpause').textContent = TMR.rem <= 0 ? 'Done' : (TMR.run ? 'Pause' : 'Resume');
+  const gc = $('#gw_clk');
+  if (gc) {
+    if (TMR.rem > 0 && TMR.run) gc.textContent = '⏱ ' + fmtS(TMR.rem) + ' rest';
+    else if (isOpen && cfg === SH.guide) renderGuided();
+  }
 }
 function stopTmr() {
   clearInterval(TMR.iv);
@@ -2676,26 +2716,13 @@ function updateStatsOnly() {
   if ($('#mbars')) $('#mbars').innerHTML = mb('Protein', eP, tp, 'linear-gradient(90deg,#ff94b8,#ff5c93)') + mb('Carbs', eC, tc, 'linear-gradient(90deg,#cfb3ff,#a876ff)') + mb('Fat', eF, tf, 'linear-gradient(90deg,#ffc5a1,#ff9466)');
 
   renderDays();
-
-  renderCircuitBanner();
+  updateGlowRing();
+  const gwBtn = $('#gw-cta');
+  if (gwBtn) {
+    gwBtn.textContent = tot && dn >= tot ? 'Workout Complete · Review' : (dn > 0 ? `▶ Resume Guided Workout (${dn}/${tot})` : '▶ Start Guided Workout');
+  }
   R1.to(tot ? dn / tot * 100 : 0);
   R2.to(pct);
-}
-
-function renderCircuitBanner() {
-  const el = $('#cir');
-  if (!el) return;
-  const D = getPlan(S.pd);
-  if (!D.cir || !D.e.length) { el.innerHTML = ''; return; }
-  const minRound = Math.min(...D.e.map((_, j) => S.done[S.pd + '-' + j] || 0));
-  const doneAll = minRound >= D.cir;
-  el.innerHTML = `<div class="cir-bar">
-    <div>
-      <b>⚡ Circuit Mode · ${doneAll ? 'All ' + D.cir + ' rounds complete!' : 'Round ' + (minRound + 1) + ' of ' + D.cir}</b>
-      <small>Complete all ${D.e.length} exercises back-to-back, then tap to log the round</small>
-    </div>
-    <button class="cir-btn ${doneAll ? 'done' : ''}" data-a="cirRound">${doneAll ? '↺ Reset' : '✓ Round ' + (minRound + 1)}</button>
-  </div>`;
 }
 
 
@@ -2718,7 +2745,7 @@ function render() {
 
   if ($('#dt')) $('#dt').textContent = D.t + (S.pd === wd() ? ' · Today' : '');
   const isCustomDay = !!(S.workouts && S.workouts[S.pd]);
-  if ($('#dr')) $('#dr').innerHTML = `<span>${esc(D.n)}</span>${isCustomDay ? '<button type="button" class="note-pill" data-a="exReset" style="height:24px;padding:0 8px;font-size:11px" aria-label="Reset workout day to default">↺</button>' : ''}`;
+  if ($('#dr')) $('#dr').innerHTML = `<span>${esc(D.n)}</span><button type="button" class="note-pill" data-a="progGuide" style="height:24px;padding:0 8px;font-size:11px" aria-label="4-Week Progression Guide">? Guide</button>${isCustomDay ? '<button type="button" class="note-pill" data-a="exReset" style="height:24px;padding:0 8px;font-size:11px" aria-label="Reset workout day to default">↺</button>' : ''}`;
   if ($('#exl')) {
     $('#exl').innerHTML = D.e.length ? D.e.map((e, j) => {
       const k = S.pd + '-' + j,
@@ -2880,7 +2907,7 @@ function syncHeader() {
   if ($('#td-btn')) $('#td-btn').classList.toggle('on', showTd);
   if ($('#hd-back')) $('#hd-back').classList.toggle('on', isProf);
   if ($('#hd-prof')) $('#hd-prof').hidden = isProf;
-  if ($('#hd-cfg')) $('#hd-cfg').hidden = !isProf;
+  if ($('#hd-cfg')) $('#hd-cfg').hidden = false;
 }
 const sync = () => {
   PGS.forEach((p, i) => {
@@ -3052,31 +3079,59 @@ function tick() { try { unlockAudio(); if (!AC || S.mute) return; const t = AC.c
 let WLK = null;
 async function wakeOn() { try { if ('wakeLock' in navigator && !WLK) { WLK = await navigator.wakeLock.request('screen'); WLK.addEventListener('release', () => { WLK = null; }); } } catch (e) {} }
 function wakeOff() { if (WLK) { WLK.release().catch(() => {}); WLK = null; } }
+function dailyGlow(day = wd()) {
+  const wk = isoWeekKey();
+  const rtL = rtList(day), rtD = S.rdone[wk + '-' + day] || [];
+  const rtPct = rtL.length ? rtL.filter(r => rtHas(rtD, r._chkId)).length / rtL.length : null;
+  const skL = skFor(day), skD = S.skdone[skKey(day)] || [];
+  const skPct = skL.length ? skL.filter(r => skD.includes(r.id)).length / skL.length : null;
+  const p = getPlan(day), exTot = p.e.reduce((a, e) => a + e[1], 0), exDn = p.e.reduce((a, e, j) => a + Math.min(e[1], S.done[day + '-' + j] || 0), 0);
+  const exPct = exTot ? exDn / exTot : null;
+  const watPct = clamp((S.waters[day] || 0) / 8, 0, 1);
+  const foodOn = ((S.log && S.log[day]) || []).length > 0 ? 1 : 0;
+  const dietPct = watPct * 0.6 + foodOn * 0.4;
+  const parts = [rtPct, skPct, exPct, dietPct].filter(x => x !== null);
+  const total = parts.length ? Math.round(parts.reduce((a, b) => a + b, 0) / parts.length * 100) : 0;
+  return {
+    total,
+    rt: { dn: rtL.filter(r => rtHas(rtD, r._chkId)).length, tot: rtL.length, pct: rtPct == null ? 100 : Math.round(rtPct * 100) },
+    sk: { dn: skL.filter(r => skD.includes(r.id)).length, tot: skL.length, pct: skPct == null ? 100 : Math.round(skPct * 100) },
+    ex: { dn: exDn, tot: exTot, pct: exPct == null ? 100 : Math.round(exPct * 100) },
+    wat: S.waters[day] || 0,
+    food: ((S.log && S.log[day]) || []).length
+  };
+}
+function updateGlowRing() {
+  const ringEl = $('#glow-ring'), pctEl = $('#glow-pct');
+  if (!ringEl || !pctEl) return;
+  const g = dailyGlow(wd());
+  ringEl.style.strokeDashoffset = (100.53 * (1 - g.total / 100)).toFixed(2);
+  pctEl.textContent = g.total >= 100 ? '✨' : g.total + '%';
+}
 function wkStats() {
-  let wk = 0, wa = 0, lg = 0, strk = 0; const t = wd();
+  let wk = 0, wa = 0, lg = 0, sk = 0, rt = 0, strk = 0; const t = wd(), wkey = isoWeekKey();
   for (let i = 0; i < 7; i++) {
     const P_i = getPlan(i), tot = P_i.e.reduce((a, e) => a + e[1], 0), dn = P_i.e.reduce((a, e, j) => a + Math.min(e[1], S.done[i + '-' + j] || 0), 0);
     if (tot && dn >= (P_i.nr ? 1 : tot)) wk++;
     if ((S.waters[i] || 0) >= 8) wa++;
     if (((S.log && S.log[i]) || []).length) lg++;
+    const skL = skFor(i), skD = S.skdone[skKey(i)] || [];
+    if (skL.length && skL.every(r => skD.includes(r.id))) sk++;
+    const rtL = rtList(i), rtD = S.rdone[wkey + '-' + i] || [];
+    if (rtL.length && rtL.every(r => rtHas(rtD, r._chkId))) rt++;
   }
   for (let i = t; i >= 0 && (S.waters[i] || 0) >= 8; i--) strk++;
-  return { wk, wa, lg, strk };
+  return { wk, wa, lg, sk, rt, strk };
 }
 function weekSummary() {
   const st = wkStats(); let kc = 0, pr = 0, nd = 0;
   for (let i = 0; i < 7; i++) { const L = (S.log && S.log[i]) || []; if (!L.length) continue; nd++; L.forEach(e => { kc += e.b[0] * e.g / 100; pr += e.b[1] * e.g / 100; }); }
   const cut = Date.now() - 8 * 864e5, ws = (S.weights || []).filter(x => new Date(x.d + 'T00:00:00').getTime() >= cut);
-  return { workouts: st.wk, waterDays: st.wa, logDays: st.lg, avgK: nd ? Math.round(kc / nd) : 0, avgP: nd ? Math.round(pr / nd) : 0, dW: ws.length > 1 ? Math.round((ws[ws.length - 1].w - ws[0].w) * 10) / 10 : null };
+  return { workouts: st.wk, waterDays: st.wa, logDays: st.lg, skinDays: st.sk, rtDays: st.rt, avgK: nd ? Math.round(kc / nd) : 0, avgP: nd ? Math.round(pr / nd) : 0, dW: ws.length > 1 ? Math.round((ws[ws.length - 1].w - ws[0].w) * 10) / 10 : null };
 }
 const GMS = [['cut', 'Lose gently'], ['keep', 'Maintain'], ['gain', 'Build']];
 const gmChips = () => GMS.map(([v, l]) => `<button type="button" class="bm-chip ${(S.gm || 'keep') === v ? 'on' : ''}" data-a="gm" data-v="${v}">${l}</button>`).join('');
 const gmNote = () => `Auto goal: <b>${autoGoal().toLocaleString()} kcal</b>, an estimate from your height, weight, age and workouts. For bigger changes, talk to a doctor or dietitian.`;
-function mascotMood() {
-  const t = wd(), h = new Date().getHours(), p = getPlan(t), dn = p.e.reduce((a, e, j) => a + Math.min(e[1], S.done[t + '-' + j] || 0), 0), tot = p.e.reduce((a, e) => a + e[1], 0);
-  const m = h >= 22 || h < 5 ? ['zzz', '💤'] : tot && dn >= (p.nr ? 1 : tot) ? ['party', '🎉'] : (S.waters[t] || 0) >= 8 ? ['drop', '💧'] : null;
-  document.querySelectorAll('.mascot-wrap').forEach(w => { if (m) { w.dataset.mood = m[0]; w.dataset.e = m[1]; } else { delete w.dataset.mood; delete w.dataset.e; } });
-}
 function cyInfo() {
   const c = S.cyc; if (!c || !c.on || !c.starts.length) return null;
   const st = [...c.starts].sort(), last = st[st.length - 1]; let len = 28;
@@ -3085,75 +3140,24 @@ function cyInfo() {
   const ph = day <= 5 ? ['Menstrual', 'Go gentle today. Walking, stretching or yoga all count, and rest is okay 💗'] : day <= 13 ? ['Follicular', 'Energy often rises now. A good time for harder sessions 💪'] : day <= 16 ? ['Ovulation', 'Many people feel strong now. Warm up well 🌸'] : ['Luteal', 'Energy can dip and cravings are normal. Keep it moderate and be kind to yourself 💧'];
   return { day, len, next: len - diff, late: diff >= len, ph };
 }
-let PH_INIT = 0, PH_L = [], PH_U = [];
-const PHDB = () => new Promise((res, rej) => { const r = indexedDB.open('blushy-photos', 1); r.onupgradeneeded = () => r.result.createObjectStore('p', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
-const phTx = (mode, fn) => PHDB().then(db => new Promise((res, rej) => { const t = db.transaction('p', mode), rq = fn(t.objectStore('p')); t.oncomplete = () => res(rq && rq.result); t.onerror = () => rej(t.error); }));
-async function phRender() {
-  const el = document.getElementById('ph_c'); if (!el) return;
-  let all = []; try { all = (await phTx('readonly', st => st.getAll())) || []; } catch (e) {}
-  all.sort((a, b) => a.id - b.id); PH_U.forEach(u => URL.revokeObjectURL(u)); PH_U = [];
-  PH_L = all.map(p => { const u = URL.createObjectURL(p.blob); PH_U.push(u); return { id: p.id, d: p.d, u }; });
-  const lb = d => new Date(d + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
-  el.innerHTML = (PH_L.length ? `<div class="ph-grid">${PH_L.map(p => `<div class="ph-it"><img src="${p.u}" alt="Progress photo ${p.d}" data-a="phView" data-id="${p.id}"><small>${lb(p.d)}</small><button type="button" class="x" data-a="phDel" data-id="${p.id}" aria-label="Delete photo">✕</button></div>`).join('')}</div>` : '<p class="nt-note" style="margin:0">Add a photo to see visible progress. Photos stay on this phone only and aren’t part of backups.</p>')
-    + `<div style="display:flex;gap:8px;margin-top:10px"><button class="add alt" data-a="phAdd" style="flex:1;margin:0">📸 Add photo</button>${PH_L.length > 1 ? '<button class="add alt" data-a="phCmp" style="flex:1;margin:0">↔ Compare</button>' : ''}</div><input type="file" id="ph_file" accept="image/*" hidden>`;
-}
-function phShow(list) {
-  const v = document.createElement('div'); v.id = 'phv';
-  v.innerHTML = list.map(p => `<figure><img src="${p.u}" alt=""><figcaption>${new Date(p.d + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</figcaption></figure>`).join('')
-    + '<div class="ph-acts"><button type="button" id="ph_dl" aria-label="Download photo">⬇ Save</button><button type="button" aria-label="Close">✕</button></div>';
-  v.querySelector('#ph_dl').addEventListener('click', e => {
-    e.stopPropagation();
-    list.forEach((p, idx) => {
-      setTimeout(() => {
-        const a = document.createElement('a');
-        a.href = p.u;
-        a.download = `blushy-progress-${p.d}${list.length > 1 ? '-' + (idx + 1) : ''}.jpg`;
-        document.body.appendChild(a); a.click(); a.remove();
-      }, idx * 350);
-    });
-    showToast(list.length > 1 ? 'Photos saved ⬇' : 'Photo saved ⬇');
-  });
-  v.addEventListener('click', () => v.remove());
-  document.body.appendChild(v);
-}
 function renderExtras() {
-  mascotMood();
+  updateGlowRing();
   const q = id => document.getElementById(id); if (!q('st_c')) return;
-  const sn = q('snd_btn'); if (sn) sn.textContent = '🔔 Sounds & haptics: ' + (S.mute ? 'Off' : 'On');
   const st = wkStats(), bar = (n, t) => `<div class="st-bar">${Array.from({ length: t }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>`;
-  const bd = [[st.wk === 7, '🏆', 'Iron queen'], [st.wa === 7, '💧', 'Hydro hero'], [st.lg === 7, '📒', 'Logging star'], [st.strk >= 3, '🔥', st.strk + '-day water streak']];
-  q('st_c').innerHTML = `<div class="st-row"><span>🏋️ Workouts</span><b>${st.wk}/7</b></div>${bar(st.wk, 7)}<div class="st-row"><span>💧 Water goal</span><b>${st.wa}/7</b></div>${bar(st.wa, 7)}<div class="st-row"><span>🍓 Days logged</span><b>${st.lg}/7</b></div>${bar(st.lg, 7)}<div class="st-bd">${bd.map(([on, e, n]) => `<span class="${on ? 'on' : ''}">${e} ${n}</span>`).join('')}</div>`;
+  const bd = [
+    [st.rt >= 5, '🎀', 'Routine queen'],
+    [st.sk >= 5, '✨', 'Glow goddess'],
+    [st.wk === 7, '🏆', 'Iron queen'],
+    [st.wa === 7, '💧', 'Hydro hero'],
+    [st.lg === 7, '📒', 'Logging star'],
+    [st.strk >= 3, '🔥', st.strk + '-day water streak']
+  ];
+  q('st_c').innerHTML = `<div class="st-row"><span>🎀 Routines</span><b>${st.rt}/7</b></div>${bar(st.rt, 7)}<div class="st-row"><span>✨ Skincare</span><b>${st.sk}/7</b></div>${bar(st.sk, 7)}<div class="st-row"><span>🏋️ Workouts</span><b>${st.wk}/7</b></div>${bar(st.wk, 7)}<div class="st-row"><span>💧 Water goal</span><b>${st.wa}/7</b></div>${bar(st.wa, 7)}<div class="st-row"><span>🍓 Meals logged</span><b>${st.lg}/7</b></div>${bar(st.lg, 7)}<div class="st-bd">${bd.map(([on, e, n]) => `<span class="${on ? 'on' : ''}">${e} ${n}</span>`).join('')}</div>`;
   const lw = S.lw, tile = (l, v, u) => `<div class="nt"><small>${l}</small><b>${v}</b><em>${u}</em></div>`;
   q('lw_c').innerHTML = lw ? `<div class="nt-g" style="grid-template-columns:repeat(3,1fr)">${tile('Workouts', lw.workouts + '/7', 'days')}${tile('Water goal', lw.waterDays + '/7', 'days')}${tile('Logged', lw.logDays + '/7', 'days')}${tile('Avg calories', lw.avgK ? lw.avgK.toLocaleString() : '--', 'kcal')}${tile('Avg protein', lw.avgP || '--', 'g')}${tile('Weight', lw.dW == null ? '--' : (lw.dW > 0 ? '+' : '') + lw.dW, 'kg')}</div><p class="nt-note" style="margin:8px 0 0">${lw.workouts >= 5 ? 'Amazing consistency last week 💖' : lw.workouts >= 3 ? 'A solid week. Small steps add up 🌸' : 'Every week is a fresh start. You’ve got this 💪'}</p>` : '<p class="nt-note" style="margin:0">Your first weekly summary appears after your first full week 🌸</p>';
   const ci = cyInfo(), c = S.cyc || {};
   q('cy_c').innerHTML = !c.on ? '<p class="nt-note" style="margin:0 0 8px">Optional. Track your cycle for gentle workout hints. It stays on this phone only.</p><button class="add alt" data-a="cyOn" style="width:100%;margin:0">Turn on cycle tracking</button>'
     : `${ci ? `<div class="cy-top"><b>Day ${ci.day}</b><span>${ci.ph[0]} phase</span></div><p class="nt-note" style="margin:4px 0">${ci.ph[1]}</p><p class="nt-note" style="margin:4px 0">${ci.late ? 'Your period may be due. Log it when it starts.' : 'Next period in about ' + ci.next + ' days.'} Scale weight can move 1–2 kg across the cycle, and that’s normal.</p>` : '<p class="nt-note" style="margin:0 0 6px">Log the first day of your last period to begin.</p>'}<div style="display:flex;gap:8px;margin-top:8px"><button class="add alt" data-a="cyLog" style="flex:1;margin:0">＋ Log period start</button><button class="add alt" data-a="cyOff" style="flex:1;margin:0">Turn off</button></div><p class="nt-note" style="margin:8px 0 0;font-size:11px">Estimates only, not medical advice.</p>`;
-  if (!PH_INIT) { PH_INIT = 1; phRender(); }
-}
-async function bcLookup(code) {
-  const st = $('#bc_s'); st.textContent = 'Looking it up…';
-  try {
-    const r = await fetch('https://world.openfoodfacts.org/api/v2/product/' + encodeURIComponent(code) + '.json?fields=product_name,brands,nutriments,serving_quantity'), j = await r.json();
-    if (j.status !== 1) throw 0;
-    const p = j.product, n = p.nutriments || {}, b = [n['energy-kcal_100g'], n.proteins_100g, n.carbohydrates_100g, n.fat_100g].map(v => Math.round((+v || 0) * 10) / 10);
-    if (!b[0]) throw 0;
-    const food = { n: ((p.product_name || 'Scanned food') + (p.brands ? ' (' + p.brands.split(',')[0] + ')' : '')).slice(0, 48), b, sv: Math.min(1500, Math.max(5, Math.round((+p.serving_quantity || 100) / 5) * 5)) };
-    S.cf = [food, ...(S.cf || []).filter(x => x.n !== food.n)].slice(0, 60); save();
-    stopScan(); FD.sel = food; FD.g = food.sv; fdShow();
-  } catch (e) { st.textContent = 'Not found (or offline). Try the digits, or create the food yourself.'; }
-}
-let BCS = null;
-function stopScan() { if (BCS) { BCS.getTracks().forEach(t => t.stop()); BCS = null; } const v = document.getElementById('bc_v'); if (v) v.style.display = 'none'; }
-async function startScan() {
-  const st = $('#bc_s'), v = $('#bc_v');
-  if (!('BarcodeDetector' in window) || !navigator.mediaDevices) { st.textContent = 'Camera scanning isn’t supported on this phone/browser. Type the digits instead.'; return; }
-  try {
-    BCS = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-    v.srcObject = BCS; v.style.display = 'block'; await v.play(); st.textContent = 'Point at the barcode…';
-    const det = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e'] });
-    const loop = async () => { if (!BCS) return; try { const r = await det.detect(v); if (r.length) { stopScan(); bcLookup(r[0].rawValue); return; } } catch (e) {} setTimeout(() => requestAnimationFrame(loop), 150); };
-    loop();
-  } catch (e) { st.textContent = 'Camera blocked. Type the digits instead.'; }
 }
 let pendingSw = null, swReloading = false;
 function showUpdate(worker) {
@@ -3498,12 +3502,19 @@ const FSL = [['🥣', 'Breakfast'], ['🍛', 'Lunch'], ['🍎', 'Snack'], ['🌙
 let FD = { slot: 0, sel: null, edit: null, g: 0, list: [] };
 const fdN = (b, g) => ({ k: b[0] * g / 100, p: b[1] * g / 100, c: b[2] * g / 100, f: b[3] * g / 100 });
 function renderFoodLog() {
+  const qf = $('#qfoods');
+  if (qf) {
+    const rec = (S.rf || []).slice(0, 6);
+    qf.innerHTML = rec.length ? rec.map((f, idx) => `<button type="button" class="qchip" data-a="fquick" data-i="${idx}">⚡ ${esc(f.n.split(' (')[0])} <small>+${f.sv || 100}g</small></button>`).join('') : '';
+  }
   const el = $('#plan'); if (!el) return;
   const L = (S.log && S.log[S.mp]) || [];
+  const yDay = (S.mp + 6) % 7, yL = (S.log && S.log[yDay]) || [];
   el.innerHTML = FSL.map(([ic, nm], s) => {
     const items = L.filter(e => e.s === s), kc = Math.round(items.reduce((a, e) => a + fdN(e.b, e.g).k, 0));
     if (!items.length) {
-      return `<div class="card meal-empty"><h3><span>${ic} ${nm}</span><span style="color:var(--mu);font-size:12.5px;margin-left:6px">0 kcal</span></h3><button class="note-pill has" data-a="fadd" data-s="${s}">＋ Add</button></div>`;
+      const hasY = yL.some(e => e.s === s);
+      return `<div class="card meal-empty"><h3><span>${ic} ${nm}</span><span style="color:var(--mu);font-size:12.5px;margin-left:6px">0 kcal</span></h3><div style="display:flex;gap:6px;align-items:center">${hasY ? `<button class="note-pill" data-a="fcopy" data-s="${s}" title="Copy yesterday's ${nm}">📋 Yesterday</button>` : ''}<button class="note-pill has" data-a="fadd" data-s="${s}">＋ Add</button></div></div>`;
     }
     return `<div class="card"><h3><span>${ic} ${nm}</span><span>${kc} kcal</span></h3>${items.map(e => { const n = fdN(e.b, e.g); return `<div class="row"><div class="nm" data-a="fedit" data-id="${e.id}" style="cursor:pointer"><span>${esc(e.n)} · ${e.g} g</span><small>${Math.round(n.k)} kcal · P ${n.p.toFixed(1)} · C ${n.c.toFixed(1)} · F ${n.f.toFixed(1)}</small></div><button class="x" data-a="fdel" data-id="${e.id}" aria-label="Remove">✕</button></div>`; }).join('')}<div class="fd-act"><button class="add alt" data-a="fadd" data-s="${s}">＋ Add food</button><button class="add alt" data-a="msave" data-s="${s}">⭐ Save meal</button></div></div>`;
   }).join('');
@@ -3524,7 +3535,7 @@ function fdSearch() {
   }).join('') : '<p class="hint" style="margin:8px 0">No match. Tap “Create my own food” 💕</p>';
 }
 function fdShow() {
-  $('#fd_q').style.display = 'none'; $('#fd_res').style.display = 'none'; $('#fd_acts').style.display = 'none'; $('#fd_scan').style.display = 'none'; $('#fd_new').style.display = 'none'; $('#fd_sel').style.display = 'block';
+  $('#fd_q').style.display = 'none'; $('#fd_res').style.display = 'none'; $('#fd_acts').style.display = 'none'; $('#fd_new').style.display = 'none'; $('#fd_sel').style.display = 'block';
   $('#sv').style.display = 'block';
   $('#fd_n').textContent = FD.sel.n; wlSet('fd_g', FD.g || FD.sel.sv || 100); fdPv();
 }
@@ -3612,8 +3623,7 @@ const SH = {
     hideSave: true,
     customHtml: () => `<input id="fd_q" type="search" placeholder="Search food (chicken, rice, egg…)" autocomplete="off">
       <div id="fd_res" class="fd-res"></div>
-      <div id="fd_acts" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><button type="button" id="fd_cr" class="note-pill has" data-a="fnew">＋ Create my own food</button><button type="button" id="fd_sc" class="note-pill" data-a="fscan">📷 Scan barcode</button></div>
-      <div id="fd_scan" class="fd-new" style="display:none"><video id="bc_v" playsinline muted style="width:100%;border-radius:14px;max-height:180px;background:#000;display:none"></video><div class="bc-row"><input id="bc_in" inputmode="numeric" placeholder="Barcode digits"><button type="button" class="add alt" data-a="fbc">Find</button></div><div class="fd-pv" id="bc_s">Needs internet. Point the camera at the barcode, or type the digits.</div></div>
+      <div id="fd_acts" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><button type="button" id="fd_cr" class="note-pill has" data-a="fnew">＋ Create my own food</button></div>
       <div id="fd_new" class="fd-new" style="display:none">
         <input id="fn_n" placeholder="Food name (e.g. Restaurant biryani)">
         <div class="fd-4"><input id="fn_s" inputmode="decimal" placeholder="Per … g (100)"><input id="fn_k" inputmode="decimal" placeholder="kcal"><input id="fn_p" inputmode="decimal" placeholder="Protein g"><input id="fn_c" inputmode="decimal" placeholder="Carbs g"><input id="fn_f" inputmode="decimal" placeholder="Fat g"></div>
@@ -3733,32 +3743,108 @@ const SH = {
   cfg: {
     t: 'Settings ⚙️',
     btn: 'Done',
-    customHtml: () => {
-      const styleLbl = (GMS.find(x => x[0] === (S.gm || 'keep')) || GMS[1])[1];
-      const goalSub = S.goal >= 1200 ? 'Custom target' : 'Auto · ' + styleLbl;
-      return `<div class="swp-l">Pastel Theme Palette</div>
+    customHtml: () => `<div class="swp-l">Pastel Theme Palette</div>
       <div class="chips" id="cfg_pal">${PALS.map(([id, lbl]) => `<button type="button" class="chip ${(S.palette || 'strawberry') === id ? 'sel' : ''}" data-a="setPal" data-v="${id}">${lbl}</button>`).join('')}</div>
-      <div class="swp-l">Daily Calorie Goal</div>
-      <button type="button" class="chip" style="width:100%;padding:11px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center" data-a="g">
-        <span>🎯 ${calGoal().toLocaleString()} kcal · ${goalSub}</span>
-        <span style="color:var(--ac)">Edit ✎</span>
-      </button>
-      <div class="swp-l">Hello Kitty Digital Pet</div>
-      <button type="button" class="chip" style="width:100%;padding:11px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center" data-a="petToggle">
+      <div class="swp-l">Preferences</div>
+      <button type="button" class="chip" style="width:100%;padding:11px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center" data-a="petToggle">
         <span>🎀 Blushy Kitty companion</span>
         <span style="color:var(--ac)" id="cfg_pet_lbl">${S.pet && S.pet.hide ? 'Hidden' : 'Visible ✨'}</span>
       </button>
-      <p class="nt-note" style="margin:0 0 8px">Need to export or restore a backup? Scroll to <b>💾 Your data</b> at the bottom of Profile.</p>`;
+      <button type="button" class="chip" style="width:100%;padding:11px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center" data-a="snd">
+        <span>🔔 Sounds &amp; haptics</span>
+        <span style="color:var(--ac)" id="cfg_snd_lbl">${S.mute ? 'Off' : 'On'}</span>
+      </button>
+      <div class="swp-l">Backup &amp; Restore</div>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <button type="button" class="add alt" data-a="expFile" style="flex:1;margin:0">⬇ Export</button>
+        <button type="button" class="add alt" data-a="impFile" style="flex:1;margin:0">⬆ Import</button>
+      </div>
+      <div class="ver-badge"><span>🎀 App Version</span><b>${APP_VER}</b></div>`,
+    ok: () => {}
+  },
+  glow: {
+    t: 'Today’s Glow ✨',
+    btn: 'Close',
+    customHtml: () => {
+      const g = dailyGlow(wd());
+      const row = (ic, nm, sub, tab) => `<div class="gl-row" data-a="glowGo" data-i="${tab}"><span class="rt-ic">${ic}</span><div class="nm"><b>${nm}</b><small>${sub}</small></div><span style="color:var(--ac);font-weight:800;font-size:13px">Go ›</span></div>`;
+      return `<div style="text-align:center;margin-bottom:12px"><div style="font:700 32px 'Fredoka',sans-serif;color:var(--ac)">${g.total}%</div><div style="font-size:12.5px;font-weight:700;color:var(--mu)">${g.total >= 100 ? 'Full daily glow achieved!! 🎉💖' : 'Tap any habit below to jump straight in'}</div></div>
+        ${row('🎀', 'Daily Routine', g.rt.tot ? `${g.rt.dn} / ${g.rt.tot} done` : 'No routines set yet', 0)}
+        ${row('✨', 'Skincare', g.sk.tot ? `${g.sk.dn} / ${g.sk.tot} steps done` : 'No daily steps set', 1)}
+        ${row('💪', 'Exercise', g.ex.tot ? `${g.ex.dn} / ${g.ex.tot} sets done` : 'Rest day', 2)}
+        ${row('💧', 'Hydration & Diet', `${g.wat}/8 glasses · ${g.food} food${g.food === 1 ? '' : 's'} logged`, 3)}`;
     },
+    ok: () => {}
+  },
+  prog: {
+    t: '4-Week Progression 🎀',
+    btn: 'Got it ✨',
+    customHtml: () => `<div class="row"><span class="tip-num">1</span><div class="nm"><span>Week 1 · Smooth form</span><small>Do 2–3 sets per move and stop with 2–3 clean reps left in the tank.</small></div></div>
+      <div class="row"><span class="tip-num">2</span><div class="nm"><span>Week 2 · Slow tempo</span><small>Complete all 3 sets using a 3-second lowering phase on squats, lunges, push-ups, and dips.</small></div></div>
+      <div class="row"><span class="tip-num">3</span><div class="nm"><span>Week 3 · Top of range</span><small>Aim for the top of every rep or hold range (12 push-ups, 15 squats, 45 s plank).</small></div></div>
+      <div class="row"><span class="tip-num">4</span><div class="nm"><span>Week 4+ · Level up</span><small>Lower your push-up surface, lean further back on doorframe rows, or hold a filled water bottle/backpack.</small></div></div>`,
+    ok: () => {}
+  },
+  guide: {
+    t: 'Guided Workout 💪',
+    hideSave: true,
+    customHtml: () => `<div id="gw_body"></div>`,
+    after: () => renderGuided(),
     ok: () => {}
   }
 };
 
 
+/* ---------- Guided Workout Mode ---------- */
+function renderGuided() {
+  const el = $('#gw_body'); if (!el) return;
+  const D = getPlan(S.pd);
+  const tot = D.e.reduce((a, e) => a + e[1], 0);
+  const dn = D.e.reduce((a, e, j) => a + Math.min(e[1], S.done[S.pd + '-' + j] || 0), 0);
+  const nextIdx = D.e.findIndex((e, j) => (S.done[S.pd + '-' + j] || 0) < e[1]);
+  if (nextIdx === -1) {
+    el.innerHTML = `<div class="gw-box"><span class="gw-step">All ${tot} sets complete 🎉</span><div class="gw-name">You crushed today’s workout! 💖</div><p class="gw-tip">Blushy Kitty is so proud of you. Hydrate and stretch gently!</p><button type="button" class="add" data-a="gwClose" style="width:100%;margin:6px 0 0">Done ✨</button></div>`;
+    return;
+  }
+  const ex = D.e[nextIdx], curSet = (S.done[S.pd + '-' + nextIdx] || 0) + 1, hold = ex[4] || 0;
+  const resting = TMR.run && TMR.rem > 0;
+  el.innerHTML = `<div class="m-bar" style="margin-bottom:10px"><i style="width:${Math.round(dn / Math.max(1, tot) * 100)}%;background:linear-gradient(90deg,var(--ac2),var(--ok))"></i></div>
+    <div class="gw-box">
+      <span class="gw-step">Exercise ${nextIdx + 1}/${D.e.length} · Set ${curSet} of ${ex[1]}</span>
+      <div class="gw-name">${esc(ex[0])}</div>
+      <div class="gw-reps">${esc(ex[2])}</div>
+      ${ex[3] ? `<p class="gw-tip">${esc(ex[3])}</p>` : ''}
+      ${resting ? `<div class="gw-rest" id="gw_clk">⏱ ${fmtS(TMR.rem)} rest</div>` : ''}
+      <div class="gw-sub">
+        <button type="button" class="note-pill has" data-a="vid" data-k="${nextIdx}">▶ Watch demo</button>
+        ${hold ? `<button type="button" class="note-pill" data-a="holdTmr" data-s="${hold}" data-l="${esc(ex[0])}">⏱ ${hold}s hold</button>` : ''}
+        ${resting ? `<button type="button" class="note-pill" data-a="gwSkipRest">Skip rest ›</button>` : ''}
+      </div>
+    </div>
+    <button type="button" class="add" data-a="gwDone" data-k="${nextIdx}" style="width:100%;margin:0 0 8px">✓ Complete Set ${curSet}/${ex[1]} 💪</button>
+    <button type="button" class="add alt" data-a="gwClose" style="width:100%;margin:0">Exit guided mode</button>`;
+}
+
 /* ---------- Living Hello Kitty Digital Pet ---------- */
-let petBubTm = 0, petEmoTm = 0, petBubTab = -1, petLastLine = '', petTempMood = '';
+let petBubTm = 0, petEmoTm = 0, petBubTab = -1, petLastLine = '', petTempMood = '', petAutoGear = '';
 const petLvl = () => Math.floor((S.pet.xp || 0) / 10) + 1;
 const petTitle = lv => lv >= 10 ? 'Soulmate 👑' : lv >= 6 ? 'Glow Twin ✨' : lv >= 3 ? 'Bestie 💖' : 'New Friend 🎀';
+const PET_GEARS = [
+  ['auto', '✨ Auto', () => true],
+  ['none', '🎀 Classic', () => true],
+  ['headband', '🧴 Spa band', () => petLvl() >= 2 || Object.values(S.skdone || {}).some(a => a && a.length)],
+  ['bottle', '💧 Bottle', () => petLvl() >= 2 || Object.values(S.waters || {}).some(v => v > 0)],
+  ['dumbbell', '💪 Dumbbell', () => petLvl() >= 3 || Object.values(S.done || {}).some(v => v > 0)],
+  ['mask', '🌙 Sleep mask', () => petLvl() >= 4 || new Date().getHours() >= 21 || new Date().getHours() < 6]
+];
+function petActiveGear() {
+  const g = (S.pet && S.pet.gear) || 'auto';
+  if (g !== 'auto') return g;
+  if (petAutoGear) return petAutoGear;
+  const hr = new Date().getHours();
+  if (hr >= 22 || hr < 5) return 'mask';
+  return 'none';
+}
 
 function petEmotionState() {
   if (petTempMood) return petTempMood;
@@ -3813,6 +3899,7 @@ function petApplyEmotion(el, mood) {
   if (!el) return;
   el.classList.remove('happy', 'excited', 'sleepy', 'sad');
   if (mood === 'happy' || mood === 'excited' || mood === 'sleepy' || mood === 'sad') el.classList.add(mood);
+  el.dataset.gear = petActiveGear();
 }
 
 function petRenderDock() {
@@ -3859,6 +3946,7 @@ function petReact(kind, bigWin = false) {
     wat: bigWin ? ['8/8 water glasses!! Hydration queen!! 💧🎉💙'] : ['Hydration queen! 💧💙', 'Refreshing sip! Your skin loves this ✨', 'Splashy glow! +1 treat 🍓'],
     food: ['Yummy! Logged like a pro 🍓✨', 'Fueling your body right! 💖', 'Great job tracking! +1 treat 🍓']
   };
+  petAutoGear = ({ sk: 'headband', ex: 'dumbbell', wat: 'bottle' })[kind] || '';
   const arr = lines[kind] || ['So proud of you! 💖'];
   petSay(arr[Math.floor(Math.random() * arr.length)], -1, bigWin ? 'excited' : 'happy');
 }
@@ -3962,6 +4050,30 @@ SH.pet = {
           <circle cx="0" cy="0" r="3.2" fill="#ff3a7e" stroke="#472242" stroke-width="2"/>
         </g>
       </g>
+      <!-- Unlockable Gear: Skincare Spa Headband -->
+      <g class="g-item g-headband">
+        <path d="M22 25 Q40 16.5 58 25" fill="none" stroke="#ff94c2" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M22 25 Q40 16.5 58 25" fill="none" stroke="#472242" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0"/>
+        <ellipse cx="40" cy="18.5" rx="6" ry="3.8" fill="#ffb8d9" stroke="#472242" stroke-width="1.6"/>
+        <circle cx="40" cy="18.5" r="2.2" fill="#ff5c93" stroke="#472242" stroke-width="1.3"/>
+      </g>
+      <!-- Unlockable Gear: Cozy Sleep Mask -->
+      <g class="g-item g-mask">
+        <path d="M23 26.5 Q40 20.5 57 26.5 Q55 32.5 40 31.5 Q25 32.5 23 26.5 Z" fill="#c9a3ff" stroke="#472242" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M37.5 26.5 L40 25 L42.5 26.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+      </g>
+      <!-- Unlockable Gear: Cute Water Bottle (right paw) -->
+      <g class="g-item g-bottle" transform="translate(61 52) rotate(12)">
+        <rect x="-4" y="-2" width="8" height="14" rx="3.2" fill="#8ee2ff" stroke="#472242" stroke-width="1.7"/>
+        <rect x="-2.6" y="-5" width="5.2" height="3.2" rx="1.2" fill="#3aa6f0" stroke="#472242" stroke-width="1.5"/>
+        <line x1="-1.5" y1="2" x2="-1.5" y2="9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+      <!-- Unlockable Gear: Tiny Pink Dumbbell (right paw) -->
+      <g class="g-item g-dumbbell" transform="translate(62 57) rotate(-25)">
+        <line x1="-7" y1="0" x2="7" y2="0" stroke="#472242" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="-10" y="-4.2" width="4.2" height="8.4" rx="1.8" fill="#ff5c93" stroke="#472242" stroke-width="1.6"/>
+        <rect x="5.8" y="-4.2" width="4.2" height="8.4" rx="1.8" fill="#ff5c93" stroke="#472242" stroke-width="1.6"/>
+      </g>
           </svg>
         </button>
         <div class="pet-say" id="pet_say">${esc(say)}</div>
@@ -3977,13 +4089,21 @@ SH.pet = {
         <button type="button" data-a="petFeed"><span>🍓</span>Feed treat</button>
         <button type="button" data-a="petCheer"><span>✨</span>Cheer me</button>
       </div>
-      <p class="nt-note" style="margin:0 0 8px;text-align:center">Finish routines, skincare, workouts, water &amp; meals to make Kitty happy &amp; earn 🍓 treats!</p>`;
+      <div class="swp-l" style="text-align:center">Cute Gear (unlock via habits)</div>
+      <div class="pet-gears" id="pet_gears">${PET_GEARS.map(([id, lb, fn]) => { const ok = fn(); return `<button type="button" class="${(S.pet.gear || 'auto') === id ? 'sel' : ''} ${ok ? '' : 'lk'}" data-a="petGear" data-v="${id}">${ok ? lb : '🔒 ' + lb.replace(/^\S+\s/, '')}</button>`; }).join('')}</div>
+      <p class="nt-note" style="margin:0 0 8px;text-align:center">Tip: drag Kitty anywhere on the screen so she never blocks a button 🎀</p>`;
   },
   ok: () => {}
 };
 
 /* ---------- Daily Routine ---------- */
 const RT_EMO = ['🌅', '🛏️', '🪥', '🚿', '🧴', '💄', '💧', '☕', '🍵', '🥣', '🍳', '🥗', '💊', '🧘‍♀️', '💪', '🚶‍♀️', '📚', '💻', '💼', '📝', '🧹', '🧺', '🍎', '🛁', '💅', '🎧', '📱', '🌙', '😴', '🌸', '🎀', '✨'];
+const RT_STARTERS = [
+  { ic: '🪥', n: 'Brush & freshen up', s: '07:30', e: '07:45' },
+  { ic: '💧', n: 'Morning water', s: '08:00', e: '08:15' },
+  { ic: '🥗', n: 'Lunch break', s: '13:00', e: '13:45' },
+  { ic: '🌙', n: 'Wind down for sleep', s: '22:00', e: '22:30' }
+];
 let activeRt = null, rtEmo = '🌸', rtDays = [0, 1, 2, 3, 4, 5, 6], RTBUSY = false;
 const RTSEC = $('#rtpg');
 const RS = Spring(0, y => { if (RTSEC) RTSEC.scrollTop = y; });
@@ -4045,9 +4165,12 @@ function renderRoutine() {
   else if (st.next) { lab = '✨ Up next'; ic = st.next.ic || '🌸'; ttl = st.next.n; sub = 'at ' + t12(st.next.s) + ' · in ' + durTxt(st.next._s - st.now); }
   else if (total) { lab = '🌙 Today'; ic = '🌙'; if (dn === total) { ttl = 'All done for today'; sub = 'Rest well, you did great ✨'; } else { ttl = 'Day is wrapping up'; sub = (total - dn) + ' not ticked yet'; } }
   if ($('#rthero')) {
-    $('#rthero').innerHTML = `<h3><span>${lab}</span><span>${total ? dn + ' / ' + total + ' done' : ''}</span></h3>
-      <div class="rt-big"><div class="rt-bic">${esc(ic)}</div><div class="nm"><b>${esc(ttl)}</b><small>${esc(sub)}</small></div></div>
-      ${total ? `<div class="m-bar" style="margin-top:12px"><i style="width:${Math.round(dn / total * 100)}%;background:linear-gradient(90deg,var(--ac2),var(--ok))"></i></div>` : ''}`;
+    $('#rthero').style.display = S.routine.length ? '' : 'none';
+    if (S.routine.length) {
+      $('#rthero').innerHTML = `<h3><span>${lab}</span><span>${total ? dn + ' / ' + total + ' done' : ''}</span></h3>
+        <div class="rt-big"><div class="rt-bic">${esc(ic)}</div><div class="nm"><b>${esc(ttl)}</b><small>${esc(sub)}</small></div></div>
+        ${total ? `<div class="m-bar" style="margin-top:12px"><i style="width:${Math.round(dn / total * 100)}%;background:linear-gradient(90deg,var(--ac2),var(--ok))"></i></div>` : ''}`;
+    }
   }
 
   const row = r => {
@@ -4071,12 +4194,18 @@ function renderRoutine() {
 
   let html = '';
   if (!S.routine.length) {
-    html = `<div class="card rt-empty"><span class="big">🌷</span><b>Your day is a blank canvas 🌷</b>
-      <p class="hint" style="margin:6px 0 14px">Build your routine from scratch with your own times, icons, notes, and repeat days!</p>
-      <button type="button" class="add" data-a="rtAdd" style="width:100%;margin:0">＋ Add routine from scratch ✨</button></div>`;
+    html = `<div class="card rt-empty">
+      <div class="rt-emp-hd">
+        <div class="rt-emp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><b>No routines yet</b><small>Add habits to see what’s next on your timeline.</small></div>
+      </div>
+      <div class="rt-emp-lbl">Quick add</div>
+      <div class="rt-starters">${RT_STARTERS.map((st, idx) => `<button type="button" class="rt-st" data-a="rtStarter" data-i="${idx}"><span class="st-tm">${t12(st.s)}</span><span class="st-ic">${st.ic}</span><span class="st-nm">${esc(st.n)}</span><span class="st-add">＋ Add</span></button>`).join('')}</div>
+      <button type="button" class="add" data-a="rtAdd" style="width:100%;margin:0">＋ Add custom routine</button>
+    </div>`;
   } else {
     if (total) html += `<div class="rt-tl">${L.map(row).join('')}</div>`;
-    html += `<button class="add" data-a="rtAdd">＋ Add routine ✨</button>`;
+    html += `<button class="add" data-a="rtAdd">＋ Add routine</button>`;
   }
   if ($('#rtlist')) setHTML($('#rtlist'), html);
 }
@@ -4145,7 +4274,7 @@ setInterval(() => { if (!RTBUSY && !document.hidden) renderRoutine(); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !RTBUSY) renderRoutine(); });
 
 SH.rt = {
-  t: 'Create routine from scratch ✨',
+  t: 'New routine',
   customHtml: () => {
     const r = activeRt != null ? S.routine.find(x => String(x.id) === String(activeRt)) : null;
     const customIc = r && r.ic && !RT_EMO.includes(r.ic) ? r.ic : '';
@@ -4267,7 +4396,7 @@ SH.sk = {
         <button type="button" class="chip ${skDays.length === 7 ? 'sel' : ''}" id="sk_all" data-a="skAll">${isWk ? 'Any day' : 'Every day'}</button>
         ${WK.map((w, i) => `<button type="button" class="chip ${skDays.includes(i) ? 'sel' : ''}" data-a="skDayChip" data-i="${i}">${w}</button>`).join('')}
       </div>
-      ${r ? '<button type="button" class="chip" style="width:100%;padding:10px;margin-bottom:12px;color:#e0457b" data-a="skDel">🗑 Delete step</button>' : ''}`;
+      ${r ? '<div style="display:flex;gap:8px;margin-bottom:10px"><button type="button" class="chip" style="flex:1;padding:9px" data-a="skMove" data-d="-1">↑ Move up</button><button type="button" class="chip" style="flex:1;padding:9px" data-a="skMove" data-d="1">↓ Move down</button></div><button type="button" class="chip" style="width:100%;padding:10px;margin-bottom:12px;color:#e0457b" data-a="skDel">🗑 Delete step</button>' : ''}`;
   },
   ok: () => {
     const n = $('#sk_n').value.trim(), cemo = firstEmoji($('#sk_cemo').value);
@@ -4305,7 +4434,6 @@ function openSheet(m) {
   }, 180);
 }
 function closeSheet(d = 1, v = 0) {
-  stopScan();
   H = Math.max(sh.offsetHeight || 0, 420);
   isOpen = 0;
   sh.style.bottom = '0px';
@@ -4322,8 +4450,8 @@ $('#sv').onclick = () => {
 scrim.onclick = () => closeSheet();
 $('#vid').addEventListener('click', e => { if (e.target === $('#vid')) closeVid(); });
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') { const phv = $('#phv'); if (phv) phv.remove(); closeVid(); closeCfm(); if (isOpen) closeSheet(); }
-  if (e.key === 'Enter' && isOpen && document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.id !== 'fd_q' && !/^(fn_|bc_)/.test(document.activeElement.id)) $('#sv').click();
+  if (e.key === 'Escape') { closeVid(); closeCfm(); if (isOpen) closeSheet(); }
+  if (e.key === 'Enter' && isOpen && document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.id !== 'fd_q' && !/^fn_/.test(document.activeElement.id)) $('#sv').click();
 });
 grab.addEventListener('pointerdown', e => {
   H = Math.max(sh.offsetHeight || 0, 420);
@@ -4359,7 +4487,44 @@ document.addEventListener('click', e => {
   if (!b) return;
   const a = b.dataset.a, i = +b.dataset.i;
 
-  if (a === 'petOpen') return openSheet('pet');
+  if (a === 'toastUndo') {
+    const fn = toastUndoCb;
+    toastUndoCb = null;
+    $('#toast').classList.remove('on');
+    if (fn) fn();
+    return;
+  }
+  if (a === 'glow') return openSheet('glow');
+  if (a === 'glowGo') { closeSheet(); go(i); return; }
+  if (a === 'progGuide') return openSheet('prog');
+  if (a === 'gwOpen') return openSheet('guide');
+  if (a === 'gwClose') return closeSheet();
+  if (a === 'gwSkipRest') { stopTmr(); renderGuided(); return; }
+  if (a === 'gwDone') {
+    const D = getPlan(S.pd), exIdx = +b.dataset.k, k = S.pd + '-' + exIdx;
+    const prev = S.done[k] || 0, maxS = D.e[exIdx][1];
+    if (prev < maxS) {
+      S.done[k] = prev + 1;
+      const allWkDone = D.e.every((e, j) => (S.done[S.pd + '-' + j] || 0) >= e[1]);
+      petReact('ex', allWkDone);
+      if (!D.nr && !allWkDone) startTmr(S.rest > 0 ? S.rest : (D.rs || 45), 'Rest · ' + D.e[exIdx][0]);
+      else if (allWkDone) stopTmr();
+      save(); render(); renderGuided();
+    }
+    return;
+  }
+  if (a === 'petGear') {
+    const gDef = PET_GEARS.find(x => x[0] === b.dataset.v);
+    if (!gDef) return;
+    if (!gDef[2]()) { showToast('Complete more habits to unlock this gear! 🎀'); return; }
+    S.pet.gear = gDef[0];
+    if (gDef[0] === 'auto') petAutoGear = '';
+    save(); petRenderDock(); petUpdateSheet();
+    document.querySelectorAll('#pet_gears button').forEach(x => x.classList.toggle('sel', x === b));
+    beep();
+    return;
+  }
+  if (a === 'petOpen') { if (petDragged) { petDragged = false; return; } return openSheet('pet'); }
   if (a === 'petBub') {
     if (petBubTab >= 0 && petBubTab !== cur) go(petBubTab);
     else openSheet('pet');
@@ -4410,17 +4575,7 @@ document.addEventListener('click', e => {
     beep();
     return;
   }
-  if (a === 'mascot') {
-    b.classList.remove('hop');
-    void b.offsetWidth;
-    b.classList.add('hop');
-    const r = b.getBoundingClientRect();
-    burst(r.left + r.width / 2, r.top + r.height / 2);
-    beep();
-    showToast(AFFIRMS[affirmIdx % AFFIRMS.length]);
-    affirmIdx++;
-    return;
-  }
+
   if (a === 'setPal') {
     S.palette = b.dataset.v;
     applyPalette(S.palette);
@@ -4440,7 +4595,47 @@ document.addEventListener('click', e => {
   }
   if (a === 'fadd') { FD = { slot: +b.dataset.s, sel: null, edit: null, g: 0, list: [] }; return openSheet('food'); }
   if (a === 'fedit') { const e = ((S.log && S.log[S.mp]) || []).find(x => String(x.id) === b.dataset.id); if (!e) return; FD = { slot: e.s, sel: { n: e.n, b: e.b }, edit: e.id, g: e.g, list: [] }; return openSheet('food'); }
-  if (a === 'fdel') { S.log[S.mp] = (S.log[S.mp] || []).filter(x => String(x.id) !== b.dataset.id); save(); render(); return; }
+  if (a === 'fdel') {
+    const L = S.log[S.mp] || [], idx = L.findIndex(x => String(x.id) === b.dataset.id);
+    if (idx < 0) return;
+    const removed = L.splice(idx, 1)[0];
+    const daySnap = S.mp;
+    save(); render();
+    showToast('Removed ' + removed.n.split(' (')[0], () => {
+      S.log[daySnap] = S.log[daySnap] || [];
+      S.log[daySnap].splice(Math.min(idx, S.log[daySnap].length), 0, removed);
+      save(); render();
+    });
+    return;
+  }
+  if (a === 'fcopy') {
+    const sl = +b.dataset.s, yDay = (S.mp + 6) % 7;
+    const srcItems = ((S.log && S.log[yDay]) || []).filter(e => e.s === sl);
+    if (!srcItems.length) return;
+    S.log = S.log || {};
+    const L = S.log[S.mp] = S.log[S.mp] || [];
+    srcItems.forEach(e => L.push({ id: Date.now() + Math.floor(Math.random() * 1e6), s: sl, n: e.n, g: e.g, b: [...e.b] }));
+    save(); render(); petReact('food');
+    showToast('Copied yesterday’s ' + FSL[sl][1] + ' 📋');
+    return;
+  }
+  if (a === 'fquick') {
+    const f = (S.rf || [])[i];
+    if (!f) return;
+    const hr = new Date().getHours();
+    const sl = hr < 11 ? 0 : hr < 15 ? 1 : hr < 19 ? 2 : 3;
+    S.log = S.log || {};
+    const L = S.log[S.mp] = S.log[S.mp] || [];
+    const entry = { id: Date.now() + Math.floor(Math.random() * 1e6), s: sl, n: f.n, g: f.sv || 100, b: [...f.b] };
+    const daySnap = S.mp;
+    L.push(entry);
+    save(); render(); petReact('food');
+    showToast(`Added ${f.n.split(' (')[0]} to ${FSL[sl][1]} ⚡`, () => {
+      S.log[daySnap] = (S.log[daySnap] || []).filter(x => x.id !== entry.id);
+      save(); render();
+    });
+    return;
+  }
   if (a === 'fpick') {
     const x = FD.list[+b.dataset.i];
     if (x && x.meal) {
@@ -4454,7 +4649,7 @@ document.addEventListener('click', e => {
   }
   if (a === 'fchg') { FD.sel = null; $('#fd_sel').style.display = 'none'; $('#fd_q').style.display = ''; $('#fd_res').style.display = 'block'; $('#fd_acts').style.display = 'flex'; $('#sv').style.display = 'none'; H = sh.offsetHeight || 460; return; }
   if (a === 'fg') { wlSet('fd_g', +b.dataset.g); if (FD.sel) fdPv(); return; }
-  if (a === 'fnew') { const on = $('#fd_new').style.display === 'none'; if (on) { stopScan(); $('#fd_scan').style.display = 'none'; } $('#fd_new').style.display = on ? 'block' : 'none'; H = sh.offsetHeight || 460; return; }
+  if (a === 'fnew') { const on = $('#fd_new').style.display === 'none'; $('#fd_new').style.display = on ? 'block' : 'none'; H = sh.offsetHeight || 460; return; }
   if (a === 'fnewok') {
     const n = $('#fn_n').value.trim().slice(0, 40), num = id => { const v = parseFloat(($('#' + id).value || '').replace(',', '.')); return isNaN(v) ? null : v; };
     const sv = num('fn_s') || 100, k = num('fn_k'), p = num('fn_p') || 0, c = num('fn_c') || 0, f = num('fn_f') || 0;
@@ -4466,17 +4661,12 @@ document.addEventListener('click', e => {
   }
   if (a === 'msave') { const sl = +b.dataset.s, items = ((S.log && S.log[S.mp]) || []).filter(e => e.s === sl); if (!items.length) return; const name = FSL[sl][1] + ': ' + items.slice(0, 2).map(e => e.n.split(' (')[0]).join(' + ') + (items.length > 2 ? ' +' + (items.length - 2) : ''); S.sm = [{ n: name, items: items.map(e => ({ n: e.n, g: e.g, b: e.b })) }, ...(S.sm || []).filter(m => m.n !== name)].slice(0, 20); save(); showToast('Meal saved ⭐ Find it when adding food'); return; }
   if (a === 'msdel') { S.sm.splice(+b.dataset.i, 1); save(); fdSearch(); return; }
-  if (a === 'fscan') { const p = $('#fd_scan'), on = p.style.display === 'none'; if (on) $('#fd_new').style.display = 'none'; p.style.display = on ? 'block' : 'none'; H = sh.offsetHeight || 460; if (on) startScan(); else stopScan(); return; }
-  if (a === 'fbc') { const c = $('#bc_in').value.replace(/\D/g, ''); if (c.length < 8) { $('#bc_s').textContent = 'Enter the full barcode digits'; return; } stopScan(); bcLookup(c); return; }
-  if (a === 'snd') { S.mute = S.mute ? 0 : 1; save(); renderExtras(); if (!S.mute) { beep(); } return; }
+  if (a === 'snd') { S.mute = S.mute ? 0 : 1; save(); if ($('#cfg_snd_lbl')) $('#cfg_snd_lbl').textContent = S.mute ? 'Off' : 'On'; showToast(S.mute ? 'Sounds muted 🔕' : 'Sounds & haptics on 🔔'); if (!S.mute) { beep(); } return; }
   if (a === 'gm') { S.gm = b.dataset.v; save(); $('#gm_ch').innerHTML = gmChips(); $('#gm_n').innerHTML = gmNote(); render(); return; }
   if (a === 'cyOn') { S.cyc = S.cyc || { on: 0, starts: [] }; S.cyc.on = 1; save(); renderExtras(); return; }
   if (a === 'cyOff') { askConfirm('Turn off cycle tracking? Your logged dates are kept.', () => { S.cyc.on = 0; save(); renderExtras(); }); return; }
   if (a === 'cyLog') return openSheet('cyc');
-  if (a === 'phAdd') { $('#ph_file').click(); return; }
-  if (a === 'phView') { const p = PH_L.find(x => String(x.id) === b.dataset.id); if (p) phShow([p]); return; }
-  if (a === 'phCmp') { phShow([PH_L[0], PH_L[PH_L.length - 1]]); return; }
-  if (a === 'phDel') { askConfirm('Delete this photo?', async () => { try { await phTx('readwrite', st => st.delete(+b.dataset.id)); } catch (e) {} phRender(); }); return; }
+
   if (a === 'bmc') { BMC = b.dataset.k; $('#bm_ch').innerHTML = bmChips(); bmGo(); return; }
   if (a === 'cl') { const c = b.closest('.card'); S.cl = S.cl || {}; S.cl[c.dataset.k] = isCardShut(c) ? 0 : 1; save(); applyCl(); return; }
   if (a === 'bmdel') {
@@ -4531,7 +4721,7 @@ document.addEventListener('click', e => {
       const skAllDone = skFor(S.sp).every(x => L.includes(x.id));
       petReact('sk', skAllDone);
     }
-    save(); renderSkin();
+    save(); renderSkin(); updateGlowRing();
     return;
   }
   if (a === 'skWkChk') {
@@ -4570,20 +4760,50 @@ document.addEventListener('click', e => {
     });
     return;
   }
+  if (a === 'skMove') {
+    const dir = +b.dataset.d, curIdx = S.skin.findIndex(x => String(x.id) === String(activeSk));
+    if (curIdx < 0) return;
+    const grp = S.skin[curIdx].t;
+    let targetIdx = -1;
+    for (let k = curIdx + dir; k >= 0 && k < S.skin.length; k += dir) {
+      if (S.skin[k].t === grp) { targetIdx = k; break; }
+    }
+    if (targetIdx < 0) { showToast(dir < 0 ? 'Already at the top ✨' : 'Already at the bottom ✨'); return; }
+    const tmp = S.skin[curIdx]; S.skin[curIdx] = S.skin[targetIdx]; S.skin[targetIdx] = tmp;
+    save(); renderSkin(); showToast(dir < 0 ? 'Moved up ↑' : 'Moved down ↓');
+    return;
+  }
   if (a === 'skDelRow') {
-    const delId = b.dataset.id;
-    askConfirm('Remove this skincare step?', () => {
-      S.skin = S.skin.filter(x => String(x.id) !== String(delId));
-      Object.keys(S.skdone).forEach(k => { S.skdone[k] = (S.skdone[k] || []).filter(x => String(x) !== String(delId)); });
-      save(); renderSkin(); showToast('Step removed 🗑️');
+    const delId = b.dataset.id, idx = S.skin.findIndex(x => String(x.id) === String(delId));
+    if (idx < 0) return;
+    const removed = S.skin.splice(idx, 1)[0];
+    const doneBackup = JSON.parse(JSON.stringify(S.skdone || {}));
+    Object.keys(S.skdone).forEach(k => { S.skdone[k] = (S.skdone[k] || []).filter(x => String(x) !== String(delId)); });
+    save(); renderSkin(); updateGlowRing();
+    showToast('Removed ' + removed.n, () => {
+      S.skin.splice(Math.min(idx, S.skin.length), 0, removed);
+      S.skdone = doneBackup;
+      save(); renderSkin(); updateGlowRing();
     });
     return;
   }
-  if (a === 'rtAdd') { activeRt = null; rtEmo = '🌸'; rtDays = [0, 1, 2, 3, 4, 5, 6]; SH.rt.t = 'Create routine from scratch ✨'; return openSheet('rt'); }
+  if (a === 'rtStarter') {
+    const st = RT_STARTERS[i];
+    if (!st) return;
+    const item = { id: Date.now(), n: st.n, note: '', ic: st.ic, s: st.s, e: st.e, d: [0, 1, 2, 3, 4, 5, 6] };
+    S.routine.push(item);
+    save(); renderRoutine(); updateGlowRing();
+    showToast('Added ' + st.n, () => {
+      S.routine = S.routine.filter(x => x.id !== item.id);
+      save(); renderRoutine(); updateGlowRing();
+    });
+    return;
+  }
+  if (a === 'rtAdd') { activeRt = null; rtEmo = '🌸'; rtDays = [0, 1, 2, 3, 4, 5, 6]; SH.rt.t = 'New routine'; return openSheet('rt'); }
   if (a === 'rtEdit') {
     const r = S.routine.find(x => String(x.id) === b.dataset.id);
     if (!r) return;
-    activeRt = r.id; rtEmo = r.ic || '🌸'; rtDays = [...r.d]; SH.rt.t = 'Edit routine ✨';
+    activeRt = r.id; rtEmo = r.ic || '🌸'; rtDays = [...r.d]; SH.rt.t = 'Edit routine';
     return openSheet('rt');
   }
   if (a === 'profBack') return go(prevTab);
@@ -4595,7 +4815,7 @@ document.addEventListener('click', e => {
       const rtAllDone = rtList(S.rp).every(x => rtHas(L, x._chkId));
       petReact('rt', rtAllDone);
     }
-    save(); renderRoutine();
+    save(); renderRoutine(); updateGlowRing();
     return;
   }
   if (a === 'rtEmo') { rtEmo = b.dataset.v; if ($('#rt_cemo')) $('#rt_cemo').value = ''; document.querySelectorAll('#rt_emo .chip').forEach(x => x.classList.toggle('sel', x === b)); return; }
@@ -4642,15 +4862,22 @@ document.addEventListener('click', e => {
     return;
   }
   if (a === 'rtDelRow') {
-    const delId = b.dataset.id;
-    const msg = b.dataset.carry === '1'
-      ? 'This routine carries over from yesterday. Remove it from your schedule?'
-      : 'Remove this routine?';
-    askConfirm(msg, () => {
-      S.routine = S.routine.filter(x => String(x.id) !== String(delId));
+    const delId = b.dataset.id, idx = S.routine.findIndex(x => String(x.id) === String(delId));
+    if (idx < 0) return;
+    const doDel = () => {
+      const removed = S.routine.splice(idx, 1)[0];
+      const doneBackup = JSON.parse(JSON.stringify(S.rdone || {}));
       Object.keys(S.rdone).forEach(k => { S.rdone[k] = (S.rdone[k] || []).filter(x => String(x) !== String(delId) && String(x) !== delId + '-c'); });
-      save(); renderRoutine(); showToast('Routine removed 🗑️');
-    });
+      save(); renderRoutine(); updateGlowRing();
+      showToast('Removed ' + removed.n, () => {
+        S.routine.splice(Math.min(idx, S.routine.length), 0, removed);
+        S.rdone = doneBackup;
+        save(); renderRoutine(); updateGlowRing();
+      });
+    };
+    if (b.dataset.carry === '1') {
+      askConfirm('This routine carries over from yesterday. Remove it from your schedule?', doDel);
+    } else doDel();
     return;
   }
   if (a === 'tab') return go(i);
@@ -4719,24 +4946,7 @@ document.addEventListener('click', e => {
     if (a === 'watAdd') { waterFx({ a: cw, b: nw, done: nw === 8 }); petReact('wat', nw === 8); }
     return;
   }
-  if (a === 'cirRound') {
-    const D = getPlan(S.pd);
-    if (!D.cir || !D.e.length) return;
-    const minRound = Math.min(...D.e.map((_, j) => S.done[S.pd + '-' + j] || 0));
-    if (minRound >= D.cir) {
-      D.e.forEach((_, j) => { S.done[S.pd + '-' + j] = 0; });
-    } else {
-      const nextR = minRound + 1;
-      D.e.forEach((_, j) => {
-        const k = S.pd + '-' + j;
-        if ((S.done[k] || 0) < nextR) S.done[k] = nextR;
-      });
-      if (nextR < D.cir) startTmr(S.rest > 0 ? S.rest : (D.rs || 30), `Circuit Round ${nextR}/${D.cir} Rest`);
-      petReact('ex', nextR >= D.cir);
-    }
-    save(); render();
-    return;
-  }
+
   if (a === 'exAll') {
     const D = getPlan(S.pd), k = S.pd + '-' + b.dataset.k, max = D.e[+b.dataset.k][1];
     const markingDone = S.done[k] !== max;
@@ -4783,7 +4993,7 @@ document.addEventListener('click', e => {
 
 /* Squishy Press Feedback */
 document.addEventListener('pointerdown', e => {
-  const b = e.target.closest('.add,.chk,.x,.seg button,.days button,.sets button,.tmr-btn,.chip,.thm-btn,.pill-btn,.rw,.cir-btn,.note-pill,.mascot-wrap,.vid-card button,.cfm-btns button,.hy-add,.hy-minus');
+  const b = e.target.closest('.add,.chk,.x,.seg button,.days button,.sets button,.tmr-btn,.chip,.thm-btn,.pill-btn,.rw,.note-pill,#glow-btn,.qchip,.vid-card button,.cfm-btns button,.hy-add,.hy-minus');
   if (!b) return;
   b.classList.add('pd');
   const u = () => { b.classList.remove('pd'); removeEventListener('pointerup', u); removeEventListener('pointercancel', u); };
@@ -4871,7 +5081,7 @@ if (cur === 0) {
     if (document.hidden) { hiddenAt = Date.now(); }
     else if (hiddenAt && Date.now() - hiddenAt > 30000) {
       hiddenAt = 0;
-      showSplash(700, 'Welcome back… 🎀');
+      showSplash(700, 'Welcome back');
     }
   });
 })();
@@ -4889,16 +5099,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { if
 setInterval(() => { if (roll()) { save(); render(); } else { syncSkinOrder(); syncGreeting(); } }, 60000);
 
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && (e.target.classList.contains('cl-hd') || e.target.classList.contains('ex-head'))) { e.preventDefault(); e.target.click(); } });
-document.addEventListener('change', async e => {
-  if (e.target.id !== 'ph_file' || !e.target.files[0]) return;
-  try {
-    const bmp = await createImageBitmap(e.target.files[0]), k = Math.min(1, 800 / Math.max(bmp.width, bmp.height)), cv = document.createElement('canvas');
-    cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k); cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
-    const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .75));
-    await phTx('readwrite', st => st.put({ id: Date.now(), d: localDay(), blob })); phRender(); showToast('Photo saved 📸');
-  } catch (err) { showToast('Couldn’t save that photo'); }
-  e.target.value = '';
-});
+
 document.addEventListener('change', async e => {
   if (!e.target || e.target.id !== 'data_file') return;
   const f = e.target.files && e.target.files[0];
@@ -4952,19 +5153,57 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   }).catch(() => {}));
 }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-setInterval(mascotMood, 60000); mascotMood();
 setTimeout(() => {
   const now = Date.now(), day = 864e5;
   if (!S.created) { S.created = now; save(); return; }
-  if (now - (S.lastBackup || S.created) > 30 * day && now - (S.bkNag || 0) > 7 * day) { S.bkNag = now; save(); showToast('💾 Time for a backup! Profile → Your data → Export'); }
+  if (now - (S.lastBackup || S.created) > 30 * day && now - (S.bkNag || 0) > 7 * day) { S.bkNag = now; save(); showToast('💾 Time for a backup! Settings ⚙️ → Export'); }
 }, 4000);
-(function () { /* cute mascot hop every so often */
-  setInterval(() => {
-    if (document.hidden || RM.matches) return;
-    const m = $('.mascot-wrap');
-    if (!m) return;
-    m.classList.add('hop'); setTimeout(() => m.classList.remove('hop'), 1000);
-  }, 14000);
+
+/* Draggable Hello Kitty Pet (never blocks a button!) */
+let petDragged = false;
+(function () {
+  const dock = $('#pet-dock'), btn = $('#pet-btn');
+  if (!dock || !btn) return;
+  function applyPetPos(pos) {
+    if (!pos || typeof pos.x !== 'number' || typeof pos.y !== 'number') return;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const cx = clamp(pos.x, 8, vw - 72), cy = clamp(pos.y, 70, vh - 160);
+    const onLeft = cx < vw / 2 - 32;
+    dock.classList.toggle('left', onLeft);
+    dock.style.bottom = 'auto';
+    dock.style.top = cy + 'px';
+    if (onLeft) { dock.style.left = cx + 'px'; dock.style.right = 'auto'; }
+    else { dock.style.right = Math.max(8, vw - cx - 64) + 'px'; dock.style.left = 'auto'; }
+  }
+  if (S.pet && S.pet.pos) applyPetPos(S.pet.pos);
+  addEventListener('resize', () => { if (S.pet && S.pet.pos) applyPetPos(S.pet.pos); });
+  let pd = null;
+  btn.addEventListener('pointerdown', e => {
+    const r = btn.getBoundingClientRect();
+    pd = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: r.left, oy: r.top, moved: false };
+    btn.setPointerCapture(e.pointerId);
+  });
+  btn.addEventListener('pointermove', e => {
+    if (!pd || e.pointerId !== pd.id) return;
+    const dx = e.clientX - pd.sx, dy = e.clientY - pd.sy;
+    if (!pd.moved && Math.hypot(dx, dy) > 8) { pd.moved = true; btn.classList.add('drag'); }
+    if (!pd.moved) return;
+    applyPetPos({ x: pd.ox + dx, y: pd.oy + dy });
+  });
+  const endDrag = e => {
+    if (!pd || e.pointerId !== pd.id) return;
+    btn.classList.remove('drag');
+    if (pd.moved) {
+      petDragged = true;
+      const r = btn.getBoundingClientRect();
+      S.pet.pos = { x: Math.round(r.left), y: Math.round(r.top) };
+      save();
+      setTimeout(() => { petDragged = false; }, 120);
+    }
+    pd = null;
+  };
+  btn.addEventListener('pointerup', endDrag);
+  btn.addEventListener('pointercancel', endDrag);
 })();
 (function () { /* install popup + top install button */
   const RM2 = matchMedia('(prefers-reduced-motion: reduce)');

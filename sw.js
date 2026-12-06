@@ -1,5 +1,5 @@
 /* Blushy service worker: offline app shell + font caching. Bump VERSION when you change index.html. */
-const VERSION = 'blushy-v30';
+const VERSION = 'blushy-v33';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png?v=4', './icons/icon-512.png?v=4', './icons/icon-maskable-512.png?v=4', './icons/apple-touch-icon.png?v=4'];
 
 self.addEventListener('install', e => {
