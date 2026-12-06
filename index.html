@@ -1780,11 +1780,24 @@ select option {
           </div>
         </div>
 
-        <div class="card">
-          <h3><span>🎀 How to progress</span></h3>
-          <div class="row"><span class="tip-num">1</span><div class="nm"><span>Time under tension</span><small>Take 3 seconds to lower into a squat or push-up, pause for 1, then push up explosively.</small></div></div>
-          <div class="row"><span class="tip-num">2</span><div class="nm"><span>Reduce rest</span><small>Cut rest between sets from 60 seconds to 45, then 30.</small></div></div>
-          <div class="row"><span class="tip-num">3</span><div class="nm"><span>Increase reps</span><small>Once the top of a rep range feels easy, aim for 20 reps per set.</small></div></div>
+        <div class="card collapsible" data-k="wu">
+          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="true"><span>🔥 2-Min Warm-Up (Mon–Sat)</span><i class="cl-chev" aria-hidden="true"></i></h3>
+          <div class="cl-wrap"><div class="cl-in">
+            <div class="row"><span class="tip-num">1</span><div class="nm"><span>March in place</span><small>30 s — swing your arms gently to warm up.</small></div></div>
+            <div class="row"><span class="tip-num">2</span><div class="nm"><span>Arm circles</span><small>30 s — forward and backward to open shoulders.</small></div></div>
+            <div class="row"><span class="tip-num">3</span><div class="nm"><span>Torso twists &amp; hip circles</span><small>30 s — loosen up your spine and hips.</small></div></div>
+            <div class="row"><span class="tip-num">4</span><div class="nm"><span>Slow half-squats</span><small>30 s — wake up your quads and glutes.</small></div></div>
+          </div></div>
+        </div>
+
+        <div class="card collapsible" data-k="prog">
+          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="true"><span>🎀 4-Week Progression</span><i class="cl-chev" aria-hidden="true"></i></h3>
+          <div class="cl-wrap"><div class="cl-in">
+            <div class="row"><span class="tip-num">1</span><div class="nm"><span>Week 1 · Smooth form</span><small>Do 2–3 sets per move and stop with 2–3 clean reps left in the tank.</small></div></div>
+            <div class="row"><span class="tip-num">2</span><div class="nm"><span>Week 2 · Slow tempo</span><small>Complete all 3 sets using a 3-second lowering phase on squats, lunges, push-ups, and dips.</small></div></div>
+            <div class="row"><span class="tip-num">3</span><div class="nm"><span>Week 3 · Top of range</span><small>Aim for the top of every rep or hold range (12 push-ups, 15 squats, 45 s plank).</small></div></div>
+            <div class="row"><span class="tip-num">4</span><div class="nm"><span>Week 4+ · Level up</span><small>Lower your push-up surface, lean further back on doorframe rows, or hold a filled water bottle/backpack.</small></div></div>
+          </div></div>
         </div>
       </section>
 
@@ -2198,13 +2211,15 @@ const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (
 
 /* ---------- Workout & Women-Only Video Data ---------- */
 const KCAL = {
-  'Bodyweight Squats': 8, 'Reverse Lunges': 10, 'Glute Bridges': 6, 'Wall Sit': 5,
-  'Incline Push-ups': 6, 'Tricep Dips': 6, 'Plank to Downward Dog': 7, 'Forearm Plank': 4,
-  'Step Jacks': 5, 'High Knees (or Marching)': 6, 'Skaters': 6, 'Slow Mountain Climbers': 6,
-  'Sumo Squats': 8, 'Step-Ups': 12, 'Single-Leg Glute Bridges': 6, 'Calf Raises': 4,
+  'Incline Push-ups': 6, 'Doorframe Rows': 7, 'Chair Tricep Dips': 6, 'Superman W-Pulls': 5,
+  'Bodyweight Squats': 8, 'Reverse Lunges': 10, 'Glute Bridge Walkouts': 7, 'Calf Raises': 4,
+  'Forearm Plank': 4, 'Dead-Bug': 5, 'Side Plank': 4, 'Step Jacks': 7,
+  'Leisurely walk': 110, 'Gentle stretching': 25,
+  'Glute Bridges': 6, 'Wall Sit': 5, 'Tricep Dips': 6, 'Plank to Downward Dog': 7,
+  'High Knees (or Marching)': 6, 'Skaters': 6, 'Slow Mountain Climbers': 6,
+  'Sumo Squats': 8, 'Step-Ups': 12, 'Single-Leg Glute Bridges': 6,
   'Pike Push-ups': 7, 'Superman Raises': 4, 'Russian Twists': 5, 'Bird-Dog': 4,
-  'Squat Pulses': 8, 'Modified Burpees': 11, 'Plank Shoulder Taps': 8, 'Shadow Boxing': 9,
-  'Leisurely walk': 120, 'Gentle stretching': 25
+  'Squat Pulses': 8, 'Modified Burpees': 11, 'Plank Shoulder Taps': 8, 'Shadow Boxing': 9
 };
 const kps = (name, custom) => (typeof custom === 'number' && isFinite(custom) && custom >= 0) ? custom : (KCAL[name] || 6);
 function parseYtId(raw) {
@@ -2217,22 +2232,30 @@ function parseYtId(raw) {
 
 /* Verified women-only exercise demo videos */
 const YT = {
+  'Incline Push-ups': 'Ws9__60c-LA',
+  'Doorframe Rows': '7uSfUJ89wck',
+  'Chair Tricep Dips': 'N3hB8rDErZI',
+  'Superman W-Pulls': '1dpy78C3jKk',
   'Bodyweight Squats': '3fl7uYmiMVw',
   'Reverse Lunges': 'cPCLYMxjqwA',
+  'Glute Bridge Walkouts': 'gbgk_EA-DZA',
+  'Calf Raises': 'KziSdepGOkc',
+  'Forearm Plank': 'UQ78pw0WNZI',
+  'Dead-Bug': '_wXaGBkegdY',
+  'Side Plank': '9dNL_mtObGQ',
+  'Step Jacks': 'gY0um7WnPcc',
+  'Leisurely walk': 'k_SoCdUlBvM',
+  'Gentle stretching': 'lxuTCHJSers',
   'Glute Bridges': 'LORVjN2bg5o',
   'Wall Sit': '6eQUu0ueIp8',
-  'Incline Push-ups': 'Ws9__60c-LA',
   'Tricep Dips': 'N3hB8rDErZI',
   'Plank to Downward Dog': 'x2bgCg5Q0E0',
-  'Forearm Plank': 'UQ78pw0WNZI',
-  'Step Jacks': 'gY0um7WnPcc',
   'High Knees (or Marching)': 'ReqJy-fnvCM',
   'Skaters': 'Jx2KXGbQkYM',
   'Slow Mountain Climbers': 'uKOxlMUPUpw',
   'Sumo Squats': 'kjlfpqXnyL8',
   'Step-Ups': '8q9LVgN2RD4',
   'Single-Leg Glute Bridges': 'CP8FnbRod6Q',
-  'Calf Raises': 'KziSdepGOkc',
   'Pike Push-ups': 'x7_I5SUAd00',
   'Superman Raises': 'TZJ21e2voqM',
   'Russian Twists': 'C3RauLi8FNw',
@@ -2240,9 +2263,7 @@ const YT = {
   'Squat Pulses': 'uyj7evsQAuI',
   'Modified Burpees': '52e6CxY7siw',
   'Plank Shoulder Taps': 'eyeuugrpLYA',
-  'Shadow Boxing': 'xo0Sv_pI8UE',
-  'Leisurely walk': 'k_SoCdUlBvM',
-  'Gentle stretching': 'lxuTCHJSers'
+  'Shadow Boxing': 'xo0Sv_pI8UE'
 };
 
 function openVid(name, customYt) {
@@ -2268,14 +2289,32 @@ function closeVid() {
   $('#vid-f').src = 'about:blank';
 }
 
+const UP_EX = [
+  ['Incline Push-ups', 3, '8–12 reps', 'Hands on a sturdy counter, chair, or bed edge. Lower for 3 s, push up smoothly.'],
+  ['Doorframe Rows', 3, '10–12 reps', 'Hold both sides of a doorframe, lean back with a straight body, and pull your chest toward the frame.'],
+  ['Chair Tricep Dips', 3, '8–12 reps', 'Hands on a sturdy chair or bed edge, knees bent, keep your back close to the edge.'],
+  ['Superman W-Pulls', 3, '12–15 reps', 'Lie face down, lift chest slightly, and pull elbows back into a “W”, squeezing shoulder blades for 1 s.']
+];
+const LO_EX = [
+  ['Bodyweight Squats', 3, '12–15 reps', 'Chest tall, hips back, take 3 seconds to lower and 1 second to stand.'],
+  ['Reverse Lunges', 3, '10 reps per leg', 'Step backward gently to keep pressure off your knees; hold a wall or chair lightly if needed.'],
+  ['Glute Bridge Walkouts', 3, '8–10 reps', 'Lift into a glute bridge, take 2–3 small heel steps forward, walk back in, and lower.'],
+  ['Calf Raises', 3, '15–20 reps', 'Rise slowly onto your toes, pause 1 second at the top, and lower with control.']
+];
+const AB_EX = [
+  ['Forearm Plank', 3, '30–45 s hold', 'Elbows under shoulders, squeeze glutes, keep hips level. Drop to knees anytime form dips.', 40],
+  ['Dead-Bug', 3, '10 reps per side', 'On your back with knees at 90°, slowly extend opposite arm and leg while keeping lower back pressed down.'],
+  ['Side Plank', 3, '20–30 s per side', 'Stack knees (easier) or feet (harder) and lift your hips into a straight line.', 25],
+  ['Step Jacks', 3, '45–60 s', 'Steady, brisk low-impact rhythm to raise your heart rate without jumping.', 50]
+];
 const PR = [
-  { t: 'Day 1 · Lower body, quads & glutes', n: 'Rest 45–60 s', r: '45–60 s', rs: 50, e: [['Bodyweight Squats', 3, '15 reps', 'Keep your chest up and push your hips back.'], ['Reverse Lunges', 3, '10 reps per leg', 'Stepping backward is easier on the knees.'], ['Glute Bridges', 3, '20 reps', 'Squeeze your glutes at the top and hold for 2 seconds.'], ['Wall Sit', 3, '30–45 s hold', 'Seated position against a wall.', 40]] },
-  { t: 'Day 2 · Upper body & core stability', n: 'Rest 45–60 s', r: '45–60 s', rs: 50, e: [['Incline Push-ups', 3, '8–12 reps', 'Hands on a sturdy chair, bed edge or counter.'], ['Tricep Dips', 3, '10 reps', 'Sturdy chair or bed edge. Keep your back close to the edge.'], ['Plank to Downward Dog', 3, '10 reps', 'From a forearm plank, push up to your hands and send your hips to the ceiling.'], ['Forearm Plank', 3, '30–45 s hold', 'Keep your core braced.', 40]] },
-  { t: 'Day 3 · Cardio conditioning', n: '4 rounds · circuit', r: '30 s', rs: 30, cir: 4, e: [['Step Jacks', 4, '30 s on, 30 s off', 'Step one foot out while raising your arms, then alternate.', 30], ['High Knees (or Marching)', 4, '30 s on, 30 s off', 'March in place quickly, knees to chest.', 30], ['Skaters', 4, '30 s on, 30 s off', 'Step wide side to side, back leg crossing behind in a curtsy.', 30], ['Slow Mountain Climbers', 4, '30 s on, 30 s off', 'Push-up position, one knee to chest at a time, controlled.', 30]] },
-  { t: 'Day 4 · Lower body, posterior focus', n: 'Rest 45–60 s', r: '45–60 s', rs: 50, e: [['Sumo Squats', 3, '15 reps', 'Wider stance, toes pointed out.'], ['Step-Ups', 3, '10 reps per leg', 'Low, sturdy chair or a staircase step.'], ['Single-Leg Glute Bridges', 3, '10 reps per leg', ''], ['Calf Raises', 3, '20 reps', 'On the edge of a step for a deeper stretch.']] },
-  { t: 'Day 5 · Core blaster & shoulders', n: 'Rest 45–60 s', r: '45–60 s', rs: 50, e: [['Pike Push-ups', 3, '8–10 reps', 'Hips high in an inverted “V”.'], ['Superman Raises', 3, '15 reps', 'Lie on your stomach and lift arms and legs off the floor.'], ['Russian Twists', 3, '20 total twists', 'Feet planted, lean back slightly.'], ['Bird-Dog', 3, '10 reps per side', 'On all fours, extend the opposite arm and leg together.']] },
-  { t: 'Day 6 · Full body HIIT', n: '4 rounds · circuit', r: '20 s', rs: 20, cir: 4, e: [['Squat Pulses', 4, '40 s on, 20 s off', 'Drop into a squat and pulse slightly the whole time.', 40], ['Modified Burpees', 4, '40 s on, 20 s off', 'Hands down, step back to plank, step up, stand. No jumping.', 40], ['Plank Shoulder Taps', 4, '40 s on, 20 s off', 'Push-up position, tap left shoulder with right hand, alternate.', 40], ['Shadow Boxing', 4, '40 s on, 20 s off', 'Partial squat, continuous straight punches.', 40]] },
-  { t: 'Day 7 · Active recovery', n: 'No resistance training', r: 'None', rs: 30, nr: 1, e: [['Leisurely walk', 1, '30–45 min', 'Outdoors, easy pace.'], ['Gentle stretching', 1, '10 min', '']] }
+  { t: 'Mon · Upper Body', n: 'Rest 45–60 s', r: '45–60 s', rs: 50, e: UP_EX },
+  { t: 'Tue · Lower Body', n: 'Rest 45–60 s', r: '45–60 s', rs: 50, e: LO_EX },
+  { t: 'Wed · Abs & Light Cardio', n: 'Rest 30–45 s', r: '30–45 s', rs: 40, e: AB_EX },
+  { t: 'Thu · Upper Body (Repeat)', n: 'Rest 45–60 s', r: '45–60 s', rs: 50, e: UP_EX },
+  { t: 'Fri · Lower Body (Repeat)', n: 'Rest 45–60 s', r: '45–60 s', rs: 50, e: LO_EX },
+  { t: 'Sat · Abs & Light Cardio (Repeat)', n: 'Rest 30–45 s', r: '30–45 s', rs: 40, e: AB_EX },
+  { t: 'Sun · Active Recovery', n: 'No resistance training', r: 'None', rs: 30, nr: 1, e: [['Leisurely walk', 1, '20–30 min', 'Outdoors at an easy, conversational pace.'], ['Gentle stretching', 1, '5–10 min', 'Chest doorway stretch, hip flexor lunge, seated hamstring, and cat-cow.']] }
 ];
 const getPlan = i => (S.workouts && S.workouts[i]) ? S.workouts[i] : PR[i];
 const ensurePlan = i => {
