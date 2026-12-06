@@ -109,7 +109,7 @@ button {
   color: inherit;
   cursor: pointer;
 }
-h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
+h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b {
   font-family: "Fredoka", "Nunito", sans-serif;
 }
 
@@ -219,16 +219,7 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
 #glow-btn .g-bg { stroke: var(--fill); }
 #glow-btn .g-fg { stroke: url(#gA); stroke-dasharray: 100.53; stroke-dashoffset: 100.53; transition: stroke-dashoffset 0.5s cubic-bezier(0.2, 0.9, 0.3, 1); }
 #glow-btn span { position: absolute; inset: 0; display: grid; place-content: center; font: 700 11.5px 'Fredoka', sans-serif; color: var(--ac); }
-@keyframes mascotBob {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-3.5px) rotate(-2.5deg); }
-}
-@keyframes mascotHop {
-  0% { transform: scale(1); }
-  35% { transform: translateY(-9px) scale(1.18, 0.9) rotate(-8deg); }
-  65% { transform: translateY(1px) scale(0.92, 1.1) rotate(5deg); }
-  100% { transform: scale(1); }
-}
+
 .hd-txt {
   display: flex;
   flex-direction: column;
@@ -1670,7 +1661,7 @@ select option {
   align-items: flex-end;
   gap: 7px;
   pointer-events: none;
-  transition: bottom 0.28s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.25s;
+  transition: bottom 0.28s cubic-bezier(0.2, 0.9, 0.3, 1), top 0.28s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.25s;
 }
 #pet-dock.lift { bottom: calc(154px + env(safe-area-inset-bottom, 0px)); }
 #pet-dock[hidden] { display: none; }
@@ -1873,6 +1864,287 @@ select option {
 .gl-row .nm small { font-size: 12px; color: var(--mu); }
 .ver-badge { display: flex; justify-content: space-between; align-items: center; padding: 10px 13px; margin: 10px 0 8px; border-radius: 14px; background: var(--fill); font-size: 12.5px; font-weight: 800; color: var(--mu); }
 .ver-badge b { color: var(--ac); }
+
+/* Gentle Day & Cycle Phase Banner */
+.ctx-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  margin: 0 16px 11px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(244, 236, 255, 0.92), rgba(255, 236, 246, 0.90));
+  border: 1.5px solid var(--edge);
+  box-shadow: var(--sh-soft);
+}
+.ctx-bar.gentle {
+  background: linear-gradient(135deg, rgba(235, 246, 255, 0.94), rgba(246, 236, 255, 0.92));
+  border-color: rgba(176, 124, 255, 0.35);
+}
+.ctx-bar .nm b { font-size: 13px; color: var(--tx); }
+.ctx-bar .nm small { font-size: 11.5px; color: var(--mu); line-height: 1.3; margin-top: 1px; }
+
+/* Skincare Today Pill & Inline Card Action */
+.today-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, var(--ac2), var(--ac));
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  vertical-align: middle;
+}
+.sk-done-all {
+  border: 1px solid var(--edge-ac);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ac);
+  border-radius: 99px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* 1-Tap Daily Mood Check-In & Week Strip */
+.mood-box {
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 20px;
+  background: var(--fill);
+}
+.mood-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.mood-btn {
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  padding: 7px 2px 5px;
+  background: rgba(255, 255, 255, 0.72);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--mu);
+  transition: transform 0.14s, border-color 0.15s, background 0.15s;
+}
+.mood-btn span { font-size: 19px; line-height: 1.1; }
+.mood-btn.sel {
+  border-color: var(--ac);
+  background: #fff;
+  color: var(--ac);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(255, 92, 147, 0.18);
+}
+.mood-note {
+  padding: 9px 11px !important;
+  font-size: 13px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.84) !important;
+}
+.mood-wk {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 8px;
+}
+.mood-wk-c {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 2px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.65);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--mu);
+}
+.mood-wk-c b { font-size: 15px; line-height: 1.1; }
+.mood-wk-c.td { box-shadow: inset 0 0 0 1.5px var(--edge-ac); }
+
+/* Gentle Day Toggle Pill inside Sheet */
+.gentle-tog {
+  width: 100%;
+  padding: 11px 13px;
+  margin-bottom: 12px;
+  border-radius: 18px;
+  border: 1.5px solid var(--edge);
+  background: linear-gradient(135deg, rgba(235, 246, 255, 0.85), rgba(246, 236, 255, 0.85));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  transition: transform 0.14s, border-color 0.18s;
+}
+.gentle-tog.on {
+  border-color: var(--ok);
+  box-shadow: 0 6px 16px rgba(176, 124, 255, 0.22);
+}
+.gentle-tog b { display: block; font-size: 13px; color: var(--tx); }
+.gentle-tog small { display: block; font-size: 11.5px; color: var(--mu); }
+.gentle-pill {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--mu);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.gentle-tog.on .gentle-pill {
+  background: var(--ok);
+  color: #fff;
+}
+
+/* Compact Quick-Add Starters Card on Routine */
+.rt-qcard { padding: 13px 15px 12px; }
+.rt-qhd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.rt-qhd span { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--mu); }
+.rt-qhd button { border: 0; background: none; color: var(--mu); font-size: 13px; padding: 2px 6px; }
+
+/* Header Cycle Button: drop icon + cycle-progress ring + day badge */
+#hd-cyc { position: relative; overflow: visible; --cy: var(--ac); }
+#hd-cyc .cy-ic { width: 31px; height: 31px; display: block; overflow: visible; stroke: none; fill: none; }
+#hd-cyc .cy-trk, #hd-cyc .cy-prg { fill: none; stroke-width: 2.6; }
+#hd-cyc .cy-trk { stroke: rgba(255, 126, 174, 0.2); }
+#hd-cyc .cy-prg { stroke: var(--cy); stroke-linecap: round; stroke-dasharray: 0 87.96; transform: rotate(-90deg); transform-origin: 18px 18px; transition: stroke-dasharray 0.6s cubic-bezier(0.2, 0.9, 0.3, 1), stroke 0.3s, opacity 0.3s; }
+#hd-cyc .cy-drop { fill: var(--ac); fill-opacity: 0.14; stroke: var(--ac); stroke-width: 2; stroke-linejoin: round; transform-origin: 18px 20px; transition: fill-opacity 0.3s; }
+#hd-cyc .cy-shn { fill: none; stroke: rgba(255, 255, 255, 0); stroke-width: 1.8; stroke-linecap: round; transition: stroke 0.3s; }
+#hd-cyc .cy-bdg { position: absolute; right: -6px; bottom: -6px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; box-sizing: border-box; display: grid; place-content: center; font: 800 9.5px/1 'Fredoka', sans-serif; letter-spacing: 0.1px; color: var(--tx); background: #fff; border: 1.5px solid var(--cy); box-shadow: 0 2px 6px rgba(255, 92, 147, 0.22); pointer-events: none; }
+#hd-cyc.cy-none .cy-prg { opacity: 0; }
+#hd-cyc.cy-none .cy-drop { stroke-dasharray: 3.2 3.4; }
+#hd-cyc.cy-none .cy-bdg { background: linear-gradient(135deg, var(--ac2), var(--ac)); color: #fff; border-color: #fff; }
+#hd-cyc.cy-fol { --cy: #52cfae; }
+#hd-cyc.cy-ovu { --cy: var(--ok); }
+#hd-cyc.cy-lut { --cy: #ff9a5c; }
+#hd-cyc.cy-late .cy-bdg { background: var(--ac); color: #fff; border-color: #fff; }
+#hd-cyc.on-per { color: var(--ac); border-color: var(--edge-ac); background: rgba(255, 232, 242, 0.96); }
+#hd-cyc.on-per .cy-drop { fill: url(#gCy); fill-opacity: 1; animation: cyDrip 3.2s ease-in-out infinite; }
+#hd-cyc.on-per .cy-shn { stroke: rgba(255, 255, 255, 0.9); }
+#hd-cyc.on-per .cy-bdg { background: linear-gradient(135deg, var(--ac2), var(--ac)); color: #fff; border-color: #fff; }
+#hd-cyc.on-per::before { content: ""; position: absolute; inset: -1.5px; border-radius: inherit; border: 2px solid var(--ac); opacity: 0; pointer-events: none; animation: cyRing 2.8s ease-out infinite; }
+#hd-cyc.pop .cy-ic { animation: cyPop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes cyDrip { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07, 0.95) translateY(0.4px); } }
+@keyframes cyRing { 0% { opacity: 0.5; transform: scale(1); } 100% { opacity: 0; transform: scale(1.32); } }
+@keyframes cyPop { 0% { transform: scale(0.82); } 60% { transform: scale(1.14); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { #hd-cyc::before, #hd-cyc .cy-drop, #hd-cyc .cy-ic { animation: none !important; } }
+
+/* Real Cycle Tracking Calendar & Logger */
+.cy-hero { padding: 12px 14px; border-radius: 22px; background: linear-gradient(135deg, rgba(255, 230, 240, 0.85), rgba(242, 232, 255, 0.8)); border: 1.5px solid var(--edge); margin-bottom: 12px; }
+.cy-cal-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.cy-cal-hd b { font: 700 15px 'Fredoka', sans-serif; color: var(--tx); }
+.cy-cal-hd button { border: 1px solid var(--sep); background: var(--fill); border-radius: 10px; width: 30px; height: 30px; font-weight: 800; color: var(--tx); }
+.cy-wds, .cy-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.cy-wds span { font-size: 10.5px; font-weight: 800; color: var(--mu); padding-bottom: 4px; }
+.cy-d { position: relative; height: 36px; border-radius: 12px; border: 1.5px solid transparent; background: rgba(255, 255, 255, 0.55); font-size: 12.5px; font-weight: 700; color: var(--tx); display: grid; place-content: center; padding: 0; }
+.cy-d.pad { background: none; pointer-events: none; }
+.cy-d.per { background: linear-gradient(135deg, var(--ac2), var(--ac)); color: #fff; box-shadow: 0 3px 10px rgba(255, 92, 147, 0.3); }
+.cy-d.pred { background: rgba(255, 92, 147, 0.12); border: 1.5px dashed var(--ac); color: var(--ac); }
+.cy-d.fert { background: rgba(176, 124, 255, 0.18); color: #6e3bc7; }
+.cy-d.ovu { background: rgba(176, 124, 255, 0.32); border-color: var(--ok); color: #5626ad; font-weight: 800; }
+.cy-d.td { box-shadow: inset 0 0 0 1.8px var(--tx); }
+.cy-d.sel { border-color: var(--tx) !important; transform: scale(1.06); z-index: 1; }
+.cy-d.sym::after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; opacity: 0.75; }
+.cy-leg { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 9px 0 12px; font-size: 11px; font-weight: 700; color: var(--mu); }
+.cy-leg span { display: inline-flex; align-items: center; gap: 4px; }
+.cy-leg i { width: 10px; height: 10px; border-radius: 4px; display: inline-block; }
+.cy-daybox { padding: 12px; border-radius: 20px; background: var(--fill); margin-bottom: 12px; }
+.cy-dayhd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.cy-dayhd b { font-size: 13.5px; color: var(--tx); }
+.cy-hist { margin-top: 8px; }
+.cy-hrow { display: flex; align-items: center; justify-content: space-between; padding: 7px 2px; border-top: 1px dashed var(--sep); font-size: 12.5px; }
+.cy-hrow:first-child { border-top: 0; }
+/* ===== Cycle tracking page (full screen, Samsung-style layout in Blushy colours) ===== */
+#cyp { position: fixed; inset: 0; z-index: 17; background: var(--bg); color: var(--tx); display: flex; flex-direction: column; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); transform: translateX(104%); visibility: hidden; transition: transform 0.42s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0s 0.42s; }
+#cyp.on { transform: none; visibility: visible; transition: transform 0.42s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0s; }
+.cyp-bar { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 14px 4px; }
+.cyp-bar b { flex: 1; font: 600 20px 'Fredoka', system-ui, sans-serif; letter-spacing: -0.2px; }
+.cyp-ib { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--edge); background: var(--glass-strong); box-shadow: var(--sh-soft); display: grid; place-content: center; padding: 0; color: var(--tx); }
+.cyp-ib svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#cyp-main { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); background-repeat: no-repeat; }
+#cyp.k-per, #cyp.k-pred, #cyp.k-late { background-image: radial-gradient(130% 300px at 50% 0, rgba(255, 92, 147, 0.2), transparent 72%); background-repeat: no-repeat; }
+#cyp.k-fert { background-image: radial-gradient(130% 300px at 50% 0, rgba(155, 107, 255, 0.24), transparent 72%); background-repeat: no-repeat; }
+.cyp-hero { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 22px 20px; }
+.cyp-hero h2 { margin: 0; font: 700 28px/1.12 'Fredoka', system-ui, sans-serif; letter-spacing: -0.3px; }
+.cyp-sub { margin-top: 8px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--mu); }
+.cyp-sub i { width: 1px; height: 11px; background: var(--mu); opacity: 0.4; }
+.k-per .cyp-sub span, .k-pred .cyp-sub span, .k-late .cyp-sub span { color: var(--ac); }
+.k-fert .cyp-sub span { color: #6e3bc7; }
+.cyp-mas { width: 68px; height: 68px; flex: none; filter: drop-shadow(0 8px 14px rgba(255, 92, 147, 0.25)); animation: cypFloat 3.6s ease-in-out infinite; }
+.k-fert .cyp-mas { filter: drop-shadow(0 8px 14px rgba(155, 107, 255, 0.32)); }
+.cyp-mas svg { width: 100%; height: 100%; display: block; }
+@keyframes cypFloat { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
+.cyp-card { margin: 0 14px 14px; padding: 16px 8px 14px; border-radius: 30px; background: var(--glass-strong); border: 1.5px solid var(--edge); box-shadow: var(--sh); }
+.cm-hd { display: flex; align-items: center; justify-content: space-between; padding: 0 6px 10px; }
+.cm-hd b { font: 600 16px 'Fredoka', system-ui, sans-serif; }
+.cm-hd button { width: 38px; height: 38px; border: 0; background: none; font-size: 24px; line-height: 1; color: var(--mu); border-radius: 50%; }
+.cm-g { display: grid; grid-template-columns: repeat(7, 1fr); }
+.cm-c { position: relative; height: 46px; border: 0; background: none; padding: 0; display: grid; place-content: center; font: inherit; font-size: 14px; font-weight: 700; color: var(--tx); -webkit-tap-highlight-color: transparent; }
+.cm-c::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; bottom: 5px; }
+.b-per::before { background: linear-gradient(135deg, var(--ac2), var(--ac)); }
+.b-pred::before { background: rgba(255, 92, 147, 0.2); }
+.b-fert::before { background: rgba(155, 107, 255, 0.22); }
+.bs::before { border-radius: 18px 0 0 18px; }
+.be::before { border-radius: 0 18px 18px 0; }
+.bs.be::before { border-radius: 18px; }
+.cm-c .n { position: relative; width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box; display: grid; place-content: center; transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.b-per .n { color: #fff; }
+.b-pred .n { color: #c2335f; }
+.b-fert .n { color: #5b2fb8; }
+.cm-c .n.ovu { background: var(--ok); color: #fff; box-shadow: 0 3px 10px rgba(155, 107, 255, 0.45); }
+.cm-c .n.pst { border: 2px solid var(--ac); }
+.cm-c .n.td { border: 2.4px solid rgba(71, 34, 66, 0.6); }
+.cm-c .n.pick { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ac); transform: scale(1.06); }
+.cm-c .n.sym::after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; opacity: 0.7; }
+.cm-c.pad { color: var(--mu); opacity: 0.38; pointer-events: none; }
+.cm-leg { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; padding: 14px 12px 2px; margin-top: 10px; border-top: 1px dashed var(--sep); }
+.cm-li { padding-left: 9px; border-left: 3px solid var(--lc); min-width: 0; }
+.cm-li small { display: block; font-size: 11px; font-weight: 700; color: var(--mu); line-height: 1.25; }
+.cm-li b { display: block; margin-top: 2px; font: 600 14px 'Fredoka', system-ui, sans-serif; }
+.cyp-reg { padding: 18px 10px 18px; }
+.cyp-reg h3 { margin: 0 8px 16px; font: 600 17px 'Fredoka', system-ui, sans-serif; }
+.rg3 { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+.rg3 small { display: block; font-size: 12px; font-weight: 700; color: var(--mu); }
+.rg3 b { display: block; margin-top: 6px; font: 600 26px/1 'Fredoka', system-ui, sans-serif; }
+.rg3 b em { font: 700 13px 'Nunito', system-ui, sans-serif; font-style: normal; color: var(--mu); margin-left: 3px; }
+.rg3 .pl { display: inline-block; margin-top: 9px; padding: 3px 12px; border-radius: 8px; font-size: 11.5px; font-weight: 800; background: rgba(155, 107, 255, 0.18); color: #5b2fb8; }
+.rg3 .pl.x { background: rgba(255, 154, 92, 0.22); color: #b3541a; }
+.cyp-card .cy-daybox { margin: 0; }
+.cyp-card h3.hh { margin: 0 8px 8px; font: 600 15px 'Fredoka', system-ui, sans-serif; }
+.cyp-note { margin: 6px 24px 0; font-size: 11px; font-weight: 600; text-align: center; color: var(--mu); }
+#cyp-cta { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; padding: 26px 0 calc(16px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--bg) 45%, transparent); pointer-events: none; }
+.cyp-pill { pointer-events: auto; min-width: 200px; height: 54px; padding: 0 30px; border-radius: 99px; border: 1.5px solid var(--edge-ac); background: var(--glass-strong); color: var(--ac); font: 700 16px 'Fredoka', system-ui, sans-serif; box-shadow: var(--sh); transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.cyp-pill:active { transform: scale(0.95); }
+/* Enter period screen */
+#cyp-en { position: absolute; inset: 0; z-index: 3; background: var(--bg); display: flex; flex-direction: column; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); opacity: 0; transform: translateY(26px); visibility: hidden; transition: opacity 0.26s, transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0s 0.4s; }
+#cyp-en.on { opacity: 1; transform: none; visibility: visible; transition: opacity 0.26s, transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0s; }
+.en-t { margin: 0; padding: 20px 24px 14px; font: 600 22px 'Fredoka', system-ui, sans-serif; }
+.en-card { padding: 14px 10px 18px; }
+.en-wd { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; padding: 4px 0 6px; border-bottom: 1px solid var(--sep); margin-bottom: 4px; }
+.en-wd span { font-size: 12px; font-weight: 800; color: var(--mu); }
+.en-wd span.su { color: var(--ac); }
+.en-grid { display: grid; grid-template-columns: repeat(7, 1fr); touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.en-d { height: 52px; border: 0; background: none; padding: 0; display: grid; place-content: center; font: inherit; color: var(--tx); -webkit-tap-highlight-color: transparent; }
+.en-d .n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-content: center; font-size: 15px; font-weight: 700; transition: background 0.18s, transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.en-d.pad { color: var(--mu); opacity: 0.35; }
+.en-d.fut { color: var(--mu); opacity: 0.45; }
+.en-d.td .n { box-shadow: inset 0 0 0 2px var(--edge-ac); font-weight: 800; }
+.en-d.s1 .n { background: linear-gradient(135deg, var(--ac2), var(--ac)); color: #fff; box-shadow: 0 4px 12px rgba(255, 92, 147, 0.35); transform: scale(1.04); }
+.en-d.s2 .n { background: #c43d78; background: color-mix(in srgb, var(--ac) 72%, #5a1030); color: #fff; transform: scale(1.04); }
+.en-act { position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; height: 56px; border-radius: 99px; background: var(--glass-strong); border: 1.5px solid var(--edge-ac); box-shadow: var(--sh); overflow: hidden; }
+.en-act button { height: 100%; padding: 0 28px; border: 0; background: none; font: 700 15.5px 'Fredoka', system-ui, sans-serif; color: var(--tx); }
+.en-act #en-save { color: var(--ac); }
+.en-act #en-save.dis { color: var(--mu); opacity: 0.5; pointer-events: none; }
+.en-act i { width: 1px; height: 20px; background: var(--sep); }
+@media (prefers-reduced-motion: reduce) { .cyp-mas { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -1969,6 +2241,7 @@ select option {
       <div class="hd-r">
         <button class="pill-btn" id="td-btn" data-a="td">↩ Today</button>
         <button class="pill-btn" id="hd-back" data-a="profBack">‹ Back</button>
+        <button class="thm-btn" id="hd-cyc" data-a="cyOpen" aria-label="Cycle Tracking"><svg class="cy-ic" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="gCy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ac2)"/><stop offset="1" style="stop-color:var(--ac)"/></linearGradient></defs><circle class="cy-trk" cx="18" cy="18" r="14"/><circle class="cy-prg" cx="18" cy="18" r="14"/><path class="cy-drop" d="M18 9C15 12.5 11.5 16.2 11.5 20.5a6.5 6.5 0 0 0 13 0C24.5 16.2 21 12.5 18 9z"/><path class="cy-shn" d="M15 20.4c0 1.5.7 2.7 1.9 3.3"/></svg><span class="cy-bdg" id="cy-bdg" aria-hidden="true">+</span></button>
         <button class="thm-btn" id="hd-prof" data-a="tab" data-i="4" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
         <button class="thm-btn" id="hd-cfg" data-a="cfg" aria-label="Settings & Backup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       </div>
@@ -2022,6 +2295,8 @@ select option {
             <div class="row"><span class="tip-num">4</span><div class="nm"><span>Slow half-squats</span><small>30 s — wake up your quads and glutes.</small></div></div>
           </div></div>
         </div>
+
+        <div id="ex-banner"></div>
 
         <button class="add" id="gw-cta" data-a="gwOpen">▶ Start Guided Workout</button>
 
@@ -2099,10 +2374,7 @@ select option {
           <div class="cl-wrap"><div class="cl-in"><div id="lw_c"></div></div></div>
         </div>
 
-        <div class="card collapsible" data-k="cy" data-shut="1">
-          <h3 class="cl-hd" data-a="cl" role="button" tabindex="0" aria-expanded="false"><span>🌸 Cycle (optional)</span><i class="cl-chev" aria-hidden="true"></i></h3>
-          <div class="cl-wrap"><div class="cl-in"><div id="cy_c"></div></div></div>
-        </div>
+
         <input type="file" id="data_file" accept=".json,application/json" hidden>
 
         <div class="card" id="inst-card" style="display:none">
@@ -2286,6 +2558,13 @@ select option {
   </button>
 </nav>
 
+<div id="cyp" role="dialog" aria-modal="true" aria-label="Cycle tracking" aria-hidden="true" inert>
+  <div class="cyp-bar"><button type="button" class="cyp-ib" data-a="cypClose" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>Cycle tracking</b><button type="button" class="cyp-ib" data-a="cypToday" aria-label="Jump to today"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></button></div>
+  <div id="cyp-main"></div>
+  <div id="cyp-cta"><button type="button" class="cyp-pill" data-a="cyEnter">Enter period</button></div>
+  <div id="cyp-en" inert></div>
+</div>
+
 <div id="scrim"></div>
 <div id="sheet" role="dialog" aria-modal="true">
   <div id="grab"><i></i><b id="st"></b></div>
@@ -2295,7 +2574,7 @@ select option {
 </div>
 
 <script>
-const APP_VER = 'v33';
+const APP_VER = 'v36';
 const $ = s => document.querySelector(s),
       RM = matchMedia('(prefers-reduced-motion:reduce)');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)),
@@ -2398,7 +2677,7 @@ if (!S || typeof S !== 'object' || Array.isArray(S)) S = {};
 
 function sanitizeData(d) {
   const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
-  ['done', 'waters', 'notes', 'archive', 'rdone', 'skdone', 'cl', 'log', 'workouts'].forEach(k => d[k] = obj(d[k]));
+  ['done', 'waters', 'notes', 'archive', 'rdone', 'skdone', 'cl', 'log', 'workouts', 'gentle', 'moods'].forEach(k => d[k] = obj(d[k]));
   Object.keys(d.log).forEach(k => { d.log[k] = Array.isArray(d.log[k]) ? d.log[k].filter(e => e && Array.isArray(e.b) && e.b.length === 4 && e.b.every(v => typeof v === 'number') && typeof e.g === 'number' && typeof e.n === 'string') : []; });
   Object.keys(d.workouts).forEach(k => {
     const w = d.workouts[k];
@@ -2407,7 +2686,22 @@ function sanitizeData(d) {
   });
   const okF = x => x && typeof x.n === 'string' && Array.isArray(x.b) && x.b.length === 4 && x.b.every(v => typeof v === 'number');
   d.sm = (Array.isArray(d.sm) ? d.sm : []).filter(m => m && typeof m.n === 'string' && Array.isArray(m.items) && m.items.every(e => okF(e) && typeof e.g === 'number'));
-  d.cyc = d.cyc && typeof d.cyc === 'object' ? { on: d.cyc.on ? 1 : 0, starts: (Array.isArray(d.cyc.starts) ? d.cyc.starts : []).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)) } : { on: 0, starts: [] };
+  if (d.cyc && typeof d.cyc === 'object') {
+    const days = d.cyc.days && typeof d.cyc.days === 'object' && !Array.isArray(d.cyc.days) ? d.cyc.days : {};
+    const cleanDays = {};
+    Object.keys(days).forEach(k => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !days[k] || typeof days[k] !== 'object') return;
+      const v = days[k], o = {};
+      if (v.p) o.p = 1;
+      if (typeof v.fl === 'number' && v.fl >= 1 && v.fl <= 4) o.fl = Math.round(v.fl);
+      if (Array.isArray(v.sy) && v.sy.length) o.sy = v.sy.filter(x => typeof x === 'string').slice(0, 10);
+      if (Object.keys(o).length) cleanDays[k] = o;
+    });
+    const starts = (Array.isArray(d.cyc.starts) ? d.cyc.starts : []).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x));
+    d.cyc = { on: d.cyc.on ? 1 : 0, starts, mig: d.cyc.mig ? 1 : 0, days: cleanDays, baseLen: clamp(Math.round(+d.cyc.baseLen || 28), 21, 40), basePer: clamp(Math.round(+d.cyc.basePer || 5), 2, 10) };
+  } else {
+    d.cyc = { on: 0, starts: [], days: {}, baseLen: 28, basePer: 5 };
+  }
   d.cf = (Array.isArray(d.cf) ? d.cf : []).filter(okF); d.rf = (Array.isArray(d.rf) ? d.rf : []).filter(okF);
   d.meas = (Array.isArray(d.meas) ? d.meas : []).filter(x => x && /^\d{4}-\d{2}-\d{2}$/.test(x.d)).map(x => { const o = { d: x.d }; ['waist', 'hips', 'chest', 'thigh', 'arm'].forEach(k => { if (typeof x[k] === 'number' && isFinite(x[k])) o[k] = x[k]; }); return o; });
   d.weights = (Array.isArray(d.weights) ? d.weights : []).filter(x => x && typeof x.w === 'number' && isFinite(x.w) && /^\d{4}-\d{2}-\d{2}$/.test(x.d));
@@ -2456,8 +2750,8 @@ function initOrMigrate() {
   S.skdone = S.skdone && typeof S.skdone === 'object' && !Array.isArray(S.skdone) ? S.skdone : {};
   if (S.goal !== 0 && !(S.goal >= 1200 && S.goal <= 4000)) S.goal = 0;
   if (!S.gm) S.gm = 'keep';
-  if (!S.pet || typeof S.pet !== 'object') S.pet = { happy: 80, treats: 3, xp: 0, hide: 0, gear: 'auto', pos: null };
-  if (typeof S.pet.happy !== 'number') S.pet.happy = 80;
+  if (!S.pet || typeof S.pet !== 'object') S.pet = { happy: 76, treats: 3, xp: 0, hide: 0, gear: 'auto', pos: null };
+  if (typeof S.pet.happy !== 'number') S.pet.happy = 76;
   if (typeof S.pet.treats !== 'number') S.pet.treats = 3;
   if (typeof S.pet.xp !== 'number') S.pet.xp = 0;
   if (!S.pet.gear) S.pet.gear = 'auto';
@@ -2469,8 +2763,10 @@ function roll() {
   let changed = 0;
   if (S.wk && S.wk !== curWk) {
     S.lw = weekSummary(); S.lw.wk = S.wk; setTimeout(() => showToast('Your weekly summary is ready 📊'), 2500);
-    S.archive[S.wk] = { done: { ...S.done }, log: { ...S.log }, waters: { ...S.waters } };
-    S.done = {}; S.waters = {}; S.log = {}; S.rdone = {}; S.skdone = {};
+    S.archive[S.wk] = { done: { ...S.done }, log: { ...S.log }, waters: { ...S.waters }, rdone: { ...S.rdone }, skdone: { ...S.skdone }, moods: { ...S.moods }, gentle: { ...S.gentle } };
+    const archKeys = Object.keys(S.archive).sort();
+    while (archKeys.length > 8) delete S.archive[archKeys.shift()];
+    S.done = {}; S.waters = {}; S.log = {}; S.rdone = {}; S.skdone = {}; S.moods = {}; S.gentle = {};
     S.wk = curWk;
     changed = 1;
   }
@@ -2479,6 +2775,7 @@ function roll() {
     S.pd = todayIdx; S.mp = todayIdx; S.rp = todayIdx; S.sp = todayIdx;
     changed = 1;
   }
+  if (typeof petDailyTick === 'function' && petDailyTick()) changed = 1;
   return changed;
 }
 
@@ -2609,7 +2906,23 @@ const PR = [
   { t: 'Sat · Abs & Light Cardio (Repeat)', n: 'Rest 30–45 s', r: '30–45 s', rs: 40, e: AB_EX },
   { t: 'Sun · Active Recovery', n: 'No resistance training', r: 'None', rs: 30, nr: 1, e: [['Leisurely walk', 1, '20–30 min', 'Outdoors at an easy, conversational pace.'], ['Gentle stretching', 1, '5–10 min', 'Chest doorway stretch, hip flexor lunge, seated hamstring, and cat-cow.']] }
 ];
-const getPlan = i => (S.workouts && S.workouts[i]) ? S.workouts[i] : PR[i];
+const gKey = (day = wd()) => isoWeekKey() + '-' + day;
+const isGentle = (day = wd()) => !!(S.gentle && S.gentle[gKey(day)]);
+const GENTLE_PLAN = {
+  t: 'Gentle Day · Rest & Flow',
+  n: 'No pressure today',
+  r: 'None',
+  rs: 30,
+  nr: 1,
+  gentle: 1,
+  e: [
+    ['Leisurely walk', 1, '10–20 min (optional)', 'Step outside for fresh air at whatever pace feels comforting.'],
+    ['Gentle stretching', 1, '5–10 min (optional)', 'Neck rolls, child’s pose, cat-cow, and slow deep breaths.']
+  ]
+};
+const EX_PAIR = { 0: 3, 1: 4, 2: 5, 3: 0, 4: 1, 5: 2 };
+const getRawPlan = i => (S.workouts && S.workouts[i]) ? S.workouts[i] : PR[i];
+const getPlan = i => isGentle(i) ? GENTLE_PLAN : getRawPlan(i);
 const ensurePlan = i => {
   S.workouts = S.workouts || {};
   if (!S.workouts[i]) S.workouts[i] = { ...PR[i], e: PR[i].e.map(x => [...x]) };
@@ -2662,7 +2975,7 @@ function startTmr(sec, lbl) {
   TMR.lbl = lbl || 'Rest Timer';
   TMR.run = 1;
   TMR.end = Date.now() + TMR.rem * 1000;
-  $('#tbar').classList.add('on'); if ($('#pet-dock')) $('#pet-dock').classList.add('lift'); wakeOn();
+  $('#tbar').classList.add('on'); if ($('#pet-dock')) $('#pet-dock').classList.add('lift'); if (typeof petSyncPos === 'function') petSyncPos(); wakeOn();
   updTmr();
   TMR.iv = setInterval(tickTmr, 250);
 }
@@ -2679,7 +2992,7 @@ function updTmr() {
 function stopTmr() {
   clearInterval(TMR.iv);
   TMR.run = 0; wakeOff();
-  $('#tbar').classList.remove('on'); if ($('#pet-dock')) $('#pet-dock').classList.remove('lift');
+  $('#tbar').classList.remove('on'); if ($('#pet-dock')) $('#pet-dock').classList.remove('lift'); if (typeof petSyncPos === 'function') petSyncPos();
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { tickTmr(); if (TMR.run) wakeOn(); } });
 
@@ -2687,7 +3000,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { ti
 const ring = id => { const c = $('#' + id); return Spring(0, p => { if (c) c.style.strokeDashoffset = 327 * (1 - clamp(p, 0, 100) / 100); }); };
 const R1 = ring('r1'), R2 = ring('r2');
 
-let cur = 0, activeExIdx = -1;
+let cur = 0, activeExIdx = -1, exSyncOn = false;
 
 function updateStatsOnly() {
   const D = getPlan(S.pd),
@@ -2696,8 +3009,9 @@ function updateStatsOnly() {
         burn = Math.round(D.e.reduce((a, e, j) => a + Math.min(e[1], S.done[S.pd + '-' + j] || 0) * kps(e[0], e[6]), 0));
 
   if ($('#c1')) {
-    $('#c1').textContent = dn + '/' + tot;
-    $('#c1').nextElementSibling.textContent = tot && dn === tot ? 'all done 🎉' : 'sets done';
+    const perOpt = isPeriodDay(S.pd) && dn === 0;
+    $('#c1').textContent = perOpt ? '💗' : (dn + '/' + tot);
+    $('#c1').nextElementSibling.textContent = perOpt ? 'optional today' : (tot && dn === tot ? 'all done 🎉' : 'sets done');
   }
   if ($('#g1')) $('#g1').textContent = WK[S.pd] + (S.pd === wd() ? ' · Today' : '');
   if ($('#b1')) $('#b1').textContent = '⏱ ' + (S.rest > 0 && !D.nr ? S.rest + ' s ✎' : D.r + ' ✎');
@@ -2743,9 +3057,26 @@ function render() {
 
   renderFoodLog();
 
+  const gentleOn = isGentle(S.pd), perOn = isPeriodDay(S.pd);
+  const exBan = $('#ex-banner');
+  if (exBan) {
+    const ci = cyInfo(weekDateStr(S.pd));
+    if (gentleOn) {
+      exBan.innerHTML = `<div class="ctx-bar gentle"><div class="nm"><b>☁️ Gentle Day active</b><small>Your streak is protected. Move softly or simply rest.</small></div><button type="button" class="note-pill" data-a="gentleToggle" data-d="${S.pd}">Turn off</button></div>`;
+    } else if (perOn) {
+      exBan.innerHTML = `<div class="ctx-bar"><div class="nm"><b>💗 Period${ci ? ' · Day ' + ci.day : ''} — Workout is optional</b><small>Your streak is safe today. Rest, or switch to gentle stretches.</small></div><button type="button" class="note-pill has" data-a="gentleToggle" data-d="${S.pd}">☁️ Stretches</button></div>`;
+    } else if (ci && S.pd === wd()) {
+      const hint = ci.day < ci.ovDay - 5 ? 'Great day to push' : ci.day <= ci.ovDay + 1 ? 'Strong energy window' : 'Steady & kind pace';
+      exBan.innerHTML = `<div class="ctx-bar"><div class="nm"><b>🌸 Cycle Day ${ci.day} · ${ci.ph[0]}</b><small>${hint}</small></div><button type="button" class="note-pill" data-a="cyOpen">Calendar</button></div>`;
+    } else {
+      exBan.innerHTML = '';
+    }
+  }
   if ($('#dt')) $('#dt').textContent = D.t + (S.pd === wd() ? ' · Today' : '');
-  const isCustomDay = !!(S.workouts && S.workouts[S.pd]);
-  if ($('#dr')) $('#dr').innerHTML = `<span>${esc(D.n)}</span><button type="button" class="note-pill" data-a="progGuide" style="height:24px;padding:0 8px;font-size:11px" aria-label="4-Week Progression Guide">? Guide</button>${isCustomDay ? '<button type="button" class="note-pill" data-a="exReset" style="height:24px;padding:0 8px;font-size:11px" aria-label="Reset workout day to default">↺</button>' : ''}`;
+  const isCustomDay = !gentleOn && !!(S.workouts && S.workouts[S.pd]);
+  if ($('#dr')) $('#dr').innerHTML = `<span>${esc(D.n)}</span>${gentleOn ? '' : '<button type="button" class="note-pill" data-a="progGuide" style="height:24px;padding:0 8px;font-size:11px" aria-label="4-Week Progression Guide">? Guide</button>'}${isCustomDay ? '<button type="button" class="note-pill" data-a="exReset" style="height:24px;padding:0 8px;font-size:11px" aria-label="Reset workout day to default">↺</button>' : ''}`;
+  const exAddBtn = document.querySelector('[data-a="exAdd"]');
+  if (exAddBtn) exAddBtn.style.display = gentleOn ? 'none' : '';
   if ($('#exl')) {
     $('#exl').innerHTML = D.e.length ? D.e.map((e, j) => {
       const k = S.pd + '-' + j,
@@ -2757,13 +3088,13 @@ function render() {
       return `<div class="row" data-ex-row="${j}">
         <button class="chk ${all ? 'on' : ''}" data-a="exAll" data-k="${j}" aria-label="Toggle all sets">${all ? '✓' : ''}</button>
         <div class="nm">
-          <div class="ex-head" data-a="exEdit" data-k="${j}" role="button" tabindex="0" aria-label="Edit ${esc(e[0])}"><span class="ex-title ${all ? 'fin' : ''}" style="font-weight:700">${esc(e[0])}</span><span class="ex-ed">✎</span></div>
+          ${gentleOn ? `<div class="ex-head"><span class="ex-title ${all ? 'fin' : ''}" style="font-weight:700">${esc(e[0])}</span></div>` : `<div class="ex-head" data-a="exEdit" data-k="${j}" role="button" tabindex="0" aria-label="Edit ${esc(e[0])}"><span class="ex-title ${all ? 'fin' : ''}" style="font-weight:700">${esc(e[0])}</span><span class="ex-ed">✎</span></div>`}
           <small class="ex-meta">${esc(e[2])} · <b>🔥 ~${kc * e[1]} kcal</b></small>
           ${e[3] ? `<small class="tp">${esc(e[3])}</small>` : ''}
           <div class="sets-wrap">
             <div class="sets">${Array.from({ length: e[1] }, (_, i) => `<button data-a="s" data-k="${j}" data-i="${i}" class="${i < c ? 'on' : ''}" aria-label="Set ${i + 1}">${i + 1}</button>`).join('')}</div>
             <button class="note-pill has" data-a="vid" data-k="${j}" aria-label="Watch demo video">▶ Watch</button>
-            <button class="note-pill ${note ? 'has' : ''}" data-a="note" data-k="${j}">📝 ${note ? esc(note.length > 22 ? note.slice(0, 22) + '…' : note) : 'Note'}</button>
+            ${gentleOn ? '' : `<button class="note-pill ${note ? 'has' : ''}" data-a="note" data-k="${j}">📝 ${note ? esc(note.length > 22 ? note.slice(0, 22) + '…' : note) : 'Note'}</button>`}
             ${hold ? `<button class="tmr-btn" data-a="holdTmr" data-s="${hold}" data-l="${esc(e[0])}">⏱ ${hold}s</button>` : ''}
           </div>
         </div>
@@ -2885,7 +3216,7 @@ function renderDays() {
       ok = !!(l.length && l.every(r => dd.includes(r.id)));
     } else if (cur === 2) {
       const p = getPlan(i), t = p.e.reduce((a, e) => a + e[1], 0), c = p.e.reduce((a, e, j) => a + Math.min(e[1], S.done[i + '-' + j] || 0), 0);
-      ok = t > 0 && c === t;
+      ok = isGentle(i) || isPeriodDay(i) || (t > 0 && c === t);
     } else if (cur === 3) {
       ok = ((S.log && S.log[i]) || []).length > 0;
     }
@@ -2908,6 +3239,33 @@ function syncHeader() {
   if ($('#hd-back')) $('#hd-back').classList.toggle('on', isProf);
   if ($('#hd-prof')) $('#hd-prof').hidden = isProf;
   if ($('#hd-cfg')) $('#hd-cfg').hidden = false;
+  syncCycleBtn();
+}
+/* Header cycle button: drop icon, phase-coloured progress ring, day / countdown badge, live aria-label */
+function syncCycleBtn() {
+  const b = $('#hd-cyc'); if (!b) return;
+  const prg = b.querySelector('.cy-prg'), bd = $('#cy-bdg');
+  const ci = cyInfo(localDay());
+  let st = 'none', txt = '+', pct = 0, label = 'Cycle tracker. Log your first period';
+  if (ci) {
+    pct = clamp(ci.day / ci.len, 0, 1);
+    if (ci.onPeriod) { st = 'per'; txt = 'D' + ci.day; label = `Cycle day ${ci.day}, on your period. Open cycle tracker`; }
+    else if (ci.next <= 0) { st = 'late'; txt = '!'; label = ci.next === 0 ? 'Period due today. Open cycle tracker' : `Period is ${-ci.next} day${ci.next === -1 ? '' : 's'} late. Open cycle tracker`; }
+    else {
+      st = ({ Follicular: 'fol', Ovulation: 'ovu', Luteal: 'lut' })[ci.ph[0]] || 'fol';
+      txt = ci.next + 'd';
+      label = `${ci.ph[0]} phase. Next period in ${ci.next} day${ci.next === 1 ? '' : 's'}. Open cycle tracker`;
+    }
+  }
+  const sig = st + txt;
+  b.classList.remove('cy-none', 'cy-fol', 'cy-ovu', 'cy-lut', 'cy-late');
+  b.classList.toggle('on-per', st === 'per');
+  if (st !== 'per') b.classList.add('cy-' + st);
+  prg.style.strokeDasharray = (pct * 87.96).toFixed(2) + ' 87.96';
+  bd.textContent = txt;
+  b.setAttribute('aria-label', label);
+  if (b.dataset.sig && b.dataset.sig !== sig) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); setTimeout(() => b.classList.remove('pop'), 600); }
+  b.dataset.sig = sig;
 }
 const sync = () => {
   PGS.forEach((p, i) => {
@@ -3079,21 +3437,43 @@ function tick() { try { unlockAudio(); if (!AC || S.mute) return; const t = AC.c
 let WLK = null;
 async function wakeOn() { try { if ('wakeLock' in navigator && !WLK) { WLK = await navigator.wakeLock.request('screen'); WLK.addEventListener('release', () => { WLK = null; }); } } catch (e) {} }
 function wakeOff() { if (WLK) { WLK.release().catch(() => {}); WLK = null; } }
+const MOODS = [['😊', 'Happy'], ['😌', 'Calm'], ['😴', 'Tired'], ['😣', 'Stressed'], ['🥺', 'Low']];
+const mKey = (day = wd()) => isoWeekKey() + '-' + day;
+const getMood = (day = wd()) => (S.moods && S.moods[mKey(day)]) || null;
+function moodWeekHtml() {
+  const td = wd();
+  return `<div class="mood-wk">${WK.map((w, i) => {
+    const md = getMood(i), ic = md && MOODS[md.m] ? MOODS[md.m][0] : '·';
+    return `<div class="mood-wk-c ${i === td ? 'td' : ''}"><span>${w}</span><b>${ic}</b></div>`;
+  }).join('')}</div>`;
+}
+function moodPickerHtml(day = wd()) {
+  const curM = getMood(day), sel = curM ? curM.m : -1, note = curM ? (curM.note || '') : '';
+  const lowMood = sel >= 2 && !isGentle(day);
+  return `<div class="mood-box">
+    <div class="swp-l" style="margin-bottom:6px">How are you feeling today?</div>
+    <div class="mood-row">${MOODS.map(([ic, lb], idx) => `<button type="button" class="mood-btn ${idx === sel ? 'sel' : ''}" data-a="setMood" data-i="${idx}" data-d="${day}"><span>${ic}</span>${lb}</button>`).join('')}</div>
+    <input class="mood-note" id="md_note" data-d="${day}" placeholder="One-line note (optional)…" maxlength="80" value="${esc(note)}">
+    ${lowMood ? `<button type="button" class="note-pill has" data-a="gentleToggle" data-d="${day}" style="margin-top:8px;width:100%;justify-content:center">☁️ Take a Gentle Day (streak protected)</button>` : ''}
+    ${moodWeekHtml()}
+  </div>`;
+}
 function dailyGlow(day = wd()) {
-  const wk = isoWeekKey();
+  const wk = isoWeekKey(), gentle = isGentle(day);
   const rtL = rtList(day), rtD = S.rdone[wk + '-' + day] || [];
   const rtPct = rtL.length ? rtL.filter(r => rtHas(rtD, r._chkId)).length / rtL.length : null;
   const skL = skFor(day), skD = S.skdone[skKey(day)] || [];
   const skPct = skL.length ? skL.filter(r => skD.includes(r.id)).length / skL.length : null;
   const p = getPlan(day), exTot = p.e.reduce((a, e) => a + e[1], 0), exDn = p.e.reduce((a, e, j) => a + Math.min(e[1], S.done[day + '-' + j] || 0), 0);
-  const exPct = exTot ? exDn / exTot : null;
+  const perDay = isPeriodDay(day);
+  const exPct = (gentle || perDay) ? 1 : (exTot ? exDn / exTot : null);
   const watPct = clamp((S.waters[day] || 0) / 8, 0, 1);
   const foodOn = ((S.log && S.log[day]) || []).length > 0 ? 1 : 0;
   const dietPct = watPct * 0.6 + foodOn * 0.4;
   const parts = [rtPct, skPct, exPct, dietPct].filter(x => x !== null);
   const total = parts.length ? Math.round(parts.reduce((a, b) => a + b, 0) / parts.length * 100) : 0;
   return {
-    total,
+    total, gentle,
     rt: { dn: rtL.filter(r => rtHas(rtD, r._chkId)).length, tot: rtL.length, pct: rtPct == null ? 100 : Math.round(rtPct * 100) },
     sk: { dn: skL.filter(r => skD.includes(r.id)).length, tot: skL.length, pct: skPct == null ? 100 : Math.round(skPct * 100) },
     ex: { dn: exDn, tot: exTot, pct: exPct == null ? 100 : Math.round(exPct * 100) },
@@ -3106,13 +3486,13 @@ function updateGlowRing() {
   if (!ringEl || !pctEl) return;
   const g = dailyGlow(wd());
   ringEl.style.strokeDashoffset = (100.53 * (1 - g.total / 100)).toFixed(2);
-  pctEl.textContent = g.total >= 100 ? '✨' : g.total + '%';
+  pctEl.textContent = g.gentle ? '☁️' : (g.total >= 100 ? '✨' : g.total + '%');
 }
 function wkStats() {
   let wk = 0, wa = 0, lg = 0, sk = 0, rt = 0, strk = 0; const t = wd(), wkey = isoWeekKey();
   for (let i = 0; i < 7; i++) {
     const P_i = getPlan(i), tot = P_i.e.reduce((a, e) => a + e[1], 0), dn = P_i.e.reduce((a, e, j) => a + Math.min(e[1], S.done[i + '-' + j] || 0), 0);
-    if (tot && dn >= (P_i.nr ? 1 : tot)) wk++;
+    if (isGentle(i) || isPeriodDay(i) || (tot && dn >= (P_i.nr ? 1 : tot))) wk++;
     if ((S.waters[i] || 0) >= 8) wa++;
     if (((S.log && S.log[i]) || []).length) lg++;
     const skL = skFor(i), skD = S.skdone[skKey(i)] || [];
@@ -3132,13 +3512,109 @@ function weekSummary() {
 const GMS = [['cut', 'Lose gently'], ['keep', 'Maintain'], ['gain', 'Build']];
 const gmChips = () => GMS.map(([v, l]) => `<button type="button" class="bm-chip ${(S.gm || 'keep') === v ? 'on' : ''}" data-a="gm" data-v="${v}">${l}</button>`).join('');
 const gmNote = () => `Auto goal: <b>${autoGoal().toLocaleString()} kcal</b>, an estimate from your height, weight, age and workouts. For bigger changes, talk to a doctor or dietitian.`;
-function cyInfo() {
-  const c = S.cyc; if (!c || !c.on || !c.starts.length) return null;
-  const st = [...c.starts].sort(), last = st[st.length - 1]; let len = 28;
-  if (st.length > 1) { const g = []; for (let i = 1; i < st.length; i++) g.push(Math.round((new Date(st[i] + 'T00:00:00') - new Date(st[i - 1] + 'T00:00:00')) / 864e5)); len = clamp(Math.round(g.reduce((a, b) => a + b, 0) / g.length), 21, 40); }
-  const diff = Math.floor((new Date(localDay() + 'T00:00:00') - new Date(last + 'T00:00:00')) / 864e5), day = diff + 1;
-  const ph = day <= 5 ? ['Menstrual', 'Go gentle today. Walking, stretching or yoga all count, and rest is okay 💗'] : day <= 13 ? ['Follicular', 'Energy often rises now. A good time for harder sessions 💪'] : day <= 16 ? ['Ovulation', 'Many people feel strong now. Warm up well 🌸'] : ['Luteal', 'Energy can dip and cravings are normal. Keep it moderate and be kind to yourself 💧'];
-  return { day, len, next: len - diff, late: diff >= len, ph };
+const CY_FLOWS = [[1, 'Spotting'], [2, 'Light'], [3, 'Medium'], [4, 'Heavy']];
+const CY_SYMS = ['Cramps', 'Fatigue', 'Bloating', 'Headache', 'Mood swings', 'Backache', 'Cravings', 'Tender'];
+let cyViewYr = new Date().getFullYear(), cyViewMo = new Date().getMonth(), cySelDate = '';
+
+const dAdd = (dStr, n) => {
+  const dt = new Date(dStr + 'T12:00:00');
+  dt.setDate(dt.getDate() + n);
+  const p = x => String(x).padStart(2, '0');
+  return dt.getFullYear() + '-' + p(dt.getMonth() + 1) + '-' + p(dt.getDate());
+};
+const dDiff = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
+const weekDateStr = dayIdx => dAdd(localDay(), dayIdx - wd());
+
+/* Migrate legacy S.cyc.starts into S.cyc.days if needed and cluster consecutive period days into episodes */
+function cyEnsureDays() {
+  S.cyc = S.cyc || { on: 0, starts: [], days: {}, baseLen: 28, basePer: 5 };
+  S.cyc.days = S.cyc.days || {};
+  if (!S.cyc.mig) {
+    S.cyc.mig = 1;
+    if (Array.isArray(S.cyc.starts) && S.cyc.starts.length && !Object.values(S.cyc.days).some(x => x && x.p)) {
+    const per = S.cyc.basePer || 5, td = localDay();
+    S.cyc.starts.forEach(st => {
+      for (let k = 0; k < per; k++) {
+        const ds = dAdd(st, k);
+        if (ds <= td) S.cyc.days[ds] = Object.assign(S.cyc.days[ds] || {}, { p: 1 });
+      }
+    });
+    }
+  }
+}
+function cySyncStarts() { S.cyc.starts = []; S.cyc.starts = cyEpisodes().map(e => e.start); }
+function cyEpisodes() {
+  cyEnsureDays();
+  const pDays = Object.keys(S.cyc.days).filter(k => S.cyc.days[k] && S.cyc.days[k].p).sort();
+  if (!pDays.length) return [];
+  const eps = [];
+  let curEp = { start: pDays[0], end: pDays[0], days: [pDays[0]] };
+  for (let i = 1; i < pDays.length; i++) {
+    if (dDiff(curEp.end, pDays[i]) <= 2) {
+      curEp.end = pDays[i];
+      curEp.days.push(pDays[i]);
+    } else {
+      eps.push(curEp);
+      curEp = { start: pDays[i], end: pDays[i], days: [pDays[i]] };
+    }
+  }
+  eps.push(curEp);
+  return eps;
+}
+/* Real-world Recency-Weighted Rolling Average + Luteal/Ovulation Model */
+function cyInfo(refDate = localDay()) {
+  const c = S.cyc;
+  if (!c) return null;
+  const eps = cyEpisodes();
+  if (!eps.length) return null;
+  const starts = eps.map(e => e.start);
+  const gaps = [];
+  for (let i = 1; i < starts.length; i++) {
+    const g = dDiff(starts[i - 1], starts[i]);
+    if (g >= 21 && g <= 45) gaps.push(g);
+  }
+  const recentGaps = gaps.slice(-6);
+  let len = c.baseLen || 28, sd = 0;
+  if (recentGaps.length) {
+    let wSum = 0, wTot = 0;
+    recentGaps.forEach((g, idx) => { const w = idx + 1; wSum += g * w; wTot += w; });
+    len = clamp(Math.round(wSum / wTot), 21, 45);
+    const mean = recentGaps.reduce((a, b) => a + b, 0) / recentGaps.length;
+    sd = Math.round(Math.sqrt(recentGaps.reduce((a, g) => a + (g - mean) ** 2, 0) / recentGaps.length) * 10) / 10;
+  }
+  const perLens = eps.slice(0, -1).map(e => clamp(dDiff(e.start, e.end) + 1, 2, 10)).slice(-6);
+  let perLen = c.basePer || 5;
+  if (perLens.length) {
+    let wSum = 0, wTot = 0;
+    perLens.forEach((p, idx) => { const w = idx + 1; wSum += p * w; wTot += w; });
+    perLen = clamp(Math.round(wSum / wTot), 2, 10);
+  }
+  const lastEp = eps[eps.length - 1], lastStart = lastEp.start;
+  const diff = dDiff(lastStart, refDate), day = diff + 1;
+  const nextStart = dAdd(lastStart, len);
+  const ovDay = clamp(len - 14, 9, len - 8);
+  const fertStart = dAdd(lastStart, ovDay - 6), fertEnd = dAdd(lastStart, ovDay);
+  const ovDate = dAdd(lastStart, ovDay - 1);
+  const regLbl = recentGaps.length < 2 ? 'Learning' : sd <= 2.5 ? 'Regular' : sd <= 5 ? 'Slightly variable' : 'Variable';
+  const onPeriod = !!(c.days && c.days[refDate] && c.days[refDate].p) || (day >= 1 && day <= perLen && dDiff(lastEp.end, refDate) <= 1);
+  const ph = onPeriod
+    ? ['Menstrual', 'Workout is optional today. Rest, stretch gently, or walk if it feels good 💗']
+    : day < ovDay - 5
+      ? ['Follicular', 'Energy often rises now — a great window for strength workouts 💪']
+      : day <= ovDay + 1
+        ? ['Ovulation', 'Estimated fertile window & peak energy. Warm up well 🌸']
+        : ['Luteal', 'Energy can dip and cravings are normal. Keep it steady and be kind to yourself 💧'];
+  return { day, len, perLen, sd, regLbl, next: len - diff, late: diff >= len, nextStart, ovDay, ovDate, fertStart, fertEnd, onPeriod, ph, eps };
+}
+function isPeriodDate(dStr) {
+  const c = S.cyc;
+  if (!c) return false;
+  if (c.days && c.days[dStr] && c.days[dStr].p) return true;
+  const ci = cyInfo(dStr);
+  return !!(ci && ci.onPeriod);
+}
+function isPeriodDay(dayIdx = wd()) {
+  return isPeriodDate(weekDateStr(dayIdx));
 }
 function renderExtras() {
   updateGlowRing();
@@ -3152,12 +3628,11 @@ function renderExtras() {
     [st.lg === 7, '📒', 'Logging star'],
     [st.strk >= 3, '🔥', st.strk + '-day water streak']
   ];
-  q('st_c').innerHTML = `<div class="st-row"><span>🎀 Routines</span><b>${st.rt}/7</b></div>${bar(st.rt, 7)}<div class="st-row"><span>✨ Skincare</span><b>${st.sk}/7</b></div>${bar(st.sk, 7)}<div class="st-row"><span>🏋️ Workouts</span><b>${st.wk}/7</b></div>${bar(st.wk, 7)}<div class="st-row"><span>💧 Water goal</span><b>${st.wa}/7</b></div>${bar(st.wa, 7)}<div class="st-row"><span>🍓 Meals logged</span><b>${st.lg}/7</b></div>${bar(st.lg, 7)}<div class="st-bd">${bd.map(([on, e, n]) => `<span class="${on ? 'on' : ''}">${e} ${n}</span>`).join('')}</div>`;
+  const hasMoods = WK.some((_, i) => !!getMood(i));
+  q('st_c').innerHTML = `<div class="st-row"><span>🎀 Routines</span><b>${st.rt}/7</b></div>${bar(st.rt, 7)}<div class="st-row"><span>✨ Skincare</span><b>${st.sk}/7</b></div>${bar(st.sk, 7)}<div class="st-row"><span>🏋️ Workouts</span><b>${st.wk}/7</b></div>${bar(st.wk, 7)}<div class="st-row"><span>💧 Water goal</span><b>${st.wa}/7</b></div>${bar(st.wa, 7)}<div class="st-row"><span>🍓 Meals logged</span><b>${st.lg}/7</b></div>${bar(st.lg, 7)}${hasMoods ? `<div class="st-row" style="margin-top:12px"><span>💭 Mood this week</span></div>${moodWeekHtml()}` : ''}<div class="st-bd">${bd.map(([on, e, n]) => `<span class="${on ? 'on' : ''}">${e} ${n}</span>`).join('')}</div>`;
   const lw = S.lw, tile = (l, v, u) => `<div class="nt"><small>${l}</small><b>${v}</b><em>${u}</em></div>`;
   q('lw_c').innerHTML = lw ? `<div class="nt-g" style="grid-template-columns:repeat(3,1fr)">${tile('Workouts', lw.workouts + '/7', 'days')}${tile('Water goal', lw.waterDays + '/7', 'days')}${tile('Logged', lw.logDays + '/7', 'days')}${tile('Avg calories', lw.avgK ? lw.avgK.toLocaleString() : '--', 'kcal')}${tile('Avg protein', lw.avgP || '--', 'g')}${tile('Weight', lw.dW == null ? '--' : (lw.dW > 0 ? '+' : '') + lw.dW, 'kg')}</div><p class="nt-note" style="margin:8px 0 0">${lw.workouts >= 5 ? 'Amazing consistency last week 💖' : lw.workouts >= 3 ? 'A solid week. Small steps add up 🌸' : 'Every week is a fresh start. You’ve got this 💪'}</p>` : '<p class="nt-note" style="margin:0">Your first weekly summary appears after your first full week 🌸</p>';
-  const ci = cyInfo(), c = S.cyc || {};
-  q('cy_c').innerHTML = !c.on ? '<p class="nt-note" style="margin:0 0 8px">Optional. Track your cycle for gentle workout hints. It stays on this phone only.</p><button class="add alt" data-a="cyOn" style="width:100%;margin:0">Turn on cycle tracking</button>'
-    : `${ci ? `<div class="cy-top"><b>Day ${ci.day}</b><span>${ci.ph[0]} phase</span></div><p class="nt-note" style="margin:4px 0">${ci.ph[1]}</p><p class="nt-note" style="margin:4px 0">${ci.late ? 'Your period may be due. Log it when it starts.' : 'Next period in about ' + ci.next + ' days.'} Scale weight can move 1–2 kg across the cycle, and that’s normal.</p>` : '<p class="nt-note" style="margin:0 0 6px">Log the first day of your last period to begin.</p>'}<div style="display:flex;gap:8px;margin-top:8px"><button class="add alt" data-a="cyLog" style="flex:1;margin:0">＋ Log period start</button><button class="add alt" data-a="cyOff" style="flex:1;margin:0">Turn off</button></div><p class="nt-note" style="margin:8px 0 0;font-size:11px">Estimates only, not medical advice.</p>`;
+
 }
 let pendingSw = null, swReloading = false;
 function showUpdate(worker) {
@@ -3501,6 +3976,12 @@ Rusk|410|10|75|8`.split('\n').map(l => { const p = l.split('|'); return { n: p[0
 const FSL = [['🥣', 'Breakfast'], ['🍛', 'Lunch'], ['🍎', 'Snack'], ['🌙', 'Dinner']];
 let FD = { slot: 0, sel: null, edit: null, g: 0, list: [] };
 const fdN = (b, g) => ({ k: b[0] * g / 100, p: b[1] * g / 100, c: b[2] * g / 100, f: b[3] * g / 100 });
+function yesterdayLog(dayIdx) {
+  if (dayIdx > 0) return (S.log && S.log[dayIdx - 1]) || [];
+  const prevWk = isoWeekKey(new Date(Date.now() - 7 * 864e5));
+  const arch = S.archive && S.archive[prevWk];
+  return (arch && arch.log && arch.log[6]) || [];
+}
 function renderFoodLog() {
   const qf = $('#qfoods');
   if (qf) {
@@ -3509,7 +3990,7 @@ function renderFoodLog() {
   }
   const el = $('#plan'); if (!el) return;
   const L = (S.log && S.log[S.mp]) || [];
-  const yDay = (S.mp + 6) % 7, yL = (S.log && S.log[yDay]) || [];
+  const yL = yesterdayLog(S.mp);
   el.innerHTML = FSL.map(([ic, nm], s) => {
     const items = L.filter(e => e.s === s), kc = Math.round(items.reduce((a, e) => a + fdN(e.b, e.g).k, 0));
     if (!items.length) {
@@ -3559,9 +4040,10 @@ const SH = {
   ex: {
     t: 'Edit Exercise 💪',
     customHtml: () => {
-      const D = getPlan(S.pd), e = activeExIdx >= 0 ? D.e[activeExIdx] : null;
+      const D = getRawPlan(S.pd), e = activeExIdx >= 0 ? D.e[activeExIdx] : null;
       const ytVal = e ? (e[5] || '') : '';
       const kcVal = e ? (e[6] != null ? e[6] : kps(e[0])) : 6;
+      const pair = EX_PAIR[S.pd];
       return `<label>Exercise name<input id="ex_n" placeholder="e.g. Bulgarian Split Squats" maxlength="50" value="${e ? esc(e[0]) : ''}"></label>
         <div class="form-grid" style="grid-template-columns:1fr 1.6fr">
           <label>Sets<input id="ex_s" inputmode="numeric" placeholder="3" value="${e ? e[1] : 3}"></label>
@@ -3573,7 +4055,8 @@ const SH = {
           <label>Burned kcal / set<input id="ex_k" inputmode="numeric" placeholder="6" value="${kcVal}"></label>
         </div>
         <label>Custom YouTube link or ID (optional)<input id="ex_yt" placeholder="https://youtu.be/..." value="${esc(ytVal)}"></label>
-        ${e ? '<button type="button" class="chip" style="width:100%;padding:10px;margin-bottom:12px;color:#e0457b" data-a="exDel">🗑 Delete exercise</button>' : ''}`;
+        ${pair != null ? `<button type="button" class="chip ${exSyncOn ? 'sel' : ''}" id="ex_sync" data-a="exSyncTog" style="width:100%;padding:10px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center"><span>🔁 Also update ${WKF[pair]} repeat</span><b>${exSyncOn ? 'On' : 'Off'}</b></button>` : ''}
+        ${e ? '<div style="display:flex;gap:8px;margin-bottom:10px"><button type="button" class="chip" style="flex:1;padding:9px" data-a="exMove" data-d="-1">↑ Move up</button><button type="button" class="chip" style="flex:1;padding:9px" data-a="exMove" data-d="1">↓ Move down</button></div><button type="button" class="chip" style="width:100%;padding:10px;margin-bottom:12px;color:#e0457b" data-a="exDel">🗑 Delete exercise</button>' : ''}`;
     },
     ok: () => {
       const n = $('#ex_n').value.trim().slice(0, 50);
@@ -3589,15 +4072,19 @@ const SH = {
       const kc = rawKc === '' ? kps(n) : clamp(Math.round(+rawKc || 0), 0, 500);
       const D = ensurePlan(S.pd);
       const item = [n, sets, reps, tip, hold, ytId, kc];
-      if (activeExIdx >= 0 && D.e[activeExIdx]) {
-        D.e[activeExIdx] = item;
-        const k = S.pd + '-' + activeExIdx;
-        if ((S.done[k] || 0) > sets) S.done[k] = sets;
-        showToast('Exercise updated 💪');
-      } else {
-        D.e.push(item);
-        showToast('Exercise added 💪');
-      }
+      const pair = exSyncOn ? EX_PAIR[S.pd] : null;
+      const applyTo = (dayIdx, plan) => {
+        if (activeExIdx >= 0 && plan.e[activeExIdx]) {
+          plan.e[activeExIdx] = [...item];
+          const k = dayIdx + '-' + activeExIdx;
+          if ((S.done[k] || 0) > sets) S.done[k] = sets;
+        } else {
+          plan.e.push([...item]);
+        }
+      };
+      applyTo(S.pd, D);
+      if (pair != null) applyTo(pair, ensurePlan(pair));
+      showToast((activeExIdx >= 0 ? 'Exercise updated' : 'Exercise added') + (pair != null ? ' (+ ' + WK[pair] + ')' : '') + ' 💪');
     }
   },
   wt: {
@@ -3655,9 +4142,10 @@ const SH = {
     }
   },
   cyc: {
-    t: 'Log period start 🌸',
-    customHtml: () => `<label>First day of your period<input id="cy_d" type="date" max="${localDay()}" value="${localDay()}"></label><p class="nt-note" style="margin:6px 0 0">Stays on this phone. Estimates only, not medical advice.</p>`,
-    ok: () => { const d = $('#cy_d').value; if (!d) { showToast('Pick a date'); return false; } if (d > localDay()) { showToast('That date is in the future'); return false; } S.cyc = S.cyc || { on: 1, starts: [] }; S.cyc.on = 1; S.cyc.starts = [...new Set([...S.cyc.starts, d])].sort().slice(-12); showToast('Saved 🌸'); }
+    t: 'Cycle Tracker 🌸',
+    btn: 'Done',
+    customHtml: () => renderCycleSheetHtml(),
+    ok: () => {}
   },
   meas: {
     t: 'Body Measurements 📏',
@@ -3766,12 +4254,18 @@ const SH = {
     t: 'Today’s Glow ✨',
     btn: 'Close',
     customHtml: () => {
-      const g = dailyGlow(wd());
+      const td = wd(), g = dailyGlow(td), ci = cyInfo();
       const row = (ic, nm, sub, tab) => `<div class="gl-row" data-a="glowGo" data-i="${tab}"><span class="rt-ic">${ic}</span><div class="nm"><b>${nm}</b><small>${sub}</small></div><span style="color:var(--ac);font-weight:800;font-size:13px">Go ›</span></div>`;
-      return `<div style="text-align:center;margin-bottom:12px"><div style="font:700 32px 'Fredoka',sans-serif;color:var(--ac)">${g.total}%</div><div style="font-size:12.5px;font-weight:700;color:var(--mu)">${g.total >= 100 ? 'Full daily glow achieved!! 🎉💖' : 'Tap any habit below to jump straight in'}</div></div>
+      const gSub = g.gentle ? 'Active · workout swapped to gentle rest & streak protected' : (ci && ci.day <= 4 ? `Period day ${ci.day} · soften today without breaking streaks` : 'Tired or low energy? Swap workout to rest & keep your streak');
+      return `<div style="text-align:center;margin-bottom:12px"><div style="font:700 32px 'Fredoka',sans-serif;color:var(--ac)">${g.gentle ? '☁️ ' : ''}${g.total}%</div><div style="font-size:12.5px;font-weight:700;color:var(--mu)">${g.gentle ? 'Gentle Day mode · taking it easy counts too 🤍' : (g.total >= 100 ? 'Full daily glow achieved! 🎉' : 'Tap any habit below to jump right in')}</div></div>
+        <button type="button" class="gentle-tog ${g.gentle ? 'on' : ''}" data-a="gentleToggle" data-d="${td}">
+          <div><b>☁️ Gentle Day Mode</b><small>${gSub}</small></div>
+          <span class="gentle-pill">${g.gentle ? 'On' : 'Off'}</span>
+        </button>
+        ${moodPickerHtml(td)}
         ${row('🎀', 'Daily Routine', g.rt.tot ? `${g.rt.dn} / ${g.rt.tot} done` : 'No routines set yet', 0)}
         ${row('✨', 'Skincare', g.sk.tot ? `${g.sk.dn} / ${g.sk.tot} steps done` : 'No daily steps set', 1)}
-        ${row('💪', 'Exercise', g.ex.tot ? `${g.ex.dn} / ${g.ex.tot} sets done` : 'Rest day', 2)}
+        ${row('💪', 'Exercise', g.gentle ? 'Gentle Day · rest & optional stretch' : (g.ex.tot ? `${g.ex.dn} / ${g.ex.tot} sets done` : 'Rest day'), 2)}
         ${row('💧', 'Hydration & Diet', `${g.wat}/8 glasses · ${g.food} food${g.food === 1 ? '' : 's'} logged`, 3)}`;
     },
     ok: () => {}
@@ -3846,51 +4340,93 @@ function petActiveGear() {
   return 'none';
 }
 
+function petDailyTick() {
+  if (!S.pet) return false;
+  const today = localDay();
+  if (!S.pet.lastDay) {
+    S.pet.lastDay = today;
+    S.pet.lastAct = Date.now();
+    return true;
+  }
+  if (S.pet.lastDay !== today) {
+    const diffDays = Math.max(1, Math.round((new Date(today + 'T00:00:00') - new Date(S.pet.lastDay + 'T00:00:00')) / 864e5));
+    if (diffDays === 1) S.pet.happy = clamp(Math.min(S.pet.happy, 76), 58, 76);
+    else if (diffDays === 2) S.pet.happy = Math.min(S.pet.happy, 50);
+    else S.pet.happy = Math.min(S.pet.happy, 34);
+    petAutoGear = '';
+    S.pet.lastDay = today;
+    return true;
+  }
+  return false;
+}
 function petEmotionState() {
   if (petTempMood) return petTempMood;
   const hr = new Date().getHours();
   if (hr >= 22 || hr < 5) return 'sleepy';
-  if ((S.pet && S.pet.happy || 80) < 40) return 'sad';
-  if ((S.pet && S.pet.happy || 80) >= 92) return 'happy';
+  if ((S.pet && typeof S.pet.happy === 'number' ? S.pet.happy : 76) < 42) return 'sad';
+  if ((S.pet && typeof S.pet.happy === 'number' ? S.pet.happy : 76) >= 90) return 'happy';
   return 'idle';
 }
 function petMoodLabel(m) {
-  return ({ excited: '🎉 Super Happy!', happy: '💖 Happy & Proud', sleepy: '💤 Sleepy', sad: '🥺 Needs a hug', idle: '🎀 Cheering you on' })[m] || '🎀 Cheering you on';
+  if (isGentle(wd()) && m !== 'excited') return '☁️ Cozy & Gentle';
+  return ({ excited: '🎉 Super Happy!', happy: '💖 Happy & Proud', sleepy: '💤 Sleepy', sad: '🥺 Missed you', idle: '🎀 Cheering you on' })[m] || '🎀 Cheering you on';
 }
 
 function petNudge() {
   const hr = new Date().getHours(), t = wd();
   const name = S.prof && S.prof.name ? S.prof.name : 'bestie';
-  if (hr >= 22 || hr < 5) return { msg: `Getting sleepy, ${name}… rest well tonight 🌙💤`, tab: -1, mood: 'sleepy' };
+  const ci = cyInfo(), md = getMood(t);
+  if (hr >= 22 || hr < 5) return { msg: `Soft goodnight, ${name}… you did enough today 🌙💤`, tab: -1, mood: 'sleepy' };
+  if (isGentle(t)) {
+    const gentleLines = [
+      `Gentle Day mode ☁️ Rest is productive too, ${name}`,
+      `No pressure today — just water and soft breaths 🤍`,
+      `I’m right here with you today, ${name} ☁️💖`
+    ];
+    return { msg: gentleLines[Math.floor(Math.random() * gentleLines.length)], tab: -1, mood: 'happy' };
+  }
+  if (md && md.m >= 2 && hr < 21) {
+    return { msg: `Be extra gentle with yourself today, ${name} — tap me if you want Gentle Day ☁️`, tab: -1, mood: 'cheer' };
+  }
+  if (S.pet && S.pet.happy < 42) {
+    return { msg: `I missed you, ${name} 🥺 Tap me for a hug or tick off a small win!`, tab: -1, mood: 'sad' };
+  }
 
+  const w = S.waters[t] || 0;
+  if (w >= 6 && w < 8 && hr >= 11) {
+    const left = 8 - w;
+    return { msg: `So close! Just ${left} glass${left === 1 ? '' : 'es'} of water left today 💧`, tab: 3, mood: 'cheer' };
+  }
   const st = rtState();
   if (st.cur) {
     const done = S.rdone[isoWeekKey() + '-' + t] || [];
     if (!rtHas(done, st.cur._chkId)) return { msg: `Time for ${st.cur.n}! I believe in you 🎀`, tab: 0, mood: 'cheer' };
   }
-  const w = S.waters[t] || 0;
   if (hr >= 10 && w < Math.min(8, Math.floor((hr - 7) / 2))) {
-    return { msg: `Psst ${name}~ let’s sip some water together! (${w}/8) 💧`, tab: 3, mood: 'cheer' };
+    return { msg: `Psst ${name}~ let’s sip some water together (${w}/8) 💧`, tab: 3, mood: 'cheer' };
   }
   const sk = skFor(t), skD = S.skdone[skKey(t)] || [];
   const amLeft = sk.filter(r => r.t === 'am' && !skD.includes(r.id)).length;
   const pmLeft = sk.filter(r => r.t === 'pm' && !skD.includes(r.id)).length;
-  if (hr < 13 && amLeft) return { msg: `Morning glow time! ${amLeft} skincare step${amLeft > 1 ? 's' : ''} left ✨🧴`, tab: 1, mood: 'cheer' };
+  if (hr < 13 && amLeft) return { msg: `Morning glow time! ${amLeft} skincare step${amLeft > 1 ? 's' : ''} left 🧴`, tab: 1, mood: 'cheer' };
   if (hr >= 19 && pmLeft) return { msg: `Wind down with your night skincare, ${name} 🌙🧴`, tab: 1, mood: 'cheer' };
 
   const p = getPlan(t), tot = p.e.reduce((a, e) => a + e[1], 0), dn = p.e.reduce((a, e, j) => a + Math.min(e[1], S.done[t + '-' + j] || 0), 0);
   if (tot && dn < tot && !p.nr && hr >= 8 && hr <= 21) {
+    if (ci && ci.day <= 5) return { msg: `Period day ${ci.day} — move softly or switch on Gentle Day anytime 💗`, tab: 2, mood: 'cheer' };
     const nextEx = p.e.find((e, j) => (S.done[t + '-' + j] || 0) < e[1]);
-    return { msg: dn === 0 ? `Ready for ${nextEx ? nextEx[0] : 'today’s workout'}? Even 1 set counts! 💪🎀` : `You’re ${dn}/${tot} sets in! Keep going, superstar 💪✨`, tab: 2, mood: 'cheer' };
+    return { msg: dn === 0 ? `Ready for ${nextEx ? nextEx[0] : 'today’s workout'}? Even 1 set counts! 💪` : `You’re ${dn}/${tot} sets in — keep going, ${name} 💪`, tab: 2, mood: 'cheer' };
   }
+  const ws = wkStats();
+  if (ws.strk >= 3) return { msg: `${ws.strk}-day water streak!! Your skin is glowing, ${name} 💧✨`, tab: -1, mood: 'happy' };
   if (!((S.log && S.log[t]) || []).length && hr >= 11) {
-    return { msg: `Don’t forget to log your yummy meals today 🍓`, tab: 3, mood: 'cheer' };
+    return { msg: `Don’t forget to log your meals today 🍓`, tab: 3, mood: 'cheer' };
   }
   const cheers = [
-    `You’re doing amazing today, ${name}! 💖`,
-    `Tap me anytime for a hug or pep talk 🎀`,
-    `So proud of how consistent you are ✨🌸`,
-    `Main character energy all day! 🍓💕`
+    `You’re doing amazing today, ${name} 💖`,
+    `Tap me anytime for a mood check-in or pep talk 🎀`,
+    `So proud of how steady you are 🌸`,
+    `Taking care of yourself looks good on you 🍓`
   ];
   return { msg: cheers[Math.floor(Math.random() * cheers.length)], tab: -1, mood: 'happy' };
 }
@@ -3910,7 +4446,7 @@ function petRenderDock() {
   if (!svg || !tag) return;
   const mood = petEmotionState();
   petApplyEmotion(svg, mood);
-  tag.textContent = ({ excited: '🎉', happy: '💖', sleepy: '💤', sad: '🥺', idle: '🎀' })[mood] || '🎀';
+  tag.textContent = isGentle(wd()) && mood !== 'excited' ? '☁️' : (({ excited: '🎉', happy: '💖', sleepy: '💤', sad: '🥺', idle: '🎀' })[mood] || '🎀');
 }
 
 function petSay(msg, tab = -1, emo = '') {
@@ -3939,6 +4475,7 @@ function petReact(kind, bigWin = false) {
   S.pet.happy = clamp((S.pet.happy || 70) + (bigWin ? 14 : 7), 0, 100);
   S.pet.xp = (S.pet.xp || 0) + (bigWin ? 3 : 1);
   S.pet.treats = clamp((S.pet.treats || 0) + (bigWin ? 2 : 1), 0, 99);
+  S.pet.lastAct = Date.now(); S.pet.lastDay = localDay();
   const lines = {
     rt: bigWin ? ['ALL routines finished!! I’m SO proud of you!! 🎉💖'] : ['Yay!! One more routine ticked off! 🎀✨', 'Look at you staying on track! 💖', 'So organized, bestie! +1 treat 🍓'],
     sk: bigWin ? ['Full skincare glow complete!! Sparkling queen!! ✨💖'] : ['Glow-up queen!! ✨🧴💖', 'Your skin is thanking you right now 🌸', 'Radiant & glowing! +1 treat 🍓'],
@@ -3971,110 +4508,7 @@ SH.pet = {
     return `<div class="pet-stage">
         <div class="pet-mood-pill" id="pet_mood">${petMoodLabel(mood)}</div>
         <button type="button" class="pet-avatar-btn" id="pet_big" data-a="petPat" aria-label="Pet Blushy Kitty">
-          <svg class="pet-svg ${mood !== 'idle' ? mood : ''}" id="pet_big_svg" viewBox="0 0 80 96" width="110" height="132">
-      <!-- Left & Right Cute Arms (raise up when happy/excited!) -->
-      <g class="p-arm-l">
-        <ellipse cx="22.5" cy="61.5" rx="7.5" ry="5.5" transform="rotate(-28 22.5 61.5)" fill="#fff" stroke="#472242" stroke-width="2.4"/>
-        <path d="M25 56.5 Q20 57.5 19.5 62.5 Q24 63 27 60.5 Z" fill="#ffe0ec"/>
-      </g>
-      <g class="p-arm-r">
-        <ellipse cx="57.5" cy="61.5" rx="7.5" ry="5.5" transform="rotate(28 57.5 61.5)" fill="#fff" stroke="#472242" stroke-width="2.4"/>
-        <path d="M55 56.5 Q60 57.5 60.5 62.5 Q56 63 53 60.5 Z" fill="#ffe0ec"/>
-      </g>
-      <!-- Cute Little White Feet -->
-      <ellipse cx="32" cy="84.5" rx="7.2" ry="5" fill="#fff" stroke="#472242" stroke-width="2.4"/>
-      <ellipse cx="48" cy="84.5" rx="7.2" ry="5" fill="#fff" stroke="#472242" stroke-width="2.4"/>
-      <!-- Full Cute Hello Kitty Body & Pink Overalls Dress -->
-      <path d="M26 54 Q23 68 25 81 Q40 85 55 81 Q57 68 54 54 Q40 50 26 54 Z" fill="#fff" stroke="#472242" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M26.5 62 Q24 72 25.5 81 Q40 85 54.5 81 Q56 72 53.5 62 Z" fill="#ff5c93" stroke="#472242" stroke-width="2.4" stroke-linejoin="round"/>
-      <!-- Overalls Straps & Yellow Buttons -->
-      <path d="M29.5 53 L29.5 64 L35 64 L35 53.5 Z" fill="#ff5c93" stroke="#472242" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M45 53.5 L45 64 L50.5 64 L50.5 53 Z" fill="#ff5c93" stroke="#472242" stroke-width="2.2" stroke-linejoin="round"/>
-      <circle cx="32.2" cy="64.5" r="2.5" fill="#ffd646" stroke="#472242" stroke-width="1.4"/>
-      <circle cx="47.8" cy="64.5" r="2.5" fill="#ffd646" stroke="#472242" stroke-width="1.4"/>
-      <!-- Sweet Center Pocket Heart -->
-      <path d="M40 76.5 C37 74.2 35.5 72.3 36.8 70.8 C37.8 69.7 39.2 70.3 40 71.4 C40.8 70.3 42.2 69.7 43.2 70.8 C44.5 72.3 43 74.2 40 76.5 Z" fill="#ffd6e8"/>
-      <!-- Kitty Ears (merged seamlessly with oval head) -->
-      <path d="M21 29.5 Q19 9.5 34 18.5" fill="#fff" stroke="#472242" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M46 18.5 Q61 9.5 59 29.5" fill="#fff" stroke="#472242" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-      <!-- Wide Oval Kitty Head -->
-      <ellipse cx="40" cy="36" rx="22" ry="17" fill="#fff" stroke="#472242" stroke-width="2.4"/>
-      <!-- Seamless White Ear Interior & Soft Pink Left Ear -->
-      <path d="M22.2 30 Q20.8 12.5 33.5 19.8 Z" fill="#fff"/>
-      <path d="M46.5 19.8 Q59.2 12.5 57.8 30 Z" fill="#fff"/>
-      <path d="M24.2 27 Q23.6 16.5 31.2 21.3 Z" fill="#ffd6e8"/>
-      <!-- Rosy Cheeks -->
-      <ellipse class="p-cheek" cx="26.5" cy="42" rx="4.1" ry="2.4" fill="#ffa2ca" opacity="0.78"/>
-      <ellipse class="p-cheek" cx="53.5" cy="42" rx="4.1" ry="2.4" fill="#ffa2ca" opacity="0.78"/>
-      <!-- Default Blinking Oval Eyes -->
-      <g class="p-eyes">
-        <ellipse cx="30" cy="37.5" rx="2.1" ry="2.8" fill="#472242"/>
-        <circle cx="29.2" cy="36.4" r="0.85" fill="#fff"/>
-        <ellipse cx="50" cy="37.5" rx="2.1" ry="2.8" fill="#472242"/>
-        <circle cx="49.2" cy="36.4" r="0.85" fill="#fff"/>
-      </g>
-      <!-- Happy / Excited Curved Eyes (^ ^) -->
-      <g class="p-happy" fill="none" stroke="#472242" stroke-width="2.4" stroke-linecap="round">
-        <path d="M27 38.2 Q30 34.2 33 38.2"/>
-        <path d="M47 38.2 Q50 34.2 53 38.2"/>
-      </g>
-      <!-- Pouting / Needs Love Eyes -->
-      <g class="p-sad">
-        <ellipse cx="30" cy="38" rx="2.3" ry="2.9" fill="#472242"/>
-        <circle cx="29.2" cy="36.8" r="1.05" fill="#fff"/>
-        <circle cx="30.8" cy="39" r="0.55" fill="#fff"/>
-        <ellipse cx="50" cy="38" rx="2.3" ry="2.9" fill="#472242"/>
-        <circle cx="49.2" cy="36.8" r="1.05" fill="#fff"/>
-        <circle cx="50.8" cy="39" r="0.55" fill="#fff"/>
-        <path d="M26.5 33.8 L32.5 32.2" stroke="#472242" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M53.5 33.8 L47.5 32.2" stroke="#472242" stroke-width="1.6" stroke-linecap="round"/>
-      </g>
-      <!-- Signature Yellow Oval Nose -->
-      <ellipse cx="40" cy="41.5" rx="2.9" ry="2" fill="#ffd646" stroke="#472242" stroke-width="1.35"/>
-      <!-- 3 Whiskers Each Side -->
-      <g stroke="#472242" stroke-width="2" stroke-linecap="round">
-        <line x1="13.5" y1="33" x2="21.5" y2="35"/>
-        <line x1="12.5" y1="39.5" x2="20.8" y2="39"/>
-        <line x1="14.5" y1="46" x2="22" y2="43.5"/>
-        <line x1="66.5" y1="33" x2="58.5" y2="35"/>
-        <line x1="67.5" y1="39.5" x2="59.2" y2="39"/>
-        <line x1="65.5" y1="46" x2="58" y2="43.5"/>
-      </g>
-      <!-- Signature Pink Bow LOCKED onto Right Ear (outer position + inner wiggle!) -->
-      <g transform="translate(52.5 20.5) rotate(22)">
-        <g class="p-bow">
-          <ellipse cx="-6.2" cy="0" rx="5.6" ry="4.8" fill="#ff4c8a" stroke="#472242" stroke-width="2"/>
-          <ellipse cx="6.2" cy="0" rx="5.6" ry="4.8" fill="#ff4c8a" stroke="#472242" stroke-width="2"/>
-          <ellipse cx="-4.3" cy="0.2" rx="2" ry="1.5" fill="#ff8ab5" stroke="#472242" stroke-width="1.2"/>
-          <ellipse cx="4.3" cy="0.2" rx="2" ry="1.5" fill="#ff8ab5" stroke="#472242" stroke-width="1.2"/>
-          <circle cx="0" cy="0" r="3.2" fill="#ff3a7e" stroke="#472242" stroke-width="2"/>
-        </g>
-      </g>
-      <!-- Unlockable Gear: Skincare Spa Headband -->
-      <g class="g-item g-headband">
-        <path d="M22 25 Q40 16.5 58 25" fill="none" stroke="#ff94c2" stroke-width="5.5" stroke-linecap="round"/>
-        <path d="M22 25 Q40 16.5 58 25" fill="none" stroke="#472242" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0"/>
-        <ellipse cx="40" cy="18.5" rx="6" ry="3.8" fill="#ffb8d9" stroke="#472242" stroke-width="1.6"/>
-        <circle cx="40" cy="18.5" r="2.2" fill="#ff5c93" stroke="#472242" stroke-width="1.3"/>
-      </g>
-      <!-- Unlockable Gear: Cozy Sleep Mask -->
-      <g class="g-item g-mask">
-        <path d="M23 26.5 Q40 20.5 57 26.5 Q55 32.5 40 31.5 Q25 32.5 23 26.5 Z" fill="#c9a3ff" stroke="#472242" stroke-width="1.8" stroke-linejoin="round"/>
-        <path d="M37.5 26.5 L40 25 L42.5 26.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
-      </g>
-      <!-- Unlockable Gear: Cute Water Bottle (right paw) -->
-      <g class="g-item g-bottle" transform="translate(61 52) rotate(12)">
-        <rect x="-4" y="-2" width="8" height="14" rx="3.2" fill="#8ee2ff" stroke="#472242" stroke-width="1.7"/>
-        <rect x="-2.6" y="-5" width="5.2" height="3.2" rx="1.2" fill="#3aa6f0" stroke="#472242" stroke-width="1.5"/>
-        <line x1="-1.5" y1="2" x2="-1.5" y2="9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-      </g>
-      <!-- Unlockable Gear: Tiny Pink Dumbbell (right paw) -->
-      <g class="g-item g-dumbbell" transform="translate(62 57) rotate(-25)">
-        <line x1="-7" y1="0" x2="7" y2="0" stroke="#472242" stroke-width="2.6" stroke-linecap="round"/>
-        <rect x="-10" y="-4.2" width="4.2" height="8.4" rx="1.8" fill="#ff5c93" stroke="#472242" stroke-width="1.6"/>
-        <rect x="5.8" y="-4.2" width="4.2" height="8.4" rx="1.8" fill="#ff5c93" stroke="#472242" stroke-width="1.6"/>
-      </g>
-          </svg>
+          <svg class="pet-svg ${mood !== 'idle' ? mood : ''}" id="pet_big_svg" viewBox="0 0 80 96" width="110" height="132">${$("#pet-svg") ? $("#pet-svg").innerHTML : ""}</svg>
         </button>
         <div class="pet-say" id="pet_say">${esc(say)}</div>
       </div>
@@ -4089,6 +4523,7 @@ SH.pet = {
         <button type="button" data-a="petFeed"><span>🍓</span>Feed treat</button>
         <button type="button" data-a="petCheer"><span>✨</span>Cheer me</button>
       </div>
+      ${moodPickerHtml(wd())}
       <div class="swp-l" style="text-align:center">Cute Gear (unlock via habits)</div>
       <div class="pet-gears" id="pet_gears">${PET_GEARS.map(([id, lb, fn]) => { const ok = fn(); return `<button type="button" class="${(S.pet.gear || 'auto') === id ? 'sel' : ''} ${ok ? '' : 'lk'}" data-a="petGear" data-v="${id}">${ok ? lb : '🔒 ' + lb.replace(/^\S+\s/, '')}</button>`; }).join('')}</div>
       <p class="nt-note" style="margin:0 0 8px;text-align:center">Tip: drag Kitty anywhere on the screen so she never blocks a button 🎀</p>`;
@@ -4167,8 +4602,10 @@ function renderRoutine() {
   if ($('#rthero')) {
     $('#rthero').style.display = S.routine.length ? '' : 'none';
     if (S.routine.length) {
+      const curChk = st.cur ? rtHas(done, st.cur._chkId) : false;
+      const heroChk = st.cur ? `<button class="chk ${curChk ? 'on' : ''}" data-a="rtChk" data-chk="${st.cur._chkId}" aria-label="Mark current routine done">${curChk ? '✓' : ''}</button>` : '';
       $('#rthero').innerHTML = `<h3><span>${lab}</span><span>${total ? dn + ' / ' + total + ' done' : ''}</span></h3>
-        <div class="rt-big"><div class="rt-bic">${esc(ic)}</div><div class="nm"><b>${esc(ttl)}</b><small>${esc(sub)}</small></div></div>
+        <div class="rt-big"><div class="rt-bic">${esc(ic)}</div><div class="nm"><b>${esc(ttl)}</b><small>${esc(sub)}</small></div>${heroChk}</div>
         ${total ? `<div class="m-bar" style="margin-top:12px"><i style="width:${Math.round(dn / total * 100)}%;background:linear-gradient(90deg,var(--ac2),var(--ok))"></i></div>` : ''}`;
     }
   }
@@ -4193,6 +4630,7 @@ function renderRoutine() {
   };
 
   let html = '';
+  const remSt = RT_STARTERS.map((s, idx) => ({ ...s, _idx: idx })).filter(s => !S.routine.some(r => r.n.toLowerCase() === s.n.toLowerCase()));
   if (!S.routine.length) {
     html = `<div class="card rt-empty">
       <div class="rt-emp-hd">
@@ -4200,11 +4638,14 @@ function renderRoutine() {
         <div><b>No routines yet</b><small>Add habits to see what’s next on your timeline.</small></div>
       </div>
       <div class="rt-emp-lbl">Quick add</div>
-      <div class="rt-starters">${RT_STARTERS.map((st, idx) => `<button type="button" class="rt-st" data-a="rtStarter" data-i="${idx}"><span class="st-tm">${t12(st.s)}</span><span class="st-ic">${st.ic}</span><span class="st-nm">${esc(st.n)}</span><span class="st-add">＋ Add</span></button>`).join('')}</div>
+      <div class="rt-starters">${remSt.map(st => `<button type="button" class="rt-st" data-a="rtStarter" data-i="${st._idx}"><span class="st-tm">${t12(st.s)}</span><span class="st-ic">${st.ic}</span><span class="st-nm">${esc(st.n)}</span><span class="st-add">＋ Add</span></button>`).join('')}</div>
       <button type="button" class="add" data-a="rtAdd" style="width:100%;margin:0">＋ Add custom routine</button>
     </div>`;
   } else {
     if (total) html += `<div class="rt-tl">${L.map(row).join('')}</div>`;
+    if (S.routine.length < 3 && remSt.length && !S.rtNoStart) {
+      html += `<div class="card rt-qcard"><div class="rt-qhd"><span>Quick add more</span><button type="button" data-a="rtHideStart" aria-label="Dismiss quick add">✕</button></div><div class="rt-starters" style="margin-bottom:0">${remSt.map(st => `<button type="button" class="rt-st" data-a="rtStarter" data-i="${st._idx}"><span class="st-tm">${t12(st.s)}</span><span class="st-ic">${st.ic}</span><span class="st-nm">${esc(st.n)}</span><span class="st-add">＋ Add</span></button>`).join('')}</div></div>`;
+    }
     html += `<button class="add" data-a="rtAdd">＋ Add routine</button>`;
   }
   if ($('#rtlist')) setHTML($('#rtlist'), html);
@@ -4273,6 +4714,252 @@ function jumpNow(auto) {
 setInterval(() => { if (!RTBUSY && !document.hidden) renderRoutine(); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !RTBUSY) renderRoutine(); });
 
+/* ===== Cycle tracking page (full screen, Samsung-style) ===== */
+let cypOn = 0, enOpen = 0, cyEnSel = new Set(), cyEnInit = '', cyEnYr = 0, cyEnMo = 0, enDrag = null;
+const cyDs = dt => { const p = x => String(x).padStart(2, '0'); return dt.getFullYear() + '-' + p(dt.getMonth() + 1) + '-' + p(dt.getDate()); };
+const cyFmt = (d, o) => new Date(d + 'T12:00:00').toLocaleDateString(undefined, o);
+const cyDM = { day: 'numeric', month: 'short' }, cyWDM = { weekday: 'short', day: 'numeric', month: 'short' };
+const cyRange = (a, b) => { if (a === b) return cyFmt(a, cyDM); if (a.slice(5, 7) !== b.slice(5, 7)) return cyFmt(a, cyDM) + '–' + cyFmt(b, cyDM); const fb = cyFmt(b, cyDM), da = +a.slice(8), db = +b.slice(8); return /^\d/.test(fb) ? da + '–' + fb : cyFmt(a, cyDM) + '–' + db; };
+function cyGrid(yr, mo) {
+  const lead = new Date(yr, mo, 1).getDay(), dim = new Date(yr, mo + 1, 0).getDate(), rows = Math.ceil((lead + dim) / 7), cells = [];
+  for (let i = 0; i < rows * 7; i++) { const dt = new Date(yr, mo, 1 - lead + i); cells.push({ ds: cyDs(dt), n: dt.getDate(), pad: dt.getMonth() !== mo }); }
+  return cells;
+}
+function cyMaps(ci) {
+  const pred = new Set(), fert = new Set(), ovu = new Set(), predStart = new Set(), wins = [];
+  if (ci) {
+    const last = ci.eps[ci.eps.length - 1].start, starts = ci.eps.slice(-6).map(e => e.start);
+    for (let k = 1; k <= 6; k++) starts.push(dAdd(last, k * ci.len));
+    starts.forEach(s => {
+      for (let j = ci.ovDay - 6; j <= ci.ovDay; j++) fert.add(dAdd(s, j));
+      ovu.add(dAdd(s, ci.ovDay - 1));
+      wins.push({ fs: dAdd(s, ci.ovDay - 6), fe: dAdd(s, ci.ovDay), ov: dAdd(s, ci.ovDay - 1) });
+    });
+    for (let k = 1; k <= 6; k++) { const s = dAdd(last, k * ci.len); predStart.add(s); for (let j = 0; j < ci.perLen; j++) pred.add(dAdd(s, j)); }
+  }
+  return { pred, fert, ovu, predStart, wins };
+}
+function cypMascot(k) {
+  const face = col => `<path d="M23 33q3 3 6 0M35 33q3 3 6 0M29 39q3 3 6 0" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="38" r="3" fill="#ff7aa6" opacity=".55"/><circle cx="45" cy="38" r="3" fill="#ff7aa6" opacity=".55"/>`;
+  if (k === 'per' || k === 'pred' || k === 'late') return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="cmP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3cf"/><stop offset="1" stop-color="#ff5c93"/></linearGradient></defs><path d="M32 7c4 0 6 3 8 7 9 3 17 9 17 20 0 12-10 21-25 21S7 46 7 34c0-11 8-17 17-20 2-4 4-7 8-7z" fill="url(#cmP)"/>${face('#8a2b52')}</svg>`;
+  if (k === 'fert') { let pt = ''; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; pt += `<circle cx="${(32 + 17 * Math.cos(a)).toFixed(1)}" cy="${(32 + 17 * Math.sin(a)).toFixed(1)}" r="10.5"/>`; } return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="cmF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7a6ff"/><stop offset="1" stop-color="#8a55ff"/></linearGradient></defs><g fill="url(#cmF)">${pt}<circle cx="32" cy="32" r="19"/></g>${face('#3d1f8a')}</svg>`; }
+  let pe = ''; for (let i = 0; i < 5; i++) pe += `<ellipse cx="32" cy="21" rx="5.5" ry="9" transform="rotate(${i * 72} 32 32)"/>`;
+  return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#cdbfd6"/><g fill="#fff">${pe}</g><circle cx="32" cy="32" r="4" fill="#cdbfd6"/></svg>`;
+}
+function cyDayCardHtml(td) {
+  const c = S.cyc, selRec = c.days[cySelDate] || {}, isFuture = cySelDate > td;
+  const selLbl = cySelDate === td ? 'Today' : cyFmt(cySelDate, cyWDM);
+  const hasAny = !!(selRec.p || selRec.fl || (selRec.sy && selRec.sy.length));
+  return `<div class="cyp-card cyp-daycard"><div class="cy-dayhd"><b>📅 ${selLbl}</b>${isFuture ? '<span style="font-size:11.5px;color:var(--mu);font-weight:700">Future date</span>' : `<div style="display:flex;gap:5px;align-items:center">${hasAny ? `<button type="button" class="note-pill" data-a="cyClearDay" data-d="${cySelDate}">Clear</button>` : ''}<button type="button" class="note-pill ${selRec.p ? 'has' : ''}" data-a="cyTogPer" data-d="${cySelDate}">${selRec.p ? '✓ Period day' : '＋ Period day'}</button></div>`}</div>${isFuture ? '' : `<div class="swp-l" style="margin:4px 8px 6px">Flow</div><div class="chips" style="margin:0 8px 8px">${CY_FLOWS.map(([v, lb]) => `<button type="button" class="chip ${selRec.fl === v ? 'sel' : ''}" data-a="cyFlow" data-d="${cySelDate}" data-v="${v}">${lb}</button>`).join('')}</div><div class="swp-l" style="margin:4px 8px 6px">Symptoms</div><div class="chips" style="margin:0 8px">${CY_SYMS.map(sy => `<button type="button" class="chip ${(selRec.sy || []).includes(sy) ? 'sel' : ''}" data-a="cySym" data-d="${cySelDate}" data-v="${sy}">${sy}</button>`).join('')}</div>`}</div>`;
+}
+function cypRenderMain() {
+  cyEnsureDays();
+  const td = localDay(), ci = cyInfo(td), c = S.cyc, m = cyMaps(ci);
+  let k = 'none', title = 'Track your cycle', sub = '<span>Log your period to see predictions</span>';
+  if (ci) {
+    const dayT = `Cycle day ${ci.day}`, dt = cyFmt(td, cyWDM);
+    sub = `<span>${dt}</span><i></i>${dayT}`;
+    if (ci.onPeriod) { k = 'per'; title = 'On your period'; }
+    else if (ci.day > 90) { k = 'old'; title = 'Log your latest period'; sub = `<span>${dt}</span><i></i>Last period ${cyFmt(ci.eps[ci.eps.length - 1].start, cyDM)}`; }
+    else if (m.pred.has(td)) { k = 'pred'; title = 'Predicted period'; }
+    else if (ci.next <= 0) { k = 'late'; title = `Period is ${-ci.next} day${ci.next === -1 ? '' : 's'} late`; }
+    else if (m.fert.has(td)) { k = 'fert'; title = 'Predicted fertile window'; sub = `<span>Today</span><i></i>${dayT}`; }
+    else { k = 'nxt'; title = `Next period in ${ci.next} day${ci.next === 1 ? '' : 's'}`; }
+  }
+  const p = $('#cyp'); p.className = p.className.replace(/\bk-\w+/g, '').trim() + ' k-' + k;
+  const cells = cyGrid(cyViewYr, cyViewMo);
+  const bandOf = ds => (c.days[ds] && c.days[ds].p) ? 'per' : m.pred.has(ds) ? 'pred' : m.fert.has(ds) ? 'fert' : '';
+  const bands = cells.map(x => x.pad ? '' : bandOf(x.ds));
+  const grid = cells.map((x, i) => {
+    if (x.pad) return `<span class="cm-c pad"><span class="n">${x.n}</span></span>`;
+    const b = bands[i], rec = c.days[x.ds] || {};
+    const nc = ['n', b === 'fert' && m.ovu.has(x.ds) ? 'ovu' : '', b !== 'per' && m.predStart.has(x.ds) ? 'pst' : '', x.ds === td ? 'td' : '', x.ds === cySelDate ? 'pick' : '', (rec.fl || (rec.sy && rec.sy.length)) ? 'sym' : ''].filter(Boolean).join(' ');
+    return `<button type="button" class="cm-c${b ? ' b-' + b : ''}${b && bands[i - 1] !== b ? ' bs' : ''}${b && bands[i + 1] !== b ? ' be' : ''}" data-a="cySel" data-d="${x.ds}" aria-label="${cyFmt(x.ds, { weekday: 'long', day: 'numeric', month: 'long' })}"><span class="${nc}">${x.n}</span></button>`;
+  }).join('');
+  const moT = cyFmt(cyViewYr + '-' + String(cyViewMo + 1).padStart(2, '0') + '-15', { month: 'long', year: cyViewYr === new Date().getFullYear() ? undefined : 'numeric' });
+  let leg = '', reg = '', hist = '';
+  if (ci) {
+    const lastEp = ci.eps[ci.eps.length - 1], win = m.wins.find(w => w.fe >= td) || m.wins[m.wins.length - 1];
+    leg = `<div class="cm-leg"><div class="cm-li" style="--lc:var(--ac)"><small>Period</small><b>${cyRange(lastEp.start, lastEp.end)}</b></div><div class="cm-li" style="--lc:#9b6bff"><small>Predicted fertile window</small><b>${cyRange(win.fs, win.fe)}</b></div><div class="cm-li" style="--lc:#6e3bc7"><small>Predicted ovulation</small><b>${cyFmt(win.ov, cyWDM)}</b></div><div class="cm-li" style="--lc:#c2335f"><small>Predicted next period</small><b>${cyFmt(ci.nextStart, cyWDM)}</b></div></div>`;
+    const gaps = []; for (let i = 1; i < ci.eps.length; i++) gaps.push(dDiff(ci.eps[i - 1].start, ci.eps[i].start));
+    const hasGap = gaps.length > 0, shift = hasGap ? gaps[gaps.length - 1] - ci.len : 0;
+    const pl = ok => `<span class="pl${ok ? '' : ' x'}">${ok ? 'Typical' : 'Atypical'}</span>`;
+    reg = `<div class="cyp-card cyp-reg"><h3>Cycle regularity</h3><div class="rg3"><div><small>Avg. cycle</small><b>${ci.len}<em>days</em></b>${pl(ci.len >= 21 && ci.len <= 35)}</div><div><small>Avg. period</small><b>${ci.perLen}<em>days</em></b>${pl(ci.perLen >= 2 && ci.perLen <= 7)}</div><div><small>Latest shift</small><b>${hasGap ? (shift > 0 ? '+' : '') + shift : '–'}<em>days</em></b>${hasGap ? pl(Math.abs(shift) <= 2) : '<span class="pl">Learning</span>'}</div></div></div>`;
+    const eps = [...ci.eps].reverse().slice(0, 6);
+    hist = `<div class="cyp-card"><h3 class="hh">Past periods</h3><div class="cy-hist">${eps.map((ep, idx) => { const prev = eps[idx + 1], cLen = prev ? dDiff(prev.start, ep.start) : null, pLen = dDiff(ep.start, ep.end) + 1; return `<div class="cy-hrow"><span><b>${cyFmt(ep.start, { day: 'numeric', month: 'short', year: 'numeric' })}</b> · ${pLen}d period</span><span style="display:flex;align-items:center;gap:6px"><small style="color:var(--mu);font-weight:700">${cLen ? cLen + 'd cycle' : 'Latest'}</small><button type="button" class="x" data-a="cyDelEp" data-s="${ep.start}" data-e="${ep.end}" aria-label="Delete this period" style="padding:2px 6px;font-size:13px">✕</button></span></div>`; }).join('')}</div></div>`;
+  }
+  $('#cyp-main').innerHTML = `<div class="cyp-hero"><div><h2>${title}</h2><div class="cyp-sub">${sub}</div></div><div class="cyp-mas">${cypMascot(k)}</div></div>
+    <div class="cyp-card"><div class="cm-hd"><button type="button" data-a="cyMo" data-d="-1" aria-label="Previous month">‹</button><b>${moT}</b><button type="button" data-a="cyMo" data-d="1" aria-label="Next month">›</button></div><div class="cm-g">${grid}</div>${leg}</div>
+    ${cySelDate ? cyDayCardHtml(td) : ''}${reg}${hist}<p class="cyp-note">Stored privately on this device. Estimates only, not medical advice.</p>`;
+}
+function cyRefresh() { if (cypOn) cypRenderMain(); else if (isOpen && cfg === SH.cyc) $('#sf').innerHTML = renderCycleSheetHtml(); }
+function cypOpen() {
+  const n = new Date(); cyViewYr = n.getFullYear(); cyViewMo = n.getMonth(); cySelDate = '';
+  cypOn = 1; cypRenderMain();
+  const p = $('#cyp'); p.removeAttribute('inert'); p.setAttribute('aria-hidden', 'false');
+  $('#cyp-main').scrollTop = 0; void p.offsetWidth; p.classList.add('on');
+  try { history.pushState({ cyp: 1 }, ''); } catch (_) {}
+  const bk = p.querySelector('.cyp-ib'); if (bk) bk.focus({ preventScroll: true });
+}
+function cypClose(fromPop) {
+  const steps = enOpen ? 2 : 1;
+  if (enOpen) cyEnClose(true);
+  cypOn = 0; const p = $('#cyp'); p.classList.remove('on'); p.setAttribute('inert', ''); p.setAttribute('aria-hidden', 'true'); cySelDate = '';
+  if (!fromPop) { if (history.state && history.state.cyp) { try { history.go(-steps); } catch (_) {} } const hb = $('#hd-cyc'); if (hb) hb.focus({ preventScroll: true }); }
+}
+function cyEnOpen() {
+  cyEnsureDays();
+  cyEnSel = new Set(Object.keys(S.cyc.days).filter(k => S.cyc.days[k] && S.cyc.days[k].p));
+  cyEnInit = [...cyEnSel].sort().join();
+  const n = new Date(); cyEnYr = n.getFullYear(); cyEnMo = n.getMonth();
+  enOpen = 1; cypRenderEnter();
+  const e = $('#cyp-en'); e.removeAttribute('inert'); void e.offsetWidth; e.classList.add('on');
+  try { history.pushState({ cyp: 2 }, ''); } catch (_) {}
+}
+function cyEnClose(fromPop) {
+  const was = enOpen; enOpen = 0; enDrag = null; const e = $('#cyp-en'); e.classList.remove('on'); e.setAttribute('inert', '');
+  if (was && !fromPop && history.state && history.state.cyp === 2) { try { history.back(); } catch (_) {} }
+}
+addEventListener('popstate', () => { const st = history.state; if (enOpen && !(st && st.cyp === 2)) cyEnClose(true); if (cypOn && !(st && st.cyp)) cypClose(true); });
+function cypRenderEnter() {
+  const first = new Date(cyEnYr, cyEnMo, 1);
+  const ttl = first.toLocaleDateString(undefined, { month: 'long', year: cyEnYr === new Date().getFullYear() ? undefined : 'numeric' });
+  const wds = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((w, i) => `<span${i === 0 ? ' class="su"' : ''}>${w}</span>`).join('');
+  $('#cyp-en').innerHTML = `<h2 class="en-t">Enter period</h2><div class="cyp-card en-card"><div class="cm-hd"><button type="button" data-a="cyEnMo" data-d="-1" aria-label="Previous month">‹</button><b>${ttl}</b><button type="button" data-a="cyEnMo" data-d="1" aria-label="Next month">›</button></div><div class="en-wd">${wds}</div><div class="en-grid" id="en-grid"></div></div><div class="en-act"><button type="button" data-a="cyEnCancel">Cancel</button><i></i><button type="button" id="en-save" data-a="cyEnSave">Save</button></div>`;
+  cypPaintEnter();
+}
+function cypPaintEnter() {
+  const td = localDay(), g = $('#en-grid'); if (!g) return;
+  g.innerHTML = cyGrid(cyEnYr, cyEnMo).map(x => {
+    const fut = !x.pad && x.ds > td, dis = x.pad || fut, sel = !x.pad && cyEnSel.has(x.ds), first = sel && !cyEnSel.has(dAdd(x.ds, -1));
+    return `<button type="button" class="en-d${x.pad ? ' pad' : ''}${fut ? ' fut' : ''}${sel ? (first ? ' s1' : ' s2') : ''}${x.ds === td ? ' td' : ''}" data-d="${x.ds}"${dis ? ' disabled' : ''} aria-pressed="${sel}"><span class="n">${x.n}</span></button>`;
+  }).join('');
+  const dirty = [...cyEnSel].sort().join() !== cyEnInit, sv = $('#en-save');
+  if (sv) { sv.classList.toggle('dis', !dirty); sv.disabled = !dirty; }
+}
+function cyEnApply(ds, mode) { if (mode === 'add') cyEnSel.add(ds); else cyEnSel.delete(ds); vib(6); cypPaintEnter(); }
+function cyEnSave() {
+  cyEnsureDays();
+  const snap = JSON.stringify(S.cyc), days = S.cyc.days;
+  Object.keys(days).forEach(k => { if (days[k] && days[k].p && !cyEnSel.has(k)) { delete days[k].p; delete days[k].fl; if (!Object.keys(days[k]).length) delete days[k]; } });
+  cyEnSel.forEach(k => { const r = days[k] || {}; r.p = 1; days[k] = r; });
+  S.cyc.on = 1; cySyncStarts();
+  save(); render(); cyEnClose(); cypRenderMain();
+  showToast('Period saved 💗', () => { S.cyc = JSON.parse(snap); save(); render(); cyRefresh(); });
+}
+document.addEventListener('pointerdown', e => {
+  const d = e.target.closest && e.target.closest('#cyp-en .en-d:not([disabled])'); if (!d) return;
+  const ds = d.dataset.d; enDrag = { mode: cyEnSel.has(ds) ? 'del' : 'add', last: ds };
+  try { $('#en-grid').setPointerCapture(e.pointerId); } catch (_) {}
+  cyEnApply(ds, enDrag.mode);
+});
+document.addEventListener('pointermove', e => {
+  if (!enDrag) return;
+  const el = document.elementFromPoint(e.clientX, e.clientY), d = el && el.closest && el.closest('#cyp-en .en-d:not([disabled])');
+  if (d && d.dataset.d !== enDrag.last) { enDrag.last = d.dataset.d; cyEnApply(d.dataset.d, enDrag.mode); }
+});
+['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => { enDrag = null; }));
+document.addEventListener('click', e => {
+  const d = e.target.closest && e.target.closest('#cyp-en .en-d:not([disabled])');
+  if (d && e.detail === 0) cyEnApply(d.dataset.d, cyEnSel.has(d.dataset.d) ? 'del' : 'add');
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && cypOn) { if (enOpen) cyEnClose(); else cypClose(); } });
+
+function renderCycleSheetHtml() {
+  cyEnsureDays();
+  const td = localDay();
+  if (!cySelDate) cySelDate = td;
+  const ci = cyInfo(td);
+  const c = S.cyc;
+
+  // Build predicted sets for next 3 cycles
+  const predPer = new Set(), fertSet = new Set(), ovuSet = new Set();
+  if (ci) {
+    for (let k = 0; k < 3; k++) {
+      const pStart = dAdd(ci.nextStart, k * ci.len);
+      for (let j = 0; j < ci.perLen; j++) predPer.add(dAdd(pStart, j));
+      const fBase = k === 0 ? ci.eps[ci.eps.length - 1].start : dAdd(ci.eps[ci.eps.length - 1].start, k * ci.len);
+      for (let j = ci.ovDay - 6; j <= ci.ovDay; j++) fertSet.add(dAdd(fBase, j));
+      ovuSet.add(dAdd(fBase, ci.ovDay - 1));
+    }
+  }
+
+  // Month calendar grid
+  const nowD = new Date();
+  const isCurMo = cyViewYr === nowD.getFullYear() && cyViewMo === nowD.getMonth();
+  const first = new Date(cyViewYr, cyViewMo, 1);
+  const startOffset = (first.getDay() + 6) % 7;
+  const daysInMo = new Date(cyViewYr, cyViewMo + 1, 0).getDate();
+  const moTitle = first.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  const pad = n => String(n).padStart(2, '0');
+  let cells = '<div class="cy-d pad"></div>'.repeat(startOffset);
+  for (let d = 1; d <= daysInMo; d++) {
+    const ds = `${cyViewYr}-${pad(cyViewMo + 1)}-${pad(d)}`;
+    const rec = c.days[ds] || {};
+    const isPer = !!rec.p;
+    const isPred = !isPer && predPer.has(ds);
+    const isOvu = !isPer && !isPred && ovuSet.has(ds);
+    const isFert = !isPer && !isPred && !isOvu && fertSet.has(ds);
+    const hasSym = !!(rec.fl || (rec.sy && rec.sy.length));
+    const cls = ['cy-d', isPer ? 'per' : isPred ? 'pred' : isOvu ? 'ovu' : isFert ? 'fert' : '', ds === td ? 'td' : '', ds === cySelDate ? 'sel' : '', hasSym ? 'sym' : ''].filter(Boolean).join(' ');
+    cells += `<button type="button" class="${cls}" data-a="cySel" data-d="${ds}">${d}</button>`;
+  }
+
+  // Selected day editor
+  const selRec = c.days[cySelDate] || {};
+  const selLbl = cySelDate === td ? 'Today' : new Date(cySelDate + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+  const isFuture = cySelDate > td;
+  const hasAny = !!(selRec.p || selRec.fl || (selRec.sy && selRec.sy.length));
+
+  // Recent cycle history with 1-tap delete (✕)
+  const eps = ci ? [...ci.eps].reverse().slice(0, 6) : [];
+  const histHtml = eps.length ? `<div class="swp-l" style="margin-top:6px">Cycle history</div><div class="cy-hist">${eps.map((ep, idx) => {
+    const prevEp = eps[idx + 1];
+    const cLen = prevEp ? dDiff(prevEp.start, ep.start) : null;
+    const pLen = dDiff(ep.start, ep.end) + 1;
+    const lbl = new Date(ep.start + 'T12:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    return `<div class="cy-hrow"><span><b>${lbl}</b> · ${pLen}d period</span><span style="display:flex;align-items:center;gap:6px"><small style="color:var(--mu);font-weight:700">${cLen ? cLen + 'd cycle' : 'Latest'}</small><button type="button" class="x" data-a="cyDelEp" data-s="${ep.start}" data-e="${ep.end}" aria-label="Delete this period" style="padding:2px 6px;font-size:13px">✕</button></span></div>`;
+  }).join('')}</div>` : '';
+
+  const tdLogged = !!(c.days[td] && c.days[td].p);
+
+  return `<div class="cy-hero">
+      ${ci ? `<div class="cy-top"><b>Day ${ci.day} · ${ci.ph[0]}</b><span>${ci.onPeriod ? '💗 Workout optional' : (ci.late ? 'Period due' : 'Next in ' + ci.next + 'd')}</span></div>
+        <p class="nt-note" style="margin:4px 0 8px">${ci.ph[1]}</p>
+        <div class="nt-g" style="grid-template-columns:repeat(3,1fr);margin-bottom:8px">
+          <div class="nt"><small>Avg cycle</small><b>${ci.len} d</b><em>${ci.regLbl}</em></div>
+          <div class="nt"><small>Period</small><b>${ci.perLen} d</b><em>avg length</em></div>
+          <div class="nt"><small>Ovulation</small><b>Day ${ci.ovDay}</b><em>est.</em></div>
+        </div>`
+      : `<div style="text-align:center"><b style="font-family:'Fredoka',sans-serif;font-size:17px">Cycle Tracker</b><p class="nt-note" style="margin:4px 0 10px">Log period days below. Predictions adapt over time, and workouts automatically become optional on period days.</p></div>`}
+      <button type="button" class="add ${tdLogged ? 'alt' : ''}" data-a="cyTogPer" data-d="${td}" style="width:100%;margin:0;padding:10px 14px;font-size:13.5px">${tdLogged ? '✕ Undo today’s period log' : '＋ Period started today'}</button>
+    </div>
+    <div class="cy-cal-hd">
+      <button type="button" data-a="cyMo" data-d="-1" aria-label="Previous month">‹</button>
+      <div style="display:flex;align-items:center;gap:6px"><b>${moTitle}</b>${isCurMo ? '' : '<button type="button" class="note-pill" data-a="cyToday" style="height:24px;padding:0 8px;font-size:11px">Today</button>'}</div>
+      <button type="button" data-a="cyMo" data-d="1" aria-label="Next month">›</button>
+    </div>
+    <div class="cy-wds">${WK.map(w => `<span>${w[0]}</span>`).join('')}</div>
+    <div class="cy-grid">${cells}</div>
+    <div class="cy-leg">
+      <span><i style="background:var(--ac)"></i>Period</span>
+      <span><i style="border:1.5px dashed var(--ac);background:rgba(255,92,147,.12)"></i>Predicted</span>
+      <span><i style="background:rgba(176,124,255,.32)"></i>Fertile / Ovulation</span>
+    </div>
+    <div class="cy-daybox">
+      <div class="cy-dayhd">
+        <b>📅 ${selLbl}</b>
+        ${isFuture ? '<span style="font-size:11.5px;color:var(--mu);font-weight:700">Future date</span>' : `<div style="display:flex;gap:5px;align-items:center">${hasAny ? `<button type="button" class="note-pill" data-a="cyClearDay" data-d="${cySelDate}">Clear</button>` : ''}<button type="button" class="note-pill ${selRec.p ? 'has' : ''}" data-a="cyTogPer" data-d="${cySelDate}">${selRec.p ? '✓ Period day' : '＋ Period day'}</button></div>`}
+      </div>
+      ${isFuture ? '' : `
+      <div class="swp-l" style="margin:4px 0 6px">Flow</div>
+      <div class="chips" style="margin-bottom:8px">${CY_FLOWS.map(([v, lb]) => `<button type="button" class="chip ${selRec.fl === v ? 'sel' : ''}" data-a="cyFlow" data-d="${cySelDate}" data-v="${v}">${lb}</button>`).join('')}</div>
+      <div class="swp-l" style="margin:4px 0 6px">Symptoms</div>
+      <div class="chips" style="margin-bottom:0">${CY_SYMS.map(sy => `<button type="button" class="chip ${(selRec.sy || []).includes(sy) ? 'sel' : ''}" data-a="cySym" data-d="${cySelDate}" data-v="${sy}">${sy}</button>`).join('')}</div>`}
+    </div>
+    ${histHtml}
+    <p class="nt-note" style="margin:8px 0 0;font-size:11px;text-align:center">Stored privately on this device. Estimates only, not medical advice.</p>`;
+}
 SH.rt = {
   t: 'New routine',
   customHtml: () => {
@@ -4347,14 +5034,16 @@ function renderSkin() {
 
   const rows = r => {
     const on = done.includes(r.id), dl = rtDayLbl(r.d);
+    const sub = [r.note, dl].filter(Boolean).join(' · ');
     return `<div class="row"><span class="rt-ic">${esc(r.ic || '🧴')}</span>
-      <div class="nm" data-a="skEdit" data-id="${r.id}" style="cursor:pointer"><span class="${on ? 'fin' : ''}" style="font-weight:700">${esc(r.n)}</span>${dl ? `<small>${esc(dl)}</small>` : ''}</div>
+      <div class="nm" data-a="skEdit" data-id="${r.id}" style="cursor:pointer"><span class="${on ? 'fin' : ''}" style="font-weight:700">${esc(r.n)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>
       <button class="chk ${on ? 'on' : ''}" data-a="skChk" data-id="${r.id}" aria-label="Mark done">${on ? '✓' : ''}</button>
       <button class="x" data-a="skDelRow" data-id="${r.id}" aria-label="Remove skincare step" style="margin-left:0">✕</button></div>`;
   };
   const card = (t, title) => {
-    const l = L.filter(r => r.t === t);
-    return `<h3><span>${title}</span><span>${l.filter(r => done.includes(r.id)).length} / ${l.length}</span></h3>` + (l.length ? l.map(rows).join('') : '<p class="hint">Nothing scheduled today.</p>');
+    const l = L.filter(r => r.t === t), doneCnt = l.filter(r => done.includes(r.id)).length;
+    const allBtn = l.length && doneCnt < l.length ? `<button type="button" class="sk-done-all" data-a="skAllDone" data-v="${t}">✓ All</button>` : '';
+    return `<h3><span>${title}</span><span style="display:flex;align-items:center;gap:6px">${allBtn}<span>${doneCnt} / ${l.length}</span></span></h3>` + (l.length ? l.map(rows).join('') : '<p class="hint">Nothing scheduled today.</p>');
   };
   const amEl = $('#skam'), pmEl = $('#skpm'), dailyWrap = $('#sk-daily');
   amEl.innerHTML = card('am', '☀️ Morning Glow');
@@ -4364,9 +5053,10 @@ function renderSkin() {
   /* Weekly Skincare Treatments Card */
   const wkRows = wkL.map(r => {
     const on = wkDone.includes(r.id), dl = rtDayLbl(r.d);
-    const pref = dl ? 'Preferred: ' + dl : 'Any day this week';
+    const isDue = r.d.length < 7 && r.d.includes(sel);
+    const pref = [r.note, dl ? 'Preferred: ' + dl : 'Any day this week'].filter(Boolean).join(' · ');
     return `<div class="row"><span class="rt-ic">${esc(r.ic || '🎭')}</span>
-      <div class="nm" data-a="skEdit" data-id="${r.id}" style="cursor:pointer"><span class="${on ? 'fin' : ''}" style="font-weight:700">${esc(r.n)}</span><small>${esc(pref)}</small></div>
+      <div class="nm" data-a="skEdit" data-id="${r.id}" style="cursor:pointer"><span class="${on ? 'fin' : ''}" style="font-weight:700">${esc(r.n)}${isDue && !on ? `<span class="today-tag">${isToday ? 'Today' : WK[sel]}</span>` : ''}</span><small>${esc(pref)}</small></div>
       <button class="chk ${on ? 'on' : ''}" data-a="skWkChk" data-id="${r.id}" aria-label="Mark weekly step done">${on ? '✓' : ''}</button>
       <button class="x" data-a="skDelRow" data-id="${r.id}" aria-label="Remove skincare step" style="margin-left:0">✕</button></div>`;
   }).join('');
@@ -4382,6 +5072,7 @@ SH.sk = {
     const customIc = r && r.ic && !SK_EMO.includes(r.ic) ? r.ic : '';
     const isWk = skWhen === 'wk';
     return `<label>Step name<input id="sk_n" placeholder="${isWk ? 'e.g. Clay face mask or Exfoliation' : 'e.g. Vitamin C serum'}" maxlength="40" value="${r ? esc(r.n) : ''}"></label>
+      <label>Product / note (optional)<input id="sk_note" placeholder="e.g. Cetaphil, 5% niacinamide, wait 2 min" maxlength="60" value="${r && r.note ? esc(r.note) : ''}"></label>
       <div class="swp-l">When</div>
       <div class="chips" id="sk_when">
         <button type="button" class="chip ${skWhen === 'am' ? 'sel' : ''}" data-a="skWhen" data-v="am">☀️ Morning</button>
@@ -4399,10 +5090,10 @@ SH.sk = {
       ${r ? '<div style="display:flex;gap:8px;margin-bottom:10px"><button type="button" class="chip" style="flex:1;padding:9px" data-a="skMove" data-d="-1">↑ Move up</button><button type="button" class="chip" style="flex:1;padding:9px" data-a="skMove" data-d="1">↓ Move down</button></div><button type="button" class="chip" style="width:100%;padding:10px;margin-bottom:12px;color:#e0457b" data-a="skDel">🗑 Delete step</button>' : ''}`;
   },
   ok: () => {
-    const n = $('#sk_n').value.trim(), cemo = firstEmoji($('#sk_cemo').value);
+    const n = $('#sk_n').value.trim(), note = ($('#sk_note') ? $('#sk_note').value.trim() : ''), cemo = firstEmoji($('#sk_cemo').value);
     if (!n) { showToast('Give this step a name'); return false; }
     if (!skDays.length) { showToast('Pick at least one day'); return false; }
-    const obj = { n: n.slice(0, 40), ic: cemo || skEmo, t: skWhen, d: [...skDays].sort((a, b) => a - b) };
+    const obj = { n: n.slice(0, 40), note: note.slice(0, 60), ic: cemo || skEmo, t: skWhen, d: [...skDays].sort((a, b) => a - b) };
     const r = activeSk != null ? S.skin.find(x => String(x.id) === String(activeSk)) : null;
     if (r) Object.assign(r, obj); else S.skin.push({ id: Date.now(), ...obj });
     showToast(r ? 'Step updated 🌸' : 'Step added ✨');
@@ -4494,6 +5185,42 @@ document.addEventListener('click', e => {
     if (fn) fn();
     return;
   }
+  if (a === 'gentleToggle') {
+    const day = b.dataset.d != null ? +b.dataset.d : wd();
+    const k = gKey(day);
+    S.gentle = S.gentle || {};
+    if (S.gentle[k]) delete S.gentle[k]; else S.gentle[k] = 1;
+    save(); render(); petRenderDock();
+    if (isOpen && cfg === SH.glow) openSheet('glow');
+    if (isOpen && cfg === SH.pet) openSheet('pet');
+    if (S.gentle[k]) {
+      petSay('Gentle Day on ☁️ Rest is productive too — your streak is safe 🤍', -1, 'happy');
+      showToast('Gentle Day on ☁️');
+    } else {
+      showToast('Back to regular plan 💪');
+    }
+    return;
+  }
+  if (a === 'setMood') {
+    const day = b.dataset.d != null ? +b.dataset.d : wd();
+    const k = mKey(day);
+    S.moods = S.moods || {};
+    const prev = S.moods[k] || {};
+    S.moods[k] = { m: i, note: prev.note || '' };
+    save(); renderExtras();
+    if (isOpen && cfg === SH.glow) openSheet('glow');
+    if (isOpen && cfg === SH.pet) openSheet('pet');
+    const replies = [
+      'Love seeing you happy today! 💖',
+      'Calm & grounded energy suits you 🌿',
+      'Sounds like a tired day — take it easy, okay? ☁️',
+      'Deep breath… one small thing at a time 🤍',
+      'Sending you the biggest Kitty hug right now 🥺💖'
+    ];
+    petSay(replies[i] || 'Thanks for checking in 💖', -1, i <= 1 ? 'happy' : '');
+    beep();
+    return;
+  }
   if (a === 'glow') return openSheet('glow');
   if (a === 'glowGo') { closeSheet(); go(i); return; }
   if (a === 'progGuide') return openSheet('prog');
@@ -4542,6 +5269,7 @@ document.addEventListener('click', e => {
   if (a === 'petPat') {
     S.pet.happy = clamp((S.pet.happy || 70) + 5, 0, 100);
     S.pet.xp = (S.pet.xp || 0) + 1;
+    S.pet.lastAct = Date.now(); S.pet.lastDay = localDay();
     save(); petUpdateSheet(); petRenderDock(); beep();
     const big = $('#pet_big'), svg = $('#pet_big_svg'), say = $('#pet_say');
     if (big) { big.classList.remove('joy'); void big.offsetWidth; big.classList.add('joy'); const r = big.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); }
@@ -4558,6 +5286,7 @@ document.addEventListener('click', e => {
     S.pet.treats -= 1;
     S.pet.happy = clamp((S.pet.happy || 70) + 14, 0, 100);
     S.pet.xp = (S.pet.xp || 0) + 3;
+    S.pet.lastAct = Date.now(); S.pet.lastDay = localDay();
     save(); petUpdateSheet(); petRenderDock(); beep();
     const big = $('#pet_big'), svg = $('#pet_big_svg'), say = $('#pet_say');
     if (big) { big.classList.remove('joy'); void big.offsetWidth; big.classList.add('joy'); const r = big.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); }
@@ -4609,8 +5338,8 @@ document.addEventListener('click', e => {
     return;
   }
   if (a === 'fcopy') {
-    const sl = +b.dataset.s, yDay = (S.mp + 6) % 7;
-    const srcItems = ((S.log && S.log[yDay]) || []).filter(e => e.s === sl);
+    const sl = +b.dataset.s;
+    const srcItems = yesterdayLog(S.mp).filter(e => e.s === sl);
     if (!srcItems.length) return;
     S.log = S.log || {};
     const L = S.log[S.mp] = S.log[S.mp] || [];
@@ -4663,9 +5392,102 @@ document.addEventListener('click', e => {
   if (a === 'msdel') { S.sm.splice(+b.dataset.i, 1); save(); fdSearch(); return; }
   if (a === 'snd') { S.mute = S.mute ? 0 : 1; save(); if ($('#cfg_snd_lbl')) $('#cfg_snd_lbl').textContent = S.mute ? 'Off' : 'On'; showToast(S.mute ? 'Sounds muted 🔕' : 'Sounds & haptics on 🔔'); if (!S.mute) { beep(); } return; }
   if (a === 'gm') { S.gm = b.dataset.v; save(); $('#gm_ch').innerHTML = gmChips(); $('#gm_n').innerHTML = gmNote(); render(); return; }
-  if (a === 'cyOn') { S.cyc = S.cyc || { on: 0, starts: [] }; S.cyc.on = 1; save(); renderExtras(); return; }
-  if (a === 'cyOff') { askConfirm('Turn off cycle tracking? Your logged dates are kept.', () => { S.cyc.on = 0; save(); renderExtras(); }); return; }
-  if (a === 'cyLog') return openSheet('cyc');
+  if (a === 'cypClose') return cypClose();
+  if (a === 'cypToday') { const n = new Date(); cyViewYr = n.getFullYear(); cyViewMo = n.getMonth(); cySelDate = ''; return cypRenderMain(); }
+  if (a === 'cyEnter') return cyEnOpen();
+  if (a === 'cyEnCancel') return cyEnClose();
+  if (a === 'cyEnSave') return cyEnSave();
+  if (a === 'cyEnMo') { const dt = new Date(cyEnYr, cyEnMo + (+b.dataset.d), 1); cyEnYr = dt.getFullYear(); cyEnMo = dt.getMonth(); return cypRenderEnter(); }
+  if (a === 'cyOpen') return cypOpen();
+  if (a === 'cyToday') {
+    const n = new Date();
+    cyViewYr = n.getFullYear(); cyViewMo = n.getMonth(); cySelDate = localDay();
+    cyRefresh();
+    return;
+  }
+  if (a === 'cyMo') {
+    const dt = new Date(cyViewYr, cyViewMo + (+b.dataset.d), 1);
+    cyViewYr = dt.getFullYear(); cyViewMo = dt.getMonth();
+    cyRefresh();
+    return;
+  }
+  if (a === 'cySel') {
+    cySelDate = (cypOn && cySelDate === b.dataset.d) ? '' : b.dataset.d;
+    cyRefresh();
+    if (cypOn && cySelDate) { const dc = $('.cyp-daycard'); if (dc) dc.scrollIntoView({ block: 'nearest', behavior: RM && RM.matches ? 'auto' : 'smooth' }); }
+    return;
+  }
+  if (a === 'cyTogPer') {
+    cyEnsureDays();
+    const snap = JSON.stringify(S.cyc);
+    const ds = b.dataset.d, rec = S.cyc.days[ds] || {}, wasOn = !!rec.p;
+    if (wasOn) {
+      delete rec.p; delete rec.fl;
+      if (!Object.keys(rec).length) delete S.cyc.days[ds]; else S.cyc.days[ds] = rec;
+    } else {
+      rec.p = 1; S.cyc.days[ds] = rec; S.cyc.on = 1;
+    }
+    cySyncStarts();
+    save(); render();
+    cyRefresh();
+    showToast(wasOn ? 'Removed period day' : 'Logged period day', () => {
+      S.cyc = JSON.parse(snap); save(); render();
+      cyRefresh();
+    });
+    return;
+  }
+  if (a === 'cyClearDay') {
+    cyEnsureDays();
+    const snap = JSON.stringify(S.cyc), ds = b.dataset.d;
+    delete S.cyc.days[ds];
+    cySyncStarts();
+    save(); render();
+    cyRefresh();
+    showToast('Cleared day', () => {
+      S.cyc = JSON.parse(snap); save(); render();
+      cyRefresh();
+    });
+    return;
+  }
+  if (a === 'cyDelEp') {
+    cyEnsureDays();
+    const snap = JSON.stringify(S.cyc), st = b.dataset.s, en = b.dataset.e;
+    Object.keys(S.cyc.days).forEach(k => {
+      if (k >= st && k <= en && S.cyc.days[k]) {
+        delete S.cyc.days[k].p; delete S.cyc.days[k].fl;
+        if (!Object.keys(S.cyc.days[k]).length) delete S.cyc.days[k];
+      }
+    });
+    cySyncStarts();
+    save(); render();
+    cyRefresh();
+    showToast('Removed period entry', () => {
+      S.cyc = JSON.parse(snap); save(); render();
+      cyRefresh();
+    });
+    return;
+  }
+  if (a === 'cyFlow') {
+    cyEnsureDays();
+    const ds = b.dataset.d, v = +b.dataset.v, rec = S.cyc.days[ds] || {};
+    if (rec.fl === v) delete rec.fl; else { rec.fl = v; rec.p = 1; S.cyc.on = 1; }
+    if (!Object.keys(rec).length) delete S.cyc.days[ds]; else S.cyc.days[ds] = rec;
+    cySyncStarts();
+    save(); render();
+    cyRefresh();
+    return;
+  }
+  if (a === 'cySym') {
+    cyEnsureDays();
+    const ds = b.dataset.d, sy = b.dataset.v, rec = S.cyc.days[ds] || {};
+    const arr = rec.sy || [], ix = arr.indexOf(sy);
+    if (ix >= 0) arr.splice(ix, 1); else arr.push(sy);
+    if (arr.length) rec.sy = arr; else delete rec.sy;
+    if (!Object.keys(rec).length) delete S.cyc.days[ds]; else S.cyc.days[ds] = rec;
+    save();
+    cyRefresh();
+    return;
+  }
 
   if (a === 'bmc') { BMC = b.dataset.k; $('#bm_ch').innerHTML = bmChips(); bmGo(); return; }
   if (a === 'cl') { const c = b.closest('.card'); S.cl = S.cl || {}; S.cl[c.dataset.k] = isCardShut(c) ? 0 : 1; save(); applyCl(); return; }
@@ -4676,23 +5498,53 @@ document.addEventListener('click', e => {
   if (a === 'bm') return openSheet('meas');
   if (a === 'vid') { const ex = getPlan(S.pd).e[+b.dataset.k]; return ex ? openVid(ex[0], ex[5]) : null; }
   if (a === 'vidx') return closeVid();
-  if (a === 'exAdd') { activeExIdx = -1; SH.ex.t = 'Add Exercise 💪'; return openSheet('ex'); }
-  if (a === 'exEdit') { activeExIdx = +b.dataset.k; SH.ex.t = 'Edit Exercise 💪'; return openSheet('ex'); }
+  if (a === 'exAdd') { activeExIdx = -1; exSyncOn = S.pd < 3; SH.ex.t = 'Add Exercise 💪'; return openSheet('ex'); }
+  if (a === 'exEdit') { activeExIdx = +b.dataset.k; exSyncOn = S.pd < 3; SH.ex.t = 'Edit Exercise 💪'; return openSheet('ex'); }
+  if (a === 'exSyncTog') {
+    exSyncOn = !exSyncOn;
+    b.classList.toggle('sel', exSyncOn);
+    const lb = b.querySelector('b'); if (lb) lb.textContent = exSyncOn ? 'On' : 'Off';
+    return;
+  }
+  if (a === 'exMove') {
+    const dir = +b.dataset.d, D = ensurePlan(S.pd), target = activeExIdx + dir;
+    if (target < 0 || target >= D.e.length) { showToast(dir < 0 ? 'Already at the top ✨' : 'Already at the bottom ✨'); return; }
+    const swapDay = (dayIdx, plan) => {
+      if (target < 0 || target >= plan.e.length || activeExIdx >= plan.e.length) return;
+      const tmp = plan.e[activeExIdx]; plan.e[activeExIdx] = plan.e[target]; plan.e[target] = tmp;
+      const k1 = dayIdx + '-' + activeExIdx, k2 = dayIdx + '-' + target;
+      const d1 = S.done[k1], d2 = S.done[k2], n1 = S.notes[k1], n2 = S.notes[k2];
+      if (d2 != null) S.done[k1] = d2; else delete S.done[k1];
+      if (d1 != null) S.done[k2] = d1; else delete S.done[k2];
+      if (n2 != null) S.notes[k1] = n2; else delete S.notes[k1];
+      if (n1 != null) S.notes[k2] = n1; else delete S.notes[k2];
+    };
+    swapDay(S.pd, D);
+    const pair = exSyncOn ? EX_PAIR[S.pd] : null;
+    if (pair != null) swapDay(pair, ensurePlan(pair));
+    activeExIdx = target;
+    save(); render(); showToast(dir < 0 ? 'Moved up ↑' : 'Moved down ↓');
+    return;
+  }
   if (a === 'exDel') {
-    askConfirm('Delete this exercise from ' + WK[S.pd] + '?', () => {
-      const D = ensurePlan(S.pd);
-      D.e.splice(activeExIdx, 1);
-      // Re-index S.done & S.notes for this day after deletion
-      const newDone = {}, newNotes = {};
-      D.e.forEach((_, idx) => {
-        const oldIdx = idx >= activeExIdx ? idx + 1 : idx;
-        if (S.done[S.pd + '-' + oldIdx]) newDone[idx] = S.done[S.pd + '-' + oldIdx];
-        if (S.notes[S.pd + '-' + oldIdx]) newNotes[idx] = S.notes[S.pd + '-' + oldIdx];
-      });
-      Object.keys(S.done).forEach(k => { if (k.startsWith(S.pd + '-')) delete S.done[k]; });
-      Object.keys(S.notes).forEach(k => { if (k.startsWith(S.pd + '-')) delete S.notes[k]; });
-      Object.keys(newDone).forEach(idx => S.done[S.pd + '-' + idx] = newDone[idx]);
-      Object.keys(newNotes).forEach(idx => S.notes[S.pd + '-' + idx] = newNotes[idx]);
+    const pair = exSyncOn ? EX_PAIR[S.pd] : null;
+    askConfirm('Delete this exercise from ' + WK[S.pd] + (pair != null ? ' & ' + WK[pair] : '') + '?', () => {
+      const delDay = (dayIdx, plan) => {
+        if (activeExIdx < 0 || activeExIdx >= plan.e.length) return;
+        plan.e.splice(activeExIdx, 1);
+        const newDone = {}, newNotes = {};
+        plan.e.forEach((_, idx) => {
+          const oldIdx = idx >= activeExIdx ? idx + 1 : idx;
+          if (S.done[dayIdx + '-' + oldIdx]) newDone[idx] = S.done[dayIdx + '-' + oldIdx];
+          if (S.notes[dayIdx + '-' + oldIdx]) newNotes[idx] = S.notes[dayIdx + '-' + oldIdx];
+        });
+        Object.keys(S.done).forEach(k => { if (k.startsWith(dayIdx + '-')) delete S.done[k]; });
+        Object.keys(S.notes).forEach(k => { if (k.startsWith(dayIdx + '-')) delete S.notes[k]; });
+        Object.keys(newDone).forEach(idx => S.done[dayIdx + '-' + idx] = newDone[idx]);
+        Object.keys(newNotes).forEach(idx => S.notes[dayIdx + '-' + idx] = newNotes[idx]);
+      };
+      delDay(S.pd, ensurePlan(S.pd));
+      if (pair != null) delDay(pair, ensurePlan(pair));
       save(); render(); closeSheet(); showToast('Exercise removed 🗑️');
     });
     return;
@@ -4712,6 +5564,20 @@ document.addEventListener('click', e => {
     if (!r) return;
     activeSk = r.id; skEmo = r.ic || '🧴'; skWhen = r.t; skDays = [...r.d]; SH.sk.t = 'Edit skincare step 🌸';
     return openSheet('sk');
+  }
+  if (a === 'skAllDone') {
+    const tGrp = b.dataset.v, k = skKey(S.sp), L = S.skdone[k] = S.skdone[k] || [];
+    const items = skFor(S.sp).filter(r => r.t === tGrp);
+    let added = 0;
+    items.forEach(r => { if (!L.includes(r.id)) { L.push(r.id); added++; } });
+    if (added) {
+      const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2);
+      const skAllDone = skFor(S.sp).every(x => L.includes(x.id));
+      petReact('sk', skAllDone);
+      showToast(tGrp === 'am' ? 'Morning skincare done ✨' : 'Night skincare done 🌙');
+    }
+    save(); renderSkin(); updateGlowRing();
+    return;
   }
   if (a === 'skChk') {
     const id = +b.dataset.id, k = skKey(S.sp), L = S.skdone[k] = S.skdone[k] || [], ix = L.indexOf(id);
@@ -4787,6 +5653,7 @@ document.addEventListener('click', e => {
     });
     return;
   }
+  if (a === 'rtHideStart') { S.rtNoStart = 1; save(); renderRoutine(); return; }
   if (a === 'rtStarter') {
     const st = RT_STARTERS[i];
     if (!st) return;
@@ -5021,6 +5888,15 @@ addEventListener('resize', () => {
 });
 
 document.addEventListener('input', e => {
+  if (e.target && e.target.id === 'md_note') {
+    const day = e.target.dataset.d != null ? +e.target.dataset.d : wd();
+    const k = mKey(day);
+    S.moods = S.moods || {};
+    if (!S.moods[k]) S.moods[k] = { m: 1, note: '' };
+    S.moods[k].note = e.target.value.slice(0, 80);
+    save();
+    return;
+  }
   if (e.target && e.target.id === 'rt_cemo' && e.target.value.trim()) {
     document.querySelectorAll('#rt_emo .chip').forEach(x => x.classList.remove('sel'));
   }
@@ -5086,6 +5962,7 @@ if (cur === 0) {
   });
 })();
 /* Start living Hello Kitty pet */
+if (petDailyTick()) save();
 petRenderDock();
 setTimeout(() => { if (!document.hidden) { const n = petNudge(); petSay(n.msg, n.tab, false); } }, 2200);
 setInterval(() => {
@@ -5159,15 +6036,17 @@ setTimeout(() => {
   if (now - (S.lastBackup || S.created) > 30 * day && now - (S.bkNag || 0) > 7 * day) { S.bkNag = now; save(); showToast('💾 Time for a backup! Settings ⚙️ → Export'); }
 }, 4000);
 
-/* Draggable Hello Kitty Pet (never blocks a button!) */
-let petDragged = false;
+/* Draggable Hello Kitty Pet (never blocks a button or the rest timer!) */
+let petDragged = false, petSyncPos = () => {};
 (function () {
   const dock = $('#pet-dock'), btn = $('#pet-btn');
   if (!dock || !btn) return;
   function applyPetPos(pos) {
     if (!pos || typeof pos.x !== 'number' || typeof pos.y !== 'number') return;
     const vw = window.innerWidth, vh = window.innerHeight;
-    const cx = clamp(pos.x, 8, vw - 72), cy = clamp(pos.y, 70, vh - 160);
+    const tbarOn = $('#tbar') && $('#tbar').classList.contains('on');
+    const maxY = tbarOn ? Math.max(70, vh - 236) : Math.max(70, vh - 160);
+    const cx = clamp(pos.x, 8, vw - 72), cy = clamp(pos.y, 70, maxY);
     const onLeft = cx < vw / 2 - 32;
     dock.classList.toggle('left', onLeft);
     dock.style.bottom = 'auto';
@@ -5175,8 +6054,9 @@ let petDragged = false;
     if (onLeft) { dock.style.left = cx + 'px'; dock.style.right = 'auto'; }
     else { dock.style.right = Math.max(8, vw - cx - 64) + 'px'; dock.style.left = 'auto'; }
   }
-  if (S.pet && S.pet.pos) applyPetPos(S.pet.pos);
-  addEventListener('resize', () => { if (S.pet && S.pet.pos) applyPetPos(S.pet.pos); });
+  petSyncPos = () => { if (S.pet && S.pet.pos) applyPetPos(S.pet.pos); };
+  petSyncPos();
+  addEventListener('resize', petSyncPos);
   let pd = null;
   btn.addEventListener('pointerdown', e => {
     const r = btn.getBoundingClientRect();
