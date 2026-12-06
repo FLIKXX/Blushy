@@ -1,10 +1,15 @@
 /* Blushy service worker: offline app shell + font caching. Bump VERSION when you change index.html. */
-const VERSION = 'blushy-v20';
-const SHELL = ['./', './index.html', './manifest.webmanifest?v=2', './icons/icon-192.png?v=2', './icons/icon-512.png?v=2', './icons/icon-maskable-512.png?v=2', './icons/apple-touch-icon.png?v=2'];
+const VERSION = 'blushy-v27';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png?v=4', './icons/icon-512.png?v=4', './icons/icon-maskable-512.png?v=4', './icons/apple-touch-icon.png?v=4'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => Promise.allSettled(SHELL.map(u => c.add(u)))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => Promise.allSettled(SHELL.map(u => c.add(new Request(u, { cache: 'reload' }))))));
 });
+
+self.addEventListener('message', e => {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
@@ -18,9 +23,9 @@ self.addEventListener('fetch', e => {
 
   if (url.origin === location.origin) {
     if (req.mode === 'navigate') {
-      // network first (so updates show up), fall back to the cached app when offline or slow
+      // Network-first with no-cache so deploys show up; fall back to cached shell when offline or slow
       e.respondWith(
-        Promise.race([fetch(req), new Promise((_, rej) => setTimeout(rej, 4000))])
+        Promise.race([fetch(req, { cache: 'no-cache' }), new Promise((_, rej) => setTimeout(rej, 4000))])
           .then(res => {
             if (res && res.ok) {
               const copy1 = res.clone(), copy2 = res.clone();
@@ -29,6 +34,19 @@ self.addEventListener('fetch', e => {
             return res;
           })
           .catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
+      );
+      return;
+    }
+    if (url.pathname.endsWith('/manifest.webmanifest') || url.pathname === '/manifest.webmanifest') {
+      // Network-first for manifest so Android Chrome WebAPK update checks always see new icon URLs
+      e.respondWith(
+        fetch(req, { cache: 'no-cache' }).then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(VERSION).then(c => c.put(req, copy));
+          }
+          return res;
+        }).catch(() => caches.match(req))
       );
       return;
     }

@@ -8,11 +8,12 @@
 <meta name="apple-mobile-web-app-title" content="Blushy">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#fff3f7">
-<link rel="manifest" href="./manifest.webmanifest?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=2">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=2">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=4">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=4">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Blushy 🎀</title>
+<script>try{var _p=JSON.parse(localStorage.getItem('fitday2')||'{}').palette;if(_p==='peach'||_p==='lavender'){document.documentElement.setAttribute('data-palette',_p);var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.content=_p==='peach'?'#fff6f0':'#f8f4ff';}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -141,6 +142,8 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
 .app {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
   height: 100%;
   height: 100dvh;
   max-width: 520px;
@@ -150,7 +153,8 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
   .app { box-shadow: 0 0 80px rgba(255, 92, 147, 0.14); }
 }
 #pager {
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
   touch-action: pan-y;
 }
@@ -168,7 +172,7 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
   height: 100%;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 0 0 calc(130px + env(safe-area-inset-bottom, 0px));
+  padding: 2px 0 calc(130px + env(safe-area-inset-bottom, 0px));
   overscroll-behavior: contain;
   contain: layout style paint;
 }
@@ -178,8 +182,12 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
 
 /* Header & Interactive Mascot */
 .top-hd {
+  flex: none;
   padding: 14px 18px 10px;
+  position: relative;
+  z-index: 2;
 }
+.thm-btn[hidden] { display: none; }
 .hd {
   display: flex;
   align-items: center;
@@ -438,11 +446,13 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b, #wtval {
 
 /* 7-Day Selector Strip */
 .days {
+  flex: none;
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 6px;
   margin: 0 16px 11px;
 }
+.days[hidden] { display: none; }
 .days button {
   position: relative;
   border: 1.5px solid var(--edge);
@@ -1564,6 +1574,98 @@ select option {
 .mascot-wrap[data-e]::after { content: attr(data-e); position: absolute; top: -8px; right: -6px; font-size: 16px; animation: mdFloat 2.4s ease-in-out infinite; pointer-events: none; }
 @keyframes mdFloat { 50% { transform: translateY(-4px) rotate(8deg); } }
 @media (prefers-reduced-motion: reduce) { .mascot-wrap[data-e]::after, .upd { animation: none !important; } }
+
+/* App Loading / Splash Screen */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background:
+    radial-gradient(circle, var(--dot) 1.1px, transparent 1.1px) 0 0 / 22px 22px,
+    radial-gradient(62% 40% at 8% 0%, var(--g1), transparent 70%),
+    radial-gradient(56% 40% at 98% 16%, var(--g2), transparent 70%),
+    radial-gradient(70% 45% at 38% 100%, var(--g3), transparent 70%),
+    var(--bg);
+  transition: opacity 0.42s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.42s cubic-bezier(0.2, 0.9, 0.3, 1);
+  will-change: opacity, transform;
+}
+#splash.out {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+.sp-badge {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 34px;
+  display: grid;
+  place-content: center;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(255, 224, 238, 0.92));
+  border: 2.5px solid #fff;
+  box-shadow: 0 20px 44px rgba(255, 92, 147, 0.28), 0 4px 14px rgba(176, 124, 255, 0.16), inset 0 2px 0 #fff;
+  animation: spFloat 1.9s ease-in-out infinite;
+}
+.sp-badge::before, .sp-badge::after {
+  content: "✨";
+  position: absolute;
+  font-size: 18px;
+  animation: spTwinkle 1.6s ease-in-out infinite;
+}
+.sp-badge::before { top: -10px; left: -12px; }
+.sp-badge::after { content: "🎀"; bottom: -8px; right: -10px; animation-delay: 0.45s; }
+.sp-title {
+  margin: 2px 0 0;
+  font: 700 30px/1.1 "Fredoka", "Nunito", sans-serif;
+  letter-spacing: -0.3px;
+  background: linear-gradient(95deg, var(--ac), var(--ok));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sp-sub {
+  margin: -6px 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mu);
+}
+.sp-bar {
+  width: 132px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--fill);
+  overflow: hidden;
+  border: 1px solid var(--edge);
+}
+.sp-bar i {
+  display: block;
+  height: 100%;
+  width: 45%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--ac2), var(--ac), var(--ok));
+  animation: spSlide 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes spFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-7px) scale(1.03); }
+}
+@keyframes spTwinkle {
+  0%, 100% { transform: scale(0.85) rotate(-6deg); opacity: 0.7; }
+  50% { transform: scale(1.18) rotate(8deg); opacity: 1; }
+}
+@keyframes spSlide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(250%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-badge, .sp-badge::before, .sp-badge::after, .sp-bar i { animation: none !important; }
+  .sp-bar i { width: 100%; }
+}
 </style>
 </head>
 <body>
@@ -1586,86 +1688,95 @@ select option {
       <stop offset="1" stop-color="#ff5c93" stop-opacity="0"/>
     </linearGradient>
     <symbol id="blushy-mascot" viewBox="0 0 64 64">
-      <!-- Bunny Ears -->
-      <ellipse cx="22" cy="17" rx="6.5" ry="13" transform="rotate(-14 22 17)" fill="#fff" stroke="#f6b2cc" stroke-width="2"/>
-      <ellipse cx="22" cy="17" rx="3.2" ry="8" transform="rotate(-14 22 17)" fill="#ffd1e3"/>
-      <ellipse cx="42" cy="17" rx="6.5" ry="13" transform="rotate(14 42 17)" fill="#fff" stroke="#f6b2cc" stroke-width="2"/>
-      <ellipse cx="42" cy="17" rx="3.2" ry="8" transform="rotate(14 42 17)" fill="#ffd1e3"/>
-      <!-- Chubby Cloud Face -->
-      <ellipse cx="32" cy="39" rx="21" ry="18" fill="#fff" stroke="#f6b2cc" stroke-width="2"/>
-      <!-- Satin Pink Bow -->
-      <path d="M32 23c-4-4.5-10-3.5-9.5 1 .4 3.5 5.5 3.5 9.5 0z" fill="#ff6ba0"/>
-      <path d="M32 23c4-4.5 10-3.5 9.5 1-.4 3.5-5.5 3.5-9.5 0z" fill="#ff6ba0"/>
-      <circle cx="32" cy="23.5" r="3" fill="#ff4788"/>
-      <!-- Eyes & Sparkles -->
-      <circle cx="24" cy="38" r="2.7" fill="#472242"/>
-      <circle cx="23.2" cy="37" r="1" fill="#fff"/>
-      <circle cx="40" cy="38" r="2.7" fill="#472242"/>
-      <circle cx="39.2" cy="37" r="1" fill="#fff"/>
+      <!-- Kitty Ears (outer stroke merged with head) -->
+      <path d="M13 31 Q11 11 26 20" fill="#fff" stroke="#472242" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M38 20 Q53 11 51 31" fill="#fff" stroke="#472242" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- Wide Oval Kitty Head -->
+      <ellipse cx="32" cy="37.5" rx="22" ry="17" fill="#fff" stroke="#472242" stroke-width="2.4"/>
+      <!-- Seamless White Ear Interior & Soft Pink Left Ear -->
+      <path d="M14.2 31.5 Q12.8 14 25.5 21.3 Z" fill="#fff"/>
+      <path d="M38.5 21.3 Q51.2 14 49.8 31.5 Z" fill="#fff"/>
+      <path d="M16.2 28.5 Q15.6 18 23.2 22.8 Z" fill="#ffd6e8"/>
       <!-- Rosy Cheeks -->
-      <ellipse cx="18.5" cy="42.5" rx="4" ry="2.4" fill="#ff94b8" opacity="0.65"/>
-      <ellipse cx="45.5" cy="42.5" rx="4" ry="2.4" fill="#ff94b8" opacity="0.65"/>
-      <!-- Sweet Smile -->
-      <path d="M28.5 42.5c1.5 2.4 5.5 2.4 7 0" fill="none" stroke="#472242" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="18.5" cy="43.5" rx="3.9" ry="2.3" fill="#ffa2ca" opacity="0.72"/>
+      <ellipse cx="45.5" cy="43.5" rx="3.9" ry="2.3" fill="#ffa2ca" opacity="0.72"/>
+      <!-- Oval Kitty Eyes -->
+      <ellipse cx="22" cy="39" rx="2.1" ry="2.7" fill="#472242"/>
+      <circle cx="21.2" cy="38" r="0.8" fill="#fff"/>
+      <ellipse cx="42" cy="39" rx="2.1" ry="2.7" fill="#472242"/>
+      <circle cx="41.2" cy="38" r="0.8" fill="#fff"/>
+      <!-- Signature Yellow Oval Nose -->
+      <ellipse cx="32" cy="43" rx="2.8" ry="1.9" fill="#ffd646" stroke="#472242" stroke-width="1.3"/>
+      <!-- 3 Whiskers Each Side -->
+      <g stroke="#472242" stroke-width="2" stroke-linecap="round">
+        <line x1="5.5" y1="34.5" x2="13.5" y2="36.5"/>
+        <line x1="4.5" y1="41" x2="12.8" y2="40.5"/>
+        <line x1="6.5" y1="47.5" x2="14" y2="45"/>
+        <line x1="58.5" y1="34.5" x2="50.5" y2="36.5"/>
+        <line x1="59.5" y1="41" x2="51.2" y2="40.5"/>
+        <line x1="57.5" y1="47.5" x2="50" y2="45"/>
+      </g>
+      <!-- Signature Pink Bow on Right Ear -->
+      <g transform="translate(44.5 22.5) rotate(24)">
+        <ellipse cx="-6.2" cy="0" rx="5.6" ry="4.8" fill="#ff4c8a" stroke="#472242" stroke-width="2"/>
+        <ellipse cx="6.2" cy="0" rx="5.6" ry="4.8" fill="#ff4c8a" stroke="#472242" stroke-width="2"/>
+        <ellipse cx="-4.3" cy="0.2" rx="2" ry="1.5" fill="#ff8ab5" stroke="#472242" stroke-width="1.2"/>
+        <ellipse cx="4.3" cy="0.2" rx="2" ry="1.5" fill="#ff8ab5" stroke="#472242" stroke-width="1.2"/>
+        <circle cx="0" cy="0" r="3.2" fill="#ff3a7e" stroke="#472242" stroke-width="2"/>
+      </g>
     </symbol>
   </defs>
 </svg>
 
-<!-- Ambient Drifting Sparkles & Hearts -->
+<!-- App Loading / Splash Screen -->
+<div id="splash" aria-label="Loading Blushy">
+  <div class="sp-badge"><svg width="84" height="84" aria-hidden="true"><use href="#blushy-mascot"/></svg></div>
+  <div class="sp-title">Blushy</div>
+  <div class="sp-sub">Getting your glow ready… 🎀</div>
+  <div class="sp-bar"><i></i></div>
+</div>
+
+<!-- Ambient Drifting Bows, Sparkles & Hearts -->
 <div class="bg-sparkles" aria-hidden="true">
-  <svg viewBox="0 0 24 24" fill="#ff94b8"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+  <svg viewBox="0 0 24 24" fill="#ff74a6"><ellipse cx="7" cy="12" rx="5.5" ry="4.5"/><ellipse cx="17" cy="12" rx="5.5" ry="4.5"/><circle cx="12" cy="12" r="3" fill="#ff4c8a"/></svg>
   <svg viewBox="0 0 24 24" fill="#b07cff"><path d="M12 21s-7.5-4.7-9.5-9C.8 8.3 3.2 4.5 6.8 4.5c2 0 3.7 1.1 5.2 2.9 1.5-1.8 3.2-2.9 5.2-2.9 3.6 0 6 3.8 4.3 7.5-2 4.3-9.5 9-9.5 9z"/></svg>
   <svg viewBox="0 0 24 24" fill="#ffbe8f"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
-  <svg viewBox="0 0 24 24" fill="#ff94b8"><path d="M12 21s-7.5-4.7-9.5-9C.8 8.3 3.2 4.5 6.8 4.5c2 0 3.7 1.1 5.2 2.9 1.5-1.8 3.2-2.9 5.2-2.9 3.6 0 6 3.8 4.3 7.5-2 4.3-9.5 9-9.5 9z"/></svg>
+  <svg viewBox="0 0 24 24" fill="#ff74a6"><ellipse cx="7" cy="12" rx="5.5" ry="4.5"/><ellipse cx="17" cy="12" rx="5.5" ry="4.5"/><circle cx="12" cy="12" r="3" fill="#ff4c8a"/></svg>
   <svg viewBox="0 0 24 24" fill="#b07cff"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
-  <svg viewBox="0 0 24 24" fill="#ff94b8"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+  <svg viewBox="0 0 24 24" fill="#ff94b8"><path d="M12 21s-7.5-4.7-9.5-9C.8 8.3 3.2 4.5 6.8 4.5c2 0 3.7 1.1 5.2 2.9 1.5-1.8 3.2-2.9 5.2-2.9 3.6 0 6 3.8 4.3 7.5-2 4.3-9.5 9-9.5 9z"/></svg>
 </div>
 
 <div class="app">
+  <header class="top-hd">
+    <div class="hd">
+      <div class="hd-l">
+        <button type="button" class="mascot-wrap" data-a="mascot" aria-label="Tap Blushy Kitty for an affirmation"><svg width="42" height="42"><use href="#blushy-mascot"/></svg></button>
+        <div class="hd-txt">
+          <div class="eyebrow"><span class="date-lbl"></span></div>
+          <h1 class="hi-lbl">Hello ✨</h1>
+        </div>
+      </div>
+      <div class="hd-r">
+        <button class="pill-btn" id="td-btn" data-a="td">↩ Today</button>
+        <button class="pill-btn" id="hd-back" data-a="profBack">‹ Back</button>
+        <button class="thm-btn" id="hd-prof" data-a="tab" data-i="4" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+        <button class="thm-btn" id="hd-cfg" data-a="cfg" aria-label="Settings & Backup" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="days" id="daybar"></div>
+
   <div id="pager">
     <div id="track">
       <!-- ==================== TAB 0: DAILY ROUTINE ==================== -->
       <section class="pg" id="rtpg">
-        <header class="top-hd">
-          <div class="hd">
-            <div class="hd-l">
-              <button type="button" class="mascot-wrap" data-a="mascot" aria-label="Tap Blushy-chan for an affirmation"><svg width="38" height="38"><use href="#blushy-mascot"/></svg></button>
-              <div class="hd-txt">
-                <div class="eyebrow"><span class="date-lbl"></span></div>
-                <h1 class="hi-lbl">Hello ✨</h1>
-              </div>
-            </div>
-            <div class="hd-r">
-              <button class="pill-btn td-rt" data-a="td">↩ Today</button>
-              <button class="thm-btn" data-a="tab" data-i="4" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
-            </div>
-          </div>
-        </header>
-
-        <div class="days" id="rdays"></div>
         <div class="card" id="rthero"></div>
         <div id="rtlist"></div>
       </section>
 
       <!-- ==================== TAB 1: SKINCARE ==================== -->
       <section class="pg" id="skpg">
-        <header class="top-hd">
-          <div class="hd">
-            <div class="hd-l">
-              <button type="button" class="mascot-wrap" data-a="mascot" aria-label="Tap Blushy-chan for an affirmation"><svg width="38" height="38"><use href="#blushy-mascot"/></svg></button>
-              <div class="hd-txt">
-                <div class="eyebrow"><span class="date-lbl"></span></div>
-                <h1 class="hi-lbl">Hello ✨</h1>
-              </div>
-            </div>
-            <div class="hd-r">
-              <button class="pill-btn td-sk" data-a="td">↩ Today</button>
-              <button class="thm-btn" data-a="tab" data-i="4" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
-            </div>
-          </div>
-        </header>
-
-        <div class="days" id="skdays"></div>
         <div class="card" id="skhero"></div>
         <div id="sk-daily">
           <div class="card sk-am-card" id="skam"></div>
@@ -1677,24 +1788,6 @@ select option {
 
       <!-- ==================== TAB 2: EXERCISE ==================== -->
       <section class="pg">
-        <header class="top-hd">
-          <div class="hd">
-            <div class="hd-l">
-              <button type="button" class="mascot-wrap" data-a="mascot" aria-label="Tap Blushy-chan for an affirmation"><svg width="38" height="38"><use href="#blushy-mascot"/></svg></button>
-              <div class="hd-txt">
-                <div class="eyebrow"><span class="date-lbl"></span></div>
-                <h1 class="hi-lbl">Hello ✨</h1>
-              </div>
-            </div>
-            <div class="hd-r">
-              <button class="pill-btn td-ex" data-a="td">↩ Today</button>
-              <button class="thm-btn" data-a="tab" data-i="4" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
-            </div>
-          </div>
-        </header>
-
-        <div class="days" id="days"></div>
-
         <div class="card hero">
           <button class="rw" data-a="nextSet" aria-label="Complete next set">
             <svg viewBox="0 0 120 120" width="112" height="112">
@@ -1742,24 +1835,6 @@ select option {
 
       <!-- ==================== TAB 3: DIET & CALORIES ==================== -->
       <section class="pg">
-        <header class="top-hd">
-          <div class="hd">
-            <div class="hd-l">
-              <button type="button" class="mascot-wrap" data-a="mascot" aria-label="Tap Blushy-chan for an affirmation"><svg width="38" height="38"><use href="#blushy-mascot"/></svg></button>
-              <div class="hd-txt">
-                <div class="eyebrow"><span class="date-lbl"></span></div>
-                <h1 class="hi-lbl">Hello ✨</h1>
-              </div>
-            </div>
-            <div class="hd-r">
-              <button class="pill-btn td-dt" data-a="td">↩ Today</button>
-              <button class="thm-btn" data-a="tab" data-i="4" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
-            </div>
-          </div>
-        </header>
-
-        <div class="days" id="dd"></div>
-
         <div class="card">
           <div class="hero" style="padding:0;background:none;border:0;box-shadow:none;margin:0">
             <button class="rw" data-a="g" aria-label="Set daily calorie goal">
@@ -1787,24 +1862,6 @@ select option {
 
       <!-- ==================== TAB 4: PROFILE & WEIGHT HISTORY ==================== -->
       <section class="pg">
-        <header class="top-hd">
-          <div class="hd">
-            <div class="hd-l">
-              <button type="button" class="mascot-wrap" data-a="mascot" aria-label="Tap Blushy-chan for an affirmation"><svg width="38" height="38"><use href="#blushy-mascot"/></svg></button>
-              <div class="hd-txt">
-                <div class="eyebrow"><span class="date-lbl"></span></div>
-                <h1 class="hi-lbl">Hello ✨</h1>
-              </div>
-            </div>
-            <div class="hd-r">
-              <button class="pill-btn on" data-a="profBack">‹ Back</button>
-              <button class="thm-btn" data-a="cfg" aria-label="Settings & Backup">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-              </button>
-            </div>
-          </div>
-        </header>
-
         <div class="card">
           <h3><span>🎀 Profile</span><button class="note-pill has" data-a="prof">✎ Edit</button></h3>
           <div id="prof"></div>
@@ -2072,12 +2129,10 @@ function initOrMigrate() {
     S.mp = todayIdx;
   }
   const okIdx = v => Number.isInteger(v) && v >= 0 && v <= 6;
-  if (!okIdx(S.pd)) S.pd = todayIdx;
-  if (!okIdx(S.mp)) S.mp = todayIdx;
-  if (!okIdx(S.sp)) S.sp = todayIdx;
+  const sharedDay = okIdx(S.rp) ? S.rp : todayIdx;
+  S.rp = S.sp = S.pd = S.mp = sharedDay;
   S.routine = Array.isArray(S.routine) ? S.routine : [];
   S.rdone = S.rdone && typeof S.rdone === 'object' && !Array.isArray(S.rdone) ? S.rdone : {};
-  if (!okIdx(S.rp)) S.rp = todayIdx;
   if (!Array.isArray(S.skin)) {
     const all = [0, 1, 2, 3, 4, 5, 6];
     S.skin = [
@@ -2353,15 +2408,7 @@ function updateStatsOnly() {
   const mb = (nm, v, t, g) => `<div class="m-item"><div class="m-top"><span>${nm}</span><b>${v}/${t}g</b></div><div class="m-bar"><i style="width:${clamp(Math.round(v / t * 100), 0, 100)}%;background:${g}"></i></div></div>`;
   if ($('#mbars')) $('#mbars').innerHTML = mb('Protein', eP, tp, 'linear-gradient(90deg,#ff94b8,#ff5c93)') + mb('Carbs', eC, tc, 'linear-gradient(90deg,#cfb3ff,#a876ff)') + mb('Fat', eF, tf, 'linear-gradient(90deg,#ffc5a1,#ff9466)');
 
-  document.querySelectorAll('#days button').forEach((b, i) => {
-    const P_i = getPlan(i),
-          t = P_i.e.reduce((a, e) => a + e[1], 0),
-          c = P_i.e.reduce((a, e, j) => a + Math.min(e[1], S.done[i + '-' + j] || 0), 0);
-    b.classList.toggle('ok', t > 0 && c === t);
-  });
-  document.querySelectorAll('#dd button').forEach((b, i) => {
-    b.classList.toggle('ok', ((S.log && S.log[i]) || []).length > 0);
-  });
+  renderDays();
 
   renderCircuitBanner();
   R1.to(tot ? dn / tot * 100 : 0);
@@ -2386,39 +2433,25 @@ function renderCircuitBanner() {
 
 
 
-function render() {
-  const D = getPlan(S.pd);
+function syncGreeting() {
   const dStr = new Date().toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
   const hr = new Date().getHours();
   const hiStr = (hr < 5 ? 'Sweet dreams' : hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + (S.prof && S.prof.name ? ', ' + S.prof.name : '') + ' ✨';
   document.querySelectorAll('.date-lbl').forEach(el => el.textContent = dStr);
   document.querySelectorAll('.hi-lbl').forEach(el => el.textContent = hiStr);
-  if ($('.td-ex')) $('.td-ex').classList.toggle('on', S.pd !== wd());
-  if ($('.td-dt')) $('.td-dt').classList.toggle('on', S.mp !== wd());
+}
+function render() {
+  const D = getPlan(S.pd);
+  syncGreeting();
+  syncHeader();
 
   renderHydr(clamp(S.waters[S.mp] || 0, 0, 8));
-
-  if ($('#dd')) {
-    $('#dd').innerHTML = WKF.map((dayName, i) => {
-      const hasLog = ((S.log && S.log[i]) || []).length > 0;
-      return `<button data-a="dd" data-i="${i}" class="${i === S.mp ? 'on' : ''} ${hasLog ? 'ok' : ''} ${i === wd() ? 'td' : ''}" aria-label="${dayName}">${WK[i]}</button>`;
-    }).join('');
-  }
 
   renderFoodLog();
 
   if ($('#dt')) $('#dt').textContent = D.t + (S.pd === wd() ? ' · Today' : '');
   const isCustomDay = !!(S.workouts && S.workouts[S.pd]);
   if ($('#dr')) $('#dr').innerHTML = `<span>${esc(D.n)}</span>${isCustomDay ? '<button type="button" class="note-pill" data-a="exReset" style="height:24px;padding:0 8px;font-size:11px" aria-label="Reset workout day to default">↺</button>' : ''}`;
-  if ($('#days')) {
-    $('#days').innerHTML = WK.map((wk, i) => {
-      const p = getPlan(i),
-            t = p.e.reduce((a, e) => a + e[1], 0),
-            c = p.e.reduce((a, e, j) => a + Math.min(e[1], S.done[i + '-' + j] || 0), 0);
-      return `<button data-a="pd" data-i="${i}" class="${i === S.pd ? 'on' : ''} ${t > 0 && c === t ? 'ok' : ''} ${i === wd() ? 'td' : ''}" aria-label="Day ${i + 1}">${wk}</button>`;
-    }).join('');
-  }
-
   if ($('#exl')) {
     $('#exl').innerHTML = D.e.length ? D.e.map((e, j) => {
       const k = S.pd + '-' + j,
@@ -2490,7 +2523,7 @@ function renderProfile() {
   const gr = pr.h ? gwRange(pr.h) : null;
   $('#prof').innerHTML = `
     <div class="prof-hd">
-      <div class="prof-av"><svg width="46" height="46"><use href="#blushy-mascot"/></svg></div>
+      <div class="prof-av"><svg width="52" height="52"><use href="#blushy-mascot"/></svg></div>
       <div>
         <div style="font-family:'Fredoka',sans-serif;font-size:21px;font-weight:600;color:var(--tx)">${pr.name ? esc(pr.name) : 'Add your details'}</div>
       </div>
@@ -2511,7 +2544,7 @@ function renderProfile() {
   const X = i => pts.length === 1 ? 175 : 40 + i / (pts.length - 1) * 270, Y = w => 108 - (w - lo) / rg * 90;
   const grid = [lo + 0.5, (lo + hi) / 2, hi - 0.5].map(v => `<line x1="40" x2="310" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--sep)" stroke-width="1"/><text x="34" y="${(Y(v) + 3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="var(--mu)">${v.toFixed(1)}</text>`).join('');
   const line = pts.map((x, i) => X(i).toFixed(1) + ',' + Y(x.w).toFixed(1)).join(' ');
-  const maSvg = pts.length > 2 ? `<polyline fill="none" stroke="#a876ff" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round" points="${pts.map((x, i) => { const t = new Date(x.d).getTime(), w = pts.filter(y => { const d = (t - new Date(y.d).getTime()) / 864e5; return d >= 0 && d < 7; }); return X(i).toFixed(1) + ',' + Y(w.reduce((a, y) => a + y.w, 0) / w.length).toFixed(1); }).join(' ')}"/><text x="310" y="12" text-anchor="end" font-size="9" fill="#a876ff">7-day trend</text>` : '';
+  const maSvg = pts.length > 2 ? `<polyline fill="none" stroke="#a876ff" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round" points="${pts.map((x, i) => { const t = new Date(x.d + 'T00:00:00').getTime(), w = pts.filter(y => { const d = (t - new Date(y.d + 'T00:00:00').getTime()) / 864e5; return d >= 0 && d < 7; }); return X(i).toFixed(1) + ',' + Y(w.reduce((a, y) => a + y.w, 0) / w.length).toFixed(1); }).join(' ')}"/><text x="310" y="12" text-anchor="end" font-size="9" fill="#a876ff">7-day trend</text>` : '';
   const area = pts.length > 1 ? `<polygon fill="url(#gArea)" points="${X(0).toFixed(1)},108 ${line} ${X(pts.length - 1).toFixed(1)},108"/>` : '';
   const goal = gr ? `<rect x="40" y="${Y(gr[1]).toFixed(1)}" width="270" height="${(Y(gr[0]) - Y(gr[1])).toFixed(1)}" rx="4" fill="var(--ok)" opacity=".13"/><text x="310" y="${(Y(gr[1]) + 10).toFixed(1)}" text-anchor="end" font-size="9.5" fill="var(--ok)">healthy ${gr[0]}–${gr[1]}</text>` : '';
   $('#wh-chart').innerHTML = grid + goal + area + maSvg + (pts.length > 1 ? `<polyline fill="none" stroke="var(--ac)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${line}"/>` : '') +
@@ -2534,6 +2567,50 @@ const P = Spring(0, x => {
   const op = clamp(4 - q, 0, 1);
   if (op !== lastIndOp) { lastIndOp = op; ind.style.opacity = op; }
 });
+function renderDays() {
+  const bar = $('#daybar');
+  if (!bar) return;
+  if (cur === 4) { bar.hidden = true; return; }
+  bar.hidden = false;
+  if (!bar.children.length) {
+    bar.innerHTML = WK.map((w, i) => `<button data-a="daySel" data-i="${i}" aria-label="${WKF[i]}">${w}</button>`).join('');
+  }
+  const today = wd(), sel = S.rp;
+  const wk = isoWeekKey();
+  [...bar.children].forEach((b, i) => {
+    let ok = false;
+    if (cur === 0) {
+      const l = rtList(i), dd = S.rdone[wk + '-' + i] || [];
+      ok = !!(l.length && l.every(r => rtHas(dd, r._chkId)));
+    } else if (cur === 1) {
+      const l = skFor(i), dd = S.skdone[skKey(i)] || [];
+      ok = !!(l.length && l.every(r => dd.includes(r.id)));
+    } else if (cur === 2) {
+      const p = getPlan(i), t = p.e.reduce((a, e) => a + e[1], 0), c = p.e.reduce((a, e, j) => a + Math.min(e[1], S.done[i + '-' + j] || 0), 0);
+      ok = t > 0 && c === t;
+    } else if (cur === 3) {
+      ok = ((S.log && S.log[i]) || []).length > 0;
+    }
+    b.classList.toggle('on', i === sel);
+    b.classList.toggle('ok', ok);
+    b.classList.toggle('td', i === today);
+  });
+}
+function setDay(i) {
+  S.rp = S.sp = S.pd = S.mp = i;
+  save();
+  if (cur === 0) renderRoutine();
+  else if (cur === 1) renderSkin();
+  else render();
+}
+function syncHeader() {
+  const isProf = cur === 4, t = wd();
+  const showTd = !isProf && S.rp !== t;
+  if ($('#td-btn')) $('#td-btn').classList.toggle('on', showTd);
+  if ($('#hd-back')) $('#hd-back').classList.toggle('on', isProf);
+  if ($('#hd-prof')) $('#hd-prof').hidden = isProf;
+  if ($('#hd-cfg')) $('#hd-cfg').hidden = !isProf;
+}
 const sync = () => {
   PGS.forEach((p, i) => {
     const inactive = i !== cur;
@@ -2541,11 +2618,22 @@ const sync = () => {
     p.classList.toggle('off', inactive);
   });
   SEGS.forEach((b, i) => b.classList.toggle('on', i === cur));
+  syncHeader();
+  renderDays();
 };
 let lastCur = 0, prevTab = 0;
 const tabChanged = () => {
+  const changed = cur !== lastCur;
   if (cur !== 4) prevTab = cur;
   lastCur = cur;
+  if (changed) {
+    const t = wd();
+    if (S.rp !== t || S.sp !== t || S.pd !== t || S.mp !== t) {
+      S.rp = S.sp = S.pd = S.mp = t;
+      save();
+      render();
+    }
+  }
 };
 const settlePg = (r = 0.28, damp = 1) => {
   const target = -cur * W;
@@ -2557,8 +2645,8 @@ const go = i => {
     return;
   }
   cur = i;
-  sync();
   tabChanged();
+  sync();
   P.to(-i * W, 1, 0.28);
 };
 
@@ -2590,8 +2678,8 @@ const endPg = () => {
   const v = vel();
   cur = clamp(Math.round(-(P.x + v * PROJ) / W), 0, 4);
   P.v = v;
-  sync();
   tabChanged();
+  sync();
   P.to(-cur * W, Math.abs(v) > 600 ? 0.9 : 1, 0.28);
 };
 pg.addEventListener('pointerup', endPg);
@@ -2614,7 +2702,18 @@ const wlSet = (id, val) => {
   if (val != null) WL[id].forEach((v, j) => { if (v == null) return; const d = Math.abs(v - val); if (d < best) { best = d; i = j; } });
   c.scrollTop = i * WIH;
   const mark = () => { const k = Math.round(c.scrollTop / WIH); [...c.children].forEach((x, j) => x.classList.toggle('on', j === k)); };
-  c._mk = mark; if (!c._wl) { c._wl = 1; c.addEventListener('scroll', () => c._mk(), { passive: true }); } mark();
+  c._mk = mark;
+  if (!c._wl) {
+    c._wl = 1;
+    c.addEventListener('scroll', () => c._mk(), { passive: true });
+    c.addEventListener('click', ev => {
+      const it = ev.target.closest('.wl-i');
+      if (!it || it.parentElement !== c) return;
+      const idx = [...c.children].indexOf(it);
+      if (idx >= 0) c.scrollTo({ top: idx * WIH, behavior: RM.matches ? 'auto' : 'smooth' });
+    });
+  }
+  mark();
 };
 const wlRange = (a, b, st = 1) => { const r = []; for (let v = a; v <= b + 1e-9; v += st) r.push(Math.round(v * 100) / 100); return r; };
 const wlRow = (...p) => `<div class="wl">${p.join('')}</div>`, wlU = t => `<b>${t}</b>`;
@@ -2648,6 +2747,7 @@ function renderHydr(w) {
   }
   const lv = w / 8, wt = $('.hy-water');
   wt.style.transitionDelay = HY_D;
+  HY_D = '0s';
   wt.style.transform = `translateY(${lv ? 100 - lv * 92 - 6 : 101}px)`;
   $('#hy_n').textContent = `💧 ${w} / 8`;
   $('#hy_ml').textContent = `${(w * 0.25).toFixed(2).replace(/\.?0+$/, '')} / 2 L`;
@@ -2709,7 +2809,7 @@ function mascotMood() {
 function cyInfo() {
   const c = S.cyc; if (!c || !c.on || !c.starts.length) return null;
   const st = [...c.starts].sort(), last = st[st.length - 1]; let len = 28;
-  if (st.length > 1) { const g = []; for (let i = 1; i < st.length; i++) g.push((new Date(st[i]) - new Date(st[i - 1])) / 864e5); len = clamp(Math.round(g.reduce((a, b) => a + b, 0) / g.length), 21, 40); }
+  if (st.length > 1) { const g = []; for (let i = 1; i < st.length; i++) g.push(Math.round((new Date(st[i] + 'T00:00:00') - new Date(st[i - 1] + 'T00:00:00')) / 864e5)); len = clamp(Math.round(g.reduce((a, b) => a + b, 0) / g.length), 21, 40); }
   const diff = Math.floor((new Date(localDay() + 'T00:00:00') - new Date(last + 'T00:00:00')) / 864e5), day = diff + 1;
   const ph = day <= 5 ? ['Menstrual', 'Go gentle today. Walking, stretching or yoga all count, and rest is okay 💗'] : day <= 13 ? ['Follicular', 'Energy often rises now. A good time for harder sessions 💪'] : day <= 16 ? ['Ovulation', 'Many people feel strong now. Warm up well 🌸'] : ['Luteal', 'Energy can dip and cravings are normal. Keep it moderate and be kind to yourself 💧'];
   return { day, len, next: len - diff, late: diff >= len, ph };
@@ -2733,10 +2833,12 @@ function phShow(list) {
   v.querySelector('#ph_dl').addEventListener('click', e => {
     e.stopPropagation();
     list.forEach((p, idx) => {
-      const a = document.createElement('a');
-      a.href = p.u;
-      a.download = `blushy-progress-${p.d}${list.length > 1 ? '-' + (idx + 1) : ''}.jpg`;
-      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => {
+        const a = document.createElement('a');
+        a.href = p.u;
+        a.download = `blushy-progress-${p.d}${list.length > 1 ? '-' + (idx + 1) : ''}.jpg`;
+        document.body.appendChild(a); a.click(); a.remove();
+      }, idx * 350);
     });
     showToast(list.length > 1 ? 'Photos saved ⬇' : 'Photo saved ⬇');
   });
@@ -2782,7 +2884,22 @@ async function startScan() {
     loop();
   } catch (e) { st.textContent = 'Camera blocked. Type the digits instead.'; }
 }
-function showUpdate() { if (document.getElementById('upd')) return; const b = document.createElement('button'); b.id = 'upd'; b.className = 'upd'; b.textContent = 'Update ready ✨ Tap to refresh'; b.onclick = () => location.reload(); document.body.appendChild(b); }
+let pendingSw = null, swReloading = false;
+function showUpdate(worker) {
+  if (worker) pendingSw = worker;
+  if (document.getElementById('upd')) return;
+  const b = document.createElement('button');
+  b.id = 'upd';
+  b.className = 'upd';
+  b.textContent = 'Update ready ✨ Tap to refresh';
+  b.onclick = () => {
+    b.disabled = true;
+    b.textContent = 'Updating… ✨';
+    if (pendingSw) pendingSw.postMessage({ type: 'SKIP_WAITING' });
+    else location.reload();
+  };
+  document.body.appendChild(b);
+}
 const KGW = wlRange(25, 200), KGD = wlRange(0, 9);
 const FOODS = `Chicken breast (raw)|120|22.5|0|2.6
 Chicken breast (cooked)|165|31|0|3.6
@@ -3279,6 +3396,10 @@ const SH = {
       const d = $('#bm_d').value; if (!d) { showToast('Pick a date'); return false; }
       if (d > localDay()) { showToast('That date is in the future'); return false; }
       const vals = {}; BM.forEach(([k]) => { if (BMV[k] != null) vals[k] = BMV[k]; });
+      if (!Object.keys(vals).length) {
+        const curV = wlGet('bm_v');
+        if (curV != null) vals[BMC] = curV;
+      }
       if (!Object.keys(vals).length) { showToast('Tap a measurement and scroll to its value'); return false; }
       S.meas = S.meas || [];
       const ex = S.meas.find(x => x.d === d);
@@ -3408,15 +3529,9 @@ const rtHas = (arr, chkId) => arr.some(x => String(x) === String(chkId));
 function renderRoutine() {
   const st = rtState(), L = st.list, done = S.rdone[rdKey()] || [];
   const total = L.length, dn = L.filter(r => rtHas(done, r._chkId)).length;
-  if ($('.td-rt')) $('.td-rt').classList.toggle('on', S.rp !== wd());
+  syncHeader();
 
-  if ($('#rdays')) {
-    $('#rdays').innerHTML = Array.from({ length: 7 }, (_, i) => {
-      const l = rtList(i), dd = S.rdone[isoWeekKey() + '-' + i] || [];
-      const ok = l.length && l.every(r => rtHas(dd, r._chkId));
-      return `<button data-a="rtSel" data-i="${i}" class="${i === S.rp ? 'on' : ''} ${ok ? 'ok' : ''} ${i === wd() ? 'td' : ''}" aria-label="${WKF[i]}">${WK[i]}</button>`;
-    }).join('');
-  }
+  if (cur === 0) renderDays();
 
   let lab = '🎀 Daily routine', ic = '🌸', ttl = 'Plan your day', sub = 'Add your routines and see what’s happening right now.';
   if (S.routine.length && !total) { lab = WKF[S.rp]; ic = '🌿'; ttl = 'Nothing planned'; sub = 'This day is free. Add a routine if you like.'; }
@@ -3444,7 +3559,7 @@ function renderRoutine() {
         <span class="rt-ic">${esc(r.ic || '🌸')}</span>
         <div class="nm" data-a="rtEdit" data-id="${r.id}"><span class="${isDone ? 'fin' : ''}">${esc(r.n)}</span>${r.note ? `<small class="tp">${esc(r.note)}</small>` : ''}${parts.length ? `<small>${esc(parts.join(' · '))}</small>` : ''}${isCur ? `<div class="rt-prog"><i style="width:${pct}%"></i></div>` : ''}</div>
         <button class="chk ${isDone ? 'on' : ''}" data-a="rtChk" data-chk="${r._chkId}" aria-label="Mark done">${isDone ? '✓' : ''}</button>
-        <button class="x" data-a="rtDelRow" data-id="${r.id}" aria-label="Remove routine" style="margin-left:0">✕</button>
+        <button class="x" data-a="rtDelRow" data-id="${r.id}" data-carry="${r._carry ? '1' : ''}" aria-label="Remove routine" style="margin-left:0">✕</button>
       </div>
     </div>`;
   };
@@ -3495,7 +3610,7 @@ function jumpNow(auto) {
   const today = wd();
   if (S.rp !== today) {
     if (auto) return;
-    S.rp = today; save(); renderRoutine();
+    setDay(today);
   }
   const st = rtState(), t = st.cur || st.next;
   if (!t) {
@@ -3590,13 +3705,8 @@ function renderSkin() {
   const pct = total ? Math.round(dn / total * 100) : 0;
   const msg = !total ? 'No daily steps scheduled. Add one below!' : dn === total ? (isToday ? 'Glowing! All done for today ✨' : `Glowing! ${WKF[sel]} complete ✨`) : dn ? 'Looking good, keep going 💖' : 'Time to pamper your skin 🌸';
   const subTxt = WKF[sel] + (isToday ? ' · Today' : '') + (wkTot ? ` · Weekly ${wkDn}/${wkTot} 🌸` : '');
-  if ($('.td-sk')) $('.td-sk').classList.toggle('on', !isToday);
-  if ($('#skdays')) {
-    $('#skdays').innerHTML = WK.map((w, i) => {
-      const l = skFor(i), dd = S.skdone[skKey(i)] || [], ok = l.length && l.every(r => dd.includes(r.id));
-      return `<button data-a="skSel" data-i="${i}" class="${i === sel ? 'on' : ''} ${ok ? 'ok' : ''} ${i === td ? 'td' : ''}" aria-label="${WKF[i]}">${w}</button>`;
-    }).join('');
-  }
+  syncHeader();
+  if (cur === 1) renderDays();
   $('#skhero').innerHTML = `<h3><span>✨ Skincare${isToday ? ' today' : ' · ' + WK[sel]}</span><span>${total ? dn + ' / ' + total + ' done' : ''}</span></h3>
     <div class="rt-big"><div class="rt-bic">${dn === total && total ? '✨' : '🧴'}</div><div class="nm"><b>${esc(msg)}</b><small>${esc(subTxt)}</small></div></div>
     ${total ? `<div class="m-bar" style="margin-top:12px"><i style="width:${pct}%;background:linear-gradient(90deg,var(--ac2),var(--ok))"></i></div>` : ''}`;
@@ -3786,21 +3896,21 @@ document.addEventListener('click', e => {
     }
     FD.sel = x; FD.g = 0; fdShow(); return;
   }
-  if (a === 'fchg') { FD.sel = null; $('#fd_sel').style.display = 'none'; $('#fd_q').style.display = ''; $('#fd_res').style.display = 'block'; $('#fd_acts').style.display = 'flex'; $('#sv').style.display = 'none'; return; }
+  if (a === 'fchg') { FD.sel = null; $('#fd_sel').style.display = 'none'; $('#fd_q').style.display = ''; $('#fd_res').style.display = 'block'; $('#fd_acts').style.display = 'flex'; $('#sv').style.display = 'none'; H = sh.offsetHeight || 460; return; }
   if (a === 'fg') { wlSet('fd_g', +b.dataset.g); if (FD.sel) fdPv(); return; }
-  if (a === 'fnew') { const on = $('#fd_new').style.display === 'none'; if (on) { stopScan(); $('#fd_scan').style.display = 'none'; } $('#fd_new').style.display = on ? 'block' : 'none'; return; }
+  if (a === 'fnew') { const on = $('#fd_new').style.display === 'none'; if (on) { stopScan(); $('#fd_scan').style.display = 'none'; } $('#fd_new').style.display = on ? 'block' : 'none'; H = sh.offsetHeight || 460; return; }
   if (a === 'fnewok') {
     const n = $('#fn_n').value.trim().slice(0, 40), num = id => { const v = parseFloat(($('#' + id).value || '').replace(',', '.')); return isNaN(v) ? null : v; };
     const sv = num('fn_s') || 100, k = num('fn_k'), p = num('fn_p') || 0, c = num('fn_c') || 0, f = num('fn_f') || 0;
     if (!n) return showToast('Give the food a name');
-    if (k == null || k < 0 || sv <= 0 || sv > 3000) return showToast('Enter kcal and a valid weight');
+    if (k == null || k < 0 || p < 0 || c < 0 || f < 0 || sv <= 0 || sv > 3000) return showToast('Enter valid non-negative nutrition values');
     const r1 = v => Math.round(v * 100 / sv * 10) / 10, food = { n, b: [r1(k), r1(p), r1(c), r1(f)], sv: Math.min(1500, Math.max(5, Math.round(sv / 5) * 5)) };
     S.cf = [food, ...(S.cf || []).filter(x => x.n !== n)].slice(0, 60); save();
     FD.sel = food; FD.g = food.sv; fdShow(); return;
   }
   if (a === 'msave') { const sl = +b.dataset.s, items = ((S.log && S.log[S.mp]) || []).filter(e => e.s === sl); if (!items.length) return; const name = FSL[sl][1] + ': ' + items.slice(0, 2).map(e => e.n.split(' (')[0]).join(' + ') + (items.length > 2 ? ' +' + (items.length - 2) : ''); S.sm = [{ n: name, items: items.map(e => ({ n: e.n, g: e.g, b: e.b })) }, ...(S.sm || []).filter(m => m.n !== name)].slice(0, 20); save(); showToast('Meal saved ⭐ Find it when adding food'); return; }
   if (a === 'msdel') { S.sm.splice(+b.dataset.i, 1); save(); fdSearch(); return; }
-  if (a === 'fscan') { const p = $('#fd_scan'), on = p.style.display === 'none'; if (on) $('#fd_new').style.display = 'none'; p.style.display = on ? 'block' : 'none'; if (on) startScan(); else stopScan(); return; }
+  if (a === 'fscan') { const p = $('#fd_scan'), on = p.style.display === 'none'; if (on) $('#fd_new').style.display = 'none'; p.style.display = on ? 'block' : 'none'; H = sh.offsetHeight || 460; if (on) startScan(); else stopScan(); return; }
   if (a === 'fbc') { const c = $('#bc_in').value.replace(/\D/g, ''); if (c.length < 8) { $('#bc_s').textContent = 'Enter the full barcode digits'; return; } stopScan(); bcLookup(c); return; }
   if (a === 'snd') { S.mute = S.mute ? 0 : 1; save(); renderExtras(); if (!S.mute) { beep(); } return; }
   if (a === 'gm') { S.gm = b.dataset.v; save(); $('#gm_ch').innerHTML = gmChips(); $('#gm_n').innerHTML = gmNote(); render(); return; }
@@ -3850,7 +3960,6 @@ document.addEventListener('click', e => {
     });
     return;
   }
-  if (a === 'skSel') { S.sp = i; save(); renderSkin(); return; }
   if (a === 'skAdd') { activeSk = null; skEmo = '🧴'; skWhen = 'am'; skDays = [0, 1, 2, 3, 4, 5, 6]; SH.sk.t = 'New skincare step 🌸'; return openSheet('sk'); }
   if (a === 'skEdit') {
     const r = S.skin.find(x => String(x.id) === b.dataset.id);
@@ -3919,7 +4028,6 @@ document.addEventListener('click', e => {
     return openSheet('rt');
   }
   if (a === 'profBack') return go(prevTab);
-  if (a === 'rtSel') { S.rp = i; save(); renderRoutine(); return; }
   if (a === 'rtChk') {
     const cid = b.dataset.chk, k = rdKey(), L = S.rdone[k] = S.rdone[k] || [], ix = L.findIndex(x => String(x) === String(cid));
     if (ix >= 0) L.splice(ix, 1); else {
@@ -3974,7 +4082,10 @@ document.addEventListener('click', e => {
   }
   if (a === 'rtDelRow') {
     const delId = b.dataset.id;
-    askConfirm('Remove this routine?', () => {
+    const msg = b.dataset.carry === '1'
+      ? 'This routine carries over from yesterday. Remove it from your schedule?'
+      : 'Remove this routine?';
+    askConfirm(msg, () => {
       S.routine = S.routine.filter(x => String(x.id) !== String(delId));
       Object.keys(S.rdone).forEach(k => { S.rdone[k] = (S.rdone[k] || []).filter(x => String(x) !== String(delId) && String(x) !== delId + '-c'); });
       save(); renderRoutine(); showToast('Routine removed 🗑️');
@@ -4009,14 +4120,7 @@ document.addEventListener('click', e => {
     return;
   }
   if (a === 'impFile') { $('#data_file').click(); return; }
-  if (a === 'td') {
-    if (cur === 0) S.rp = wd();
-    else if (cur === 1) S.sp = wd();
-    else if (cur === 2) S.pd = wd();
-    else if (cur === 3) S.mp = wd();
-    save(); render();
-    return;
-  }
+  if (a === 'td') { setDay(wd()); return; }
   if (a === 'preset') {
     const p = cfg.p[i];
     const inp = sh.querySelector('#sf input');
@@ -4046,8 +4150,7 @@ document.addEventListener('click', e => {
     return;
   }
   if (a === 'tstop') { stopTmr(); return; }
-  if (a === 'pd') { S.pd = i; save(); render(); return; }
-  if (a === 'dd') { S.mp = i; save(); render(); return; }
+  if (a === 'daySel') { setDay(i); return; }
   if (a === 'watAdd' || a === 'watSub') {
     const cw = S.waters[S.mp] || 0, nw = clamp(cw + (a === 'watAdd' ? 1 : -1), 0, 8);
     if (nw === cw) { if (a === 'watAdd') showToast('Daily water goal reached 💙'); return; }
@@ -4166,9 +4269,25 @@ if (cur === 0) {
     if (el0) RTSEC.scrollTop = clamp(el0.offsetTop - 150, 0, Math.max(0, RTSEC.scrollHeight - RTSEC.clientHeight));
   }
 }
+(function () {
+  const sp = $('#splash');
+  if (!sp) return;
+  const hide = () => {
+    if (sp._h) return;
+    sp._h = 1;
+    sp.classList.add('out');
+    setTimeout(() => sp.remove(), RM.matches ? 50 : 450);
+  };
+  const minWait = new Promise(r => setTimeout(r, RM.matches ? 0 : 520));
+  const fontsWait = (document.fonts && document.fonts.ready)
+    ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))])
+    : Promise.resolve();
+  Promise.all([minWait, fontsWait]).then(hide);
+  setTimeout(hide, 1400);
+})();
 
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (roll()) { save(); render(); } else syncSkinOrder(); } });
-setInterval(() => { if (roll()) { save(); render(); } else syncSkinOrder(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (roll()) { save(); render(); } else { syncSkinOrder(); syncGreeting(); } } });
+setInterval(() => { if (roll()) { save(); render(); } else { syncSkinOrder(); syncGreeting(); } }, 60000);
 
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && (e.target.classList.contains('cl-hd') || e.target.classList.contains('ex-head'))) { e.preventDefault(); e.target.click(); } });
 document.addEventListener('change', async e => {
@@ -4196,6 +4315,8 @@ document.addEventListener('change', async e => {
     try { localStorage.setItem(K + '.bak', JSON.stringify(S)); } catch (e) {}
     S = data;
     initOrMigrate();
+    const tIdx = wd();
+    S.rp = S.sp = S.pd = S.mp = tIdx;
     applyPalette(S.palette);
     save(); render(); closeSheet();
     showToast('Backup restored 🎉');
@@ -4204,9 +4325,31 @@ document.addEventListener('change', async e => {
 
 /* ---------- PWA Service Worker & Install Button ---------- */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-  addEventListener('load', () => navigator.serviceWorker.register('./sw.js').then(reg => {
-    const watch = w => w && w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) showUpdate(); });
-    watch(reg.installing); reg.addEventListener('updatefound', () => watch(reg.installing));
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (swReloading) return;
+    swReloading = true;
+    location.reload();
+  });
+  addEventListener('load', () => navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+    const watch = w => {
+      if (!w) return;
+      if (w.state === 'installed' && navigator.serviceWorker.controller) { showUpdate(w); return; }
+      w.addEventListener('statechange', () => {
+        if (w.state === 'installed' && navigator.serviceWorker.controller) showUpdate(w);
+      });
+    };
+    if (reg.waiting && navigator.serviceWorker.controller) showUpdate(reg.waiting);
+    watch(reg.installing);
+    reg.addEventListener('updatefound', () => watch(reg.installing));
+    let lastChk = Date.now();
+    const checkUpd = () => {
+      if (document.hidden || !navigator.onLine) return;
+      if (Date.now() - lastChk < 300000) return;
+      lastChk = Date.now();
+      reg.update().catch(() => {});
+    };
+    document.addEventListener('visibilitychange', checkUpd);
+    setInterval(checkUpd, 1800000);
   }).catch(() => {}));
 }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
@@ -4219,7 +4362,7 @@ setTimeout(() => {
 (function () { /* cute mascot hop every so often */
   setInterval(() => {
     if (document.hidden || RM.matches) return;
-    const m = document.querySelectorAll('.mascot-wrap')[cur];
+    const m = $('.mascot-wrap');
     if (!m) return;
     m.classList.add('hop'); setTimeout(() => m.classList.remove('hop'), 1000);
   }, 14000);
