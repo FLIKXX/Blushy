@@ -183,7 +183,7 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b {
 /* Header & Interactive Mascot */
 .top-hd {
   flex: none;
-  padding: 14px 18px 10px;
+  padding: 12px 14px 10px;
   position: relative;
   z-index: 2;
 }
@@ -192,39 +192,41 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 .hd-l {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 9px;
   min-width: 0;
+  flex: 1;
 }
 #glow-btn {
   position: relative;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   flex: none;
-  border-radius: 18px;
+  border-radius: 50%;
   padding: 0;
   background: var(--glass-strong);
   border: 1.5px solid var(--edge);
-  box-shadow: 0 8px 18px rgba(255, 92, 147, 0.18), inset 0 1px 0 #fff;
+  box-shadow: 0 6px 14px rgba(255, 92, 147, 0.14), inset 0 1px 0 #fff;
   display: grid;
   place-content: center;
   transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
-#glow-btn svg { display: block; width: 42px; height: 42px; transform: rotate(-90deg); }
-#glow-btn circle { fill: none; stroke-width: 4.5; stroke-linecap: round; }
+#glow-btn svg { display: block; width: 36px; height: 36px; transform: rotate(-90deg); }
+#glow-btn circle { fill: none; stroke-width: 3.4; stroke-linecap: round; }
 #glow-btn .g-bg { stroke: var(--fill); }
-#glow-btn .g-fg { stroke: url(#gA); stroke-dasharray: 100.53; stroke-dashoffset: 100.53; transition: stroke-dashoffset 0.5s cubic-bezier(0.2, 0.9, 0.3, 1); }
-#glow-btn span { position: absolute; inset: 0; display: grid; place-content: center; font: 700 11.5px 'Fredoka', sans-serif; color: var(--ac); }
+#glow-btn .g-fg { stroke: var(--ac); stroke-dasharray: 100.53; stroke-dashoffset: 100.53; transition: stroke-dashoffset 0.5s cubic-bezier(0.2, 0.9, 0.3, 1); }
+#glow-btn span { position: absolute; inset: 0; display: grid; place-content: center; font: 700 10px 'Fredoka', sans-serif; color: var(--tx); }
 
 .hd-txt {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
   min-width: 0;
+  flex: 1;
 }
 .eyebrow {
   display: flex;
@@ -233,27 +235,27 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b {
 }
 .date-lbl {
   color: var(--mu);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
 }
 .hi-lbl {
   margin: 0;
-  font-size: 21px;
+  font-size: clamp(13.5px, 3.85vw, 18px);
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.2px;
-  background: linear-gradient(95deg, var(--ac), var(--ok));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  font-size: clamp(17px, 5.2vw, 21px);
+  line-height: 1.18;
+  letter-spacing: -0.3px;
+  color: var(--tx);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hi-nm {
+  color: var(--ac);
 }
 .hd-r {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex: none;
 }
 .pill-btn {
@@ -274,9 +276,9 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b {
   gap: 4px;
 }
 .thm-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 13px;
   border: 1.5px solid var(--edge);
   background: var(--glass-strong);
   display: grid;
@@ -2010,32 +2012,10 @@ select option {
 .rt-qhd span { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--mu); }
 .rt-qhd button { border: 0; background: none; color: var(--mu); font-size: 13px; padding: 2px 6px; }
 
-/* Header Cycle Button: drop icon + cycle-progress ring + day badge */
-#hd-cyc { position: relative; overflow: visible; --cy: var(--ac); }
-#hd-cyc .cy-ic { width: 31px; height: 31px; display: block; overflow: visible; stroke: none; fill: none; }
-#hd-cyc .cy-trk, #hd-cyc .cy-prg { fill: none; stroke-width: 2.6; }
-#hd-cyc .cy-trk { stroke: rgba(255, 126, 174, 0.2); }
-#hd-cyc .cy-prg { stroke: var(--cy); stroke-linecap: round; stroke-dasharray: 0 87.96; transform: rotate(-90deg); transform-origin: 18px 18px; transition: stroke-dasharray 0.6s cubic-bezier(0.2, 0.9, 0.3, 1), stroke 0.3s, opacity 0.3s; }
-#hd-cyc .cy-drop { fill: var(--ac); fill-opacity: 0.14; stroke: var(--ac); stroke-width: 2; stroke-linejoin: round; transform-origin: 18px 20px; transition: fill-opacity 0.3s; }
-#hd-cyc .cy-shn { fill: none; stroke: rgba(255, 255, 255, 0); stroke-width: 1.8; stroke-linecap: round; transition: stroke 0.3s; }
-#hd-cyc .cy-bdg { position: absolute; right: -6px; bottom: -6px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; box-sizing: border-box; display: grid; place-content: center; font: 800 9.5px/1 'Fredoka', sans-serif; letter-spacing: 0.1px; color: var(--tx); background: #fff; border: 1.5px solid var(--cy); box-shadow: 0 2px 6px rgba(255, 92, 147, 0.22); pointer-events: none; }
-#hd-cyc.cy-none .cy-prg { opacity: 0; }
-#hd-cyc.cy-none .cy-drop { stroke-dasharray: 3.2 3.4; }
-#hd-cyc.cy-none .cy-bdg { background: linear-gradient(135deg, var(--ac2), var(--ac)); color: #fff; border-color: #fff; }
-#hd-cyc.cy-fol { --cy: #52cfae; }
-#hd-cyc.cy-ovu { --cy: var(--ok); }
-#hd-cyc.cy-lut { --cy: #ff9a5c; }
-#hd-cyc.cy-late .cy-bdg { background: var(--ac); color: #fff; border-color: #fff; }
+/* Header Cycle Button Active Dot */
+#hd-cyc { position: relative; }
 #hd-cyc.on-per { color: var(--ac); border-color: var(--edge-ac); background: rgba(255, 232, 242, 0.96); }
-#hd-cyc.on-per .cy-drop { fill: url(#gCy); fill-opacity: 1; animation: cyDrip 3.2s ease-in-out infinite; }
-#hd-cyc.on-per .cy-shn { stroke: rgba(255, 255, 255, 0.9); }
-#hd-cyc.on-per .cy-bdg { background: linear-gradient(135deg, var(--ac2), var(--ac)); color: #fff; border-color: #fff; }
-#hd-cyc.on-per::before { content: ""; position: absolute; inset: -1.5px; border-radius: inherit; border: 2px solid var(--ac); opacity: 0; pointer-events: none; animation: cyRing 2.8s ease-out infinite; }
-#hd-cyc.pop .cy-ic { animation: cyPop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1); }
-@keyframes cyDrip { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07, 0.95) translateY(0.4px); } }
-@keyframes cyRing { 0% { opacity: 0.5; transform: scale(1); } 100% { opacity: 0; transform: scale(1.32); } }
-@keyframes cyPop { 0% { transform: scale(0.82); } 60% { transform: scale(1.14); } 100% { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { #hd-cyc::before, #hd-cyc .cy-drop, #hd-cyc .cy-ic { animation: none !important; } }
+#hd-cyc.on-per::after { content: ""; position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--ac); }
 
 /* Real Cycle Tracking Calendar & Logger */
 .cy-hero { padding: 12px 14px; border-radius: 22px; background: linear-gradient(135deg, rgba(255, 230, 240, 0.85), rgba(242, 232, 255, 0.8)); border: 1.5px solid var(--edge); margin-bottom: 12px; }
@@ -2062,89 +2042,6 @@ select option {
 .cy-hist { margin-top: 8px; }
 .cy-hrow { display: flex; align-items: center; justify-content: space-between; padding: 7px 2px; border-top: 1px dashed var(--sep); font-size: 12.5px; }
 .cy-hrow:first-child { border-top: 0; }
-/* ===== Cycle tracking page (full screen, Samsung-style layout in Blushy colours) ===== */
-#cyp { position: fixed; inset: 0; z-index: 17; background: var(--bg); color: var(--tx); display: flex; flex-direction: column; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); transform: translateX(104%); visibility: hidden; transition: transform 0.42s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0s 0.42s; }
-#cyp.on { transform: none; visibility: visible; transition: transform 0.42s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0s; }
-.cyp-bar { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 14px 4px; }
-.cyp-bar b { flex: 1; font: 600 20px 'Fredoka', system-ui, sans-serif; letter-spacing: -0.2px; }
-.cyp-ib { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--edge); background: var(--glass-strong); box-shadow: var(--sh-soft); display: grid; place-content: center; padding: 0; color: var(--tx); }
-.cyp-ib svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-#cyp-main { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); background-repeat: no-repeat; }
-#cyp.k-per, #cyp.k-pred, #cyp.k-late { background-image: radial-gradient(130% 300px at 50% 0, rgba(255, 92, 147, 0.2), transparent 72%); background-repeat: no-repeat; }
-#cyp.k-fert { background-image: radial-gradient(130% 300px at 50% 0, rgba(155, 107, 255, 0.24), transparent 72%); background-repeat: no-repeat; }
-.cyp-hero { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 22px 20px; }
-.cyp-hero h2 { margin: 0; font: 700 28px/1.12 'Fredoka', system-ui, sans-serif; letter-spacing: -0.3px; }
-.cyp-sub { margin-top: 8px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--mu); }
-.cyp-sub i { width: 1px; height: 11px; background: var(--mu); opacity: 0.4; }
-.k-per .cyp-sub span, .k-pred .cyp-sub span, .k-late .cyp-sub span { color: var(--ac); }
-.k-fert .cyp-sub span { color: #6e3bc7; }
-.cyp-mas { width: 68px; height: 68px; flex: none; filter: drop-shadow(0 8px 14px rgba(255, 92, 147, 0.25)); animation: cypFloat 3.6s ease-in-out infinite; }
-.k-fert .cyp-mas { filter: drop-shadow(0 8px 14px rgba(155, 107, 255, 0.32)); }
-.cyp-mas svg { width: 100%; height: 100%; display: block; }
-@keyframes cypFloat { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
-.cyp-card { margin: 0 14px 14px; padding: 16px 8px 14px; border-radius: 30px; background: var(--glass-strong); border: 1.5px solid var(--edge); box-shadow: var(--sh); }
-.cm-hd { display: flex; align-items: center; justify-content: space-between; padding: 0 6px 10px; }
-.cm-hd b { font: 600 16px 'Fredoka', system-ui, sans-serif; }
-.cm-hd button { width: 38px; height: 38px; border: 0; background: none; font-size: 24px; line-height: 1; color: var(--mu); border-radius: 50%; }
-.cm-g { display: grid; grid-template-columns: repeat(7, 1fr); }
-.cm-c { position: relative; height: 46px; border: 0; background: none; padding: 0; display: grid; place-content: center; font: inherit; font-size: 14px; font-weight: 700; color: var(--tx); -webkit-tap-highlight-color: transparent; }
-.cm-c::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; bottom: 5px; }
-.b-per::before { background: linear-gradient(135deg, var(--ac2), var(--ac)); }
-.b-pred::before { background: rgba(255, 92, 147, 0.2); }
-.b-fert::before { background: rgba(155, 107, 255, 0.22); }
-.bs::before { border-radius: 18px 0 0 18px; }
-.be::before { border-radius: 0 18px 18px 0; }
-.bs.be::before { border-radius: 18px; }
-.cm-c .n { position: relative; width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box; display: grid; place-content: center; transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1); }
-.b-per .n { color: #fff; }
-.b-pred .n { color: #c2335f; }
-.b-fert .n { color: #5b2fb8; }
-.cm-c .n.ovu { background: var(--ok); color: #fff; box-shadow: 0 3px 10px rgba(155, 107, 255, 0.45); }
-.cm-c .n.pst { border: 2px solid var(--ac); }
-.cm-c .n.td { border: 2.4px solid rgba(71, 34, 66, 0.6); }
-.cm-c .n.pick { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ac); transform: scale(1.06); }
-.cm-c .n.sym::after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; opacity: 0.7; }
-.cm-c.pad { color: var(--mu); opacity: 0.38; pointer-events: none; }
-.cm-leg { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; padding: 14px 12px 2px; margin-top: 10px; border-top: 1px dashed var(--sep); }
-.cm-li { padding-left: 9px; border-left: 3px solid var(--lc); min-width: 0; }
-.cm-li small { display: block; font-size: 11px; font-weight: 700; color: var(--mu); line-height: 1.25; }
-.cm-li b { display: block; margin-top: 2px; font: 600 14px 'Fredoka', system-ui, sans-serif; }
-.cyp-reg { padding: 18px 10px 18px; }
-.cyp-reg h3 { margin: 0 8px 16px; font: 600 17px 'Fredoka', system-ui, sans-serif; }
-.rg3 { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
-.rg3 small { display: block; font-size: 12px; font-weight: 700; color: var(--mu); }
-.rg3 b { display: block; margin-top: 6px; font: 600 26px/1 'Fredoka', system-ui, sans-serif; }
-.rg3 b em { font: 700 13px 'Nunito', system-ui, sans-serif; font-style: normal; color: var(--mu); margin-left: 3px; }
-.rg3 .pl { display: inline-block; margin-top: 9px; padding: 3px 12px; border-radius: 8px; font-size: 11.5px; font-weight: 800; background: rgba(155, 107, 255, 0.18); color: #5b2fb8; }
-.rg3 .pl.x { background: rgba(255, 154, 92, 0.22); color: #b3541a; }
-.cyp-card .cy-daybox { margin: 0; }
-.cyp-card h3.hh { margin: 0 8px 8px; font: 600 15px 'Fredoka', system-ui, sans-serif; }
-.cyp-note { margin: 6px 24px 0; font-size: 11px; font-weight: 600; text-align: center; color: var(--mu); }
-#cyp-cta { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; padding: 26px 0 calc(16px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--bg) 45%, transparent); pointer-events: none; }
-.cyp-pill { pointer-events: auto; min-width: 200px; height: 54px; padding: 0 30px; border-radius: 99px; border: 1.5px solid var(--edge-ac); background: var(--glass-strong); color: var(--ac); font: 700 16px 'Fredoka', system-ui, sans-serif; box-shadow: var(--sh); transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1); }
-.cyp-pill:active { transform: scale(0.95); }
-/* Enter period screen */
-#cyp-en { position: absolute; inset: 0; z-index: 3; background: var(--bg); display: flex; flex-direction: column; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); opacity: 0; transform: translateY(26px); visibility: hidden; transition: opacity 0.26s, transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0s 0.4s; }
-#cyp-en.on { opacity: 1; transform: none; visibility: visible; transition: opacity 0.26s, transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0s; }
-.en-t { margin: 0; padding: 20px 24px 14px; font: 600 22px 'Fredoka', system-ui, sans-serif; }
-.en-card { padding: 14px 10px 18px; }
-.en-wd { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; padding: 4px 0 6px; border-bottom: 1px solid var(--sep); margin-bottom: 4px; }
-.en-wd span { font-size: 12px; font-weight: 800; color: var(--mu); }
-.en-wd span.su { color: var(--ac); }
-.en-grid { display: grid; grid-template-columns: repeat(7, 1fr); touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.en-d { height: 52px; border: 0; background: none; padding: 0; display: grid; place-content: center; font: inherit; color: var(--tx); -webkit-tap-highlight-color: transparent; }
-.en-d .n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-content: center; font-size: 15px; font-weight: 700; transition: background 0.18s, transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1); }
-.en-d.pad { color: var(--mu); opacity: 0.35; }
-.en-d.fut { color: var(--mu); opacity: 0.45; }
-.en-d.td .n { box-shadow: inset 0 0 0 2px var(--edge-ac); font-weight: 800; }
-.en-d.s1 .n { background: linear-gradient(135deg, var(--ac2), var(--ac)); color: #fff; box-shadow: 0 4px 12px rgba(255, 92, 147, 0.35); transform: scale(1.04); }
-.en-d.s2 .n { background: #c43d78; background: color-mix(in srgb, var(--ac) 72%, #5a1030); color: #fff; transform: scale(1.04); }
-.en-act { position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; height: 56px; border-radius: 99px; background: var(--glass-strong); border: 1.5px solid var(--edge-ac); box-shadow: var(--sh); overflow: hidden; }
-.en-act button { height: 100%; padding: 0 28px; border: 0; background: none; font: 700 15.5px 'Fredoka', system-ui, sans-serif; color: var(--tx); }
-.en-act #en-save { color: var(--ac); }
-.en-act #en-save.dis { color: var(--mu); opacity: 0.5; pointer-events: none; }
-.en-act i { width: 1px; height: 20px; background: var(--sep); }
-@media (prefers-reduced-motion: reduce) { .cyp-mas { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -2241,7 +2138,7 @@ select option {
       <div class="hd-r">
         <button class="pill-btn" id="td-btn" data-a="td">↩ Today</button>
         <button class="pill-btn" id="hd-back" data-a="profBack">‹ Back</button>
-        <button class="thm-btn" id="hd-cyc" data-a="cyOpen" aria-label="Cycle Tracking"><svg class="cy-ic" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="gCy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ac2)"/><stop offset="1" style="stop-color:var(--ac)"/></linearGradient></defs><circle class="cy-trk" cx="18" cy="18" r="14"/><circle class="cy-prg" cx="18" cy="18" r="14"/><path class="cy-drop" d="M18 9C15 12.5 11.5 16.2 11.5 20.5a6.5 6.5 0 0 0 13 0C24.5 16.2 21 12.5 18 9z"/><path class="cy-shn" d="M15 20.4c0 1.5.7 2.7 1.9 3.3"/></svg><span class="cy-bdg" id="cy-bdg" aria-hidden="true">+</span></button>
+        <button class="thm-btn" id="hd-cyc" data-a="cyOpen" aria-label="Cycle Tracking"><svg viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/><path d="M17.5 4.5v3M16 6h3"/></svg></button>
         <button class="thm-btn" id="hd-prof" data-a="tab" data-i="4" aria-label="Profile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
         <button class="thm-btn" id="hd-cfg" data-a="cfg" aria-label="Settings & Backup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       </div>
@@ -2558,13 +2455,6 @@ select option {
   </button>
 </nav>
 
-<div id="cyp" role="dialog" aria-modal="true" aria-label="Cycle tracking" aria-hidden="true" inert>
-  <div class="cyp-bar"><button type="button" class="cyp-ib" data-a="cypClose" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>Cycle tracking</b><button type="button" class="cyp-ib" data-a="cypToday" aria-label="Jump to today"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></button></div>
-  <div id="cyp-main"></div>
-  <div id="cyp-cta"><button type="button" class="cyp-pill" data-a="cyEnter">Enter period</button></div>
-  <div id="cyp-en" inert></div>
-</div>
-
 <div id="scrim"></div>
 <div id="sheet" role="dialog" aria-modal="true">
   <div id="grab"><i></i><b id="st"></b></div>
@@ -2574,7 +2464,7 @@ select option {
 </div>
 
 <script>
-const APP_VER = 'v36';
+const APP_VER = 'v39';
 const $ = s => document.querySelector(s),
       RM = matchMedia('(prefers-reduced-motion:reduce)');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)),
@@ -2698,7 +2588,7 @@ function sanitizeData(d) {
       if (Object.keys(o).length) cleanDays[k] = o;
     });
     const starts = (Array.isArray(d.cyc.starts) ? d.cyc.starts : []).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x));
-    d.cyc = { on: d.cyc.on ? 1 : 0, starts, mig: d.cyc.mig ? 1 : 0, days: cleanDays, baseLen: clamp(Math.round(+d.cyc.baseLen || 28), 21, 40), basePer: clamp(Math.round(+d.cyc.basePer || 5), 2, 10) };
+    d.cyc = { on: d.cyc.on ? 1 : 0, starts, days: cleanDays, baseLen: clamp(Math.round(+d.cyc.baseLen || 28), 21, 40), basePer: clamp(Math.round(+d.cyc.basePer || 5), 2, 10) };
   } else {
     d.cyc = { on: 0, starts: [], days: {}, baseLen: 28, basePer: 5 };
   }
@@ -3044,9 +2934,12 @@ function updateStatsOnly() {
 function syncGreeting() {
   const dStr = new Date().toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
   const hr = new Date().getHours();
-  const hiStr = (hr < 5 ? 'Sweet dreams' : hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + (S.prof && S.prof.name ? ', ' + S.prof.name : '') + ' ✨';
+  const part = hr < 5 ? 'Good Night' : hr < 12 ? 'Good Morning' : hr < 17 ? 'Good Afternoon' : 'Good Evening';
+  const name = S.prof && S.prof.name ? S.prof.name.trim() : '';
   document.querySelectorAll('.date-lbl').forEach(el => el.textContent = dStr);
-  document.querySelectorAll('.hi-lbl').forEach(el => el.textContent = hiStr);
+  document.querySelectorAll('.hi-lbl').forEach(el => {
+    el.innerHTML = name ? `${part} <span class="hi-nm">${esc(name)}</span> 🎀` : `${part} 🎀`;
+  });
 }
 function render() {
   const D = getPlan(S.pd);
@@ -3239,33 +3132,7 @@ function syncHeader() {
   if ($('#hd-back')) $('#hd-back').classList.toggle('on', isProf);
   if ($('#hd-prof')) $('#hd-prof').hidden = isProf;
   if ($('#hd-cfg')) $('#hd-cfg').hidden = false;
-  syncCycleBtn();
-}
-/* Header cycle button: drop icon, phase-coloured progress ring, day / countdown badge, live aria-label */
-function syncCycleBtn() {
-  const b = $('#hd-cyc'); if (!b) return;
-  const prg = b.querySelector('.cy-prg'), bd = $('#cy-bdg');
-  const ci = cyInfo(localDay());
-  let st = 'none', txt = '+', pct = 0, label = 'Cycle tracker. Log your first period';
-  if (ci) {
-    pct = clamp(ci.day / ci.len, 0, 1);
-    if (ci.onPeriod) { st = 'per'; txt = 'D' + ci.day; label = `Cycle day ${ci.day}, on your period. Open cycle tracker`; }
-    else if (ci.next <= 0) { st = 'late'; txt = '!'; label = ci.next === 0 ? 'Period due today. Open cycle tracker' : `Period is ${-ci.next} day${ci.next === -1 ? '' : 's'} late. Open cycle tracker`; }
-    else {
-      st = ({ Follicular: 'fol', Ovulation: 'ovu', Luteal: 'lut' })[ci.ph[0]] || 'fol';
-      txt = ci.next + 'd';
-      label = `${ci.ph[0]} phase. Next period in ${ci.next} day${ci.next === 1 ? '' : 's'}. Open cycle tracker`;
-    }
-  }
-  const sig = st + txt;
-  b.classList.remove('cy-none', 'cy-fol', 'cy-ovu', 'cy-lut', 'cy-late');
-  b.classList.toggle('on-per', st === 'per');
-  if (st !== 'per') b.classList.add('cy-' + st);
-  prg.style.strokeDasharray = (pct * 87.96).toFixed(2) + ' 87.96';
-  bd.textContent = txt;
-  b.setAttribute('aria-label', label);
-  if (b.dataset.sig && b.dataset.sig !== sig) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); setTimeout(() => b.classList.remove('pop'), 600); }
-  b.dataset.sig = sig;
+  if ($('#hd-cyc')) $('#hd-cyc').classList.toggle('on-per', isPeriodDay(wd()));
 }
 const sync = () => {
   PGS.forEach((p, i) => {
@@ -3529,9 +3396,7 @@ const weekDateStr = dayIdx => dAdd(localDay(), dayIdx - wd());
 function cyEnsureDays() {
   S.cyc = S.cyc || { on: 0, starts: [], days: {}, baseLen: 28, basePer: 5 };
   S.cyc.days = S.cyc.days || {};
-  if (!S.cyc.mig) {
-    S.cyc.mig = 1;
-    if (Array.isArray(S.cyc.starts) && S.cyc.starts.length && !Object.values(S.cyc.days).some(x => x && x.p)) {
+  if (Array.isArray(S.cyc.starts) && S.cyc.starts.length && !Object.values(S.cyc.days).some(x => x && x.p)) {
     const per = S.cyc.basePer || 5, td = localDay();
     S.cyc.starts.forEach(st => {
       for (let k = 0; k < per; k++) {
@@ -3539,10 +3404,8 @@ function cyEnsureDays() {
         if (ds <= td) S.cyc.days[ds] = Object.assign(S.cyc.days[ds] || {}, { p: 1 });
       }
     });
-    }
   }
 }
-function cySyncStarts() { S.cyc.starts = []; S.cyc.starts = cyEpisodes().map(e => e.start); }
 function cyEpisodes() {
   cyEnsureDays();
   const pDays = Object.keys(S.cyc.days).filter(k => S.cyc.days[k] && S.cyc.days[k].p).sort();
@@ -4714,157 +4577,6 @@ function jumpNow(auto) {
 setInterval(() => { if (!RTBUSY && !document.hidden) renderRoutine(); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !RTBUSY) renderRoutine(); });
 
-/* ===== Cycle tracking page (full screen, Samsung-style) ===== */
-let cypOn = 0, enOpen = 0, cyEnSel = new Set(), cyEnInit = '', cyEnYr = 0, cyEnMo = 0, enDrag = null;
-const cyDs = dt => { const p = x => String(x).padStart(2, '0'); return dt.getFullYear() + '-' + p(dt.getMonth() + 1) + '-' + p(dt.getDate()); };
-const cyFmt = (d, o) => new Date(d + 'T12:00:00').toLocaleDateString(undefined, o);
-const cyDM = { day: 'numeric', month: 'short' }, cyWDM = { weekday: 'short', day: 'numeric', month: 'short' };
-const cyRange = (a, b) => { if (a === b) return cyFmt(a, cyDM); if (a.slice(5, 7) !== b.slice(5, 7)) return cyFmt(a, cyDM) + '–' + cyFmt(b, cyDM); const fb = cyFmt(b, cyDM), da = +a.slice(8), db = +b.slice(8); return /^\d/.test(fb) ? da + '–' + fb : cyFmt(a, cyDM) + '–' + db; };
-function cyGrid(yr, mo) {
-  const lead = new Date(yr, mo, 1).getDay(), dim = new Date(yr, mo + 1, 0).getDate(), rows = Math.ceil((lead + dim) / 7), cells = [];
-  for (let i = 0; i < rows * 7; i++) { const dt = new Date(yr, mo, 1 - lead + i); cells.push({ ds: cyDs(dt), n: dt.getDate(), pad: dt.getMonth() !== mo }); }
-  return cells;
-}
-function cyMaps(ci) {
-  const pred = new Set(), fert = new Set(), ovu = new Set(), predStart = new Set(), wins = [];
-  if (ci) {
-    const last = ci.eps[ci.eps.length - 1].start, starts = ci.eps.slice(-6).map(e => e.start);
-    for (let k = 1; k <= 6; k++) starts.push(dAdd(last, k * ci.len));
-    starts.forEach(s => {
-      for (let j = ci.ovDay - 6; j <= ci.ovDay; j++) fert.add(dAdd(s, j));
-      ovu.add(dAdd(s, ci.ovDay - 1));
-      wins.push({ fs: dAdd(s, ci.ovDay - 6), fe: dAdd(s, ci.ovDay), ov: dAdd(s, ci.ovDay - 1) });
-    });
-    for (let k = 1; k <= 6; k++) { const s = dAdd(last, k * ci.len); predStart.add(s); for (let j = 0; j < ci.perLen; j++) pred.add(dAdd(s, j)); }
-  }
-  return { pred, fert, ovu, predStart, wins };
-}
-function cypMascot(k) {
-  const face = col => `<path d="M23 33q3 3 6 0M35 33q3 3 6 0M29 39q3 3 6 0" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="38" r="3" fill="#ff7aa6" opacity=".55"/><circle cx="45" cy="38" r="3" fill="#ff7aa6" opacity=".55"/>`;
-  if (k === 'per' || k === 'pred' || k === 'late') return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="cmP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3cf"/><stop offset="1" stop-color="#ff5c93"/></linearGradient></defs><path d="M32 7c4 0 6 3 8 7 9 3 17 9 17 20 0 12-10 21-25 21S7 46 7 34c0-11 8-17 17-20 2-4 4-7 8-7z" fill="url(#cmP)"/>${face('#8a2b52')}</svg>`;
-  if (k === 'fert') { let pt = ''; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; pt += `<circle cx="${(32 + 17 * Math.cos(a)).toFixed(1)}" cy="${(32 + 17 * Math.sin(a)).toFixed(1)}" r="10.5"/>`; } return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="cmF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7a6ff"/><stop offset="1" stop-color="#8a55ff"/></linearGradient></defs><g fill="url(#cmF)">${pt}<circle cx="32" cy="32" r="19"/></g>${face('#3d1f8a')}</svg>`; }
-  let pe = ''; for (let i = 0; i < 5; i++) pe += `<ellipse cx="32" cy="21" rx="5.5" ry="9" transform="rotate(${i * 72} 32 32)"/>`;
-  return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#cdbfd6"/><g fill="#fff">${pe}</g><circle cx="32" cy="32" r="4" fill="#cdbfd6"/></svg>`;
-}
-function cyDayCardHtml(td) {
-  const c = S.cyc, selRec = c.days[cySelDate] || {}, isFuture = cySelDate > td;
-  const selLbl = cySelDate === td ? 'Today' : cyFmt(cySelDate, cyWDM);
-  const hasAny = !!(selRec.p || selRec.fl || (selRec.sy && selRec.sy.length));
-  return `<div class="cyp-card cyp-daycard"><div class="cy-dayhd"><b>📅 ${selLbl}</b>${isFuture ? '<span style="font-size:11.5px;color:var(--mu);font-weight:700">Future date</span>' : `<div style="display:flex;gap:5px;align-items:center">${hasAny ? `<button type="button" class="note-pill" data-a="cyClearDay" data-d="${cySelDate}">Clear</button>` : ''}<button type="button" class="note-pill ${selRec.p ? 'has' : ''}" data-a="cyTogPer" data-d="${cySelDate}">${selRec.p ? '✓ Period day' : '＋ Period day'}</button></div>`}</div>${isFuture ? '' : `<div class="swp-l" style="margin:4px 8px 6px">Flow</div><div class="chips" style="margin:0 8px 8px">${CY_FLOWS.map(([v, lb]) => `<button type="button" class="chip ${selRec.fl === v ? 'sel' : ''}" data-a="cyFlow" data-d="${cySelDate}" data-v="${v}">${lb}</button>`).join('')}</div><div class="swp-l" style="margin:4px 8px 6px">Symptoms</div><div class="chips" style="margin:0 8px">${CY_SYMS.map(sy => `<button type="button" class="chip ${(selRec.sy || []).includes(sy) ? 'sel' : ''}" data-a="cySym" data-d="${cySelDate}" data-v="${sy}">${sy}</button>`).join('')}</div>`}</div>`;
-}
-function cypRenderMain() {
-  cyEnsureDays();
-  const td = localDay(), ci = cyInfo(td), c = S.cyc, m = cyMaps(ci);
-  let k = 'none', title = 'Track your cycle', sub = '<span>Log your period to see predictions</span>';
-  if (ci) {
-    const dayT = `Cycle day ${ci.day}`, dt = cyFmt(td, cyWDM);
-    sub = `<span>${dt}</span><i></i>${dayT}`;
-    if (ci.onPeriod) { k = 'per'; title = 'On your period'; }
-    else if (ci.day > 90) { k = 'old'; title = 'Log your latest period'; sub = `<span>${dt}</span><i></i>Last period ${cyFmt(ci.eps[ci.eps.length - 1].start, cyDM)}`; }
-    else if (m.pred.has(td)) { k = 'pred'; title = 'Predicted period'; }
-    else if (ci.next <= 0) { k = 'late'; title = `Period is ${-ci.next} day${ci.next === -1 ? '' : 's'} late`; }
-    else if (m.fert.has(td)) { k = 'fert'; title = 'Predicted fertile window'; sub = `<span>Today</span><i></i>${dayT}`; }
-    else { k = 'nxt'; title = `Next period in ${ci.next} day${ci.next === 1 ? '' : 's'}`; }
-  }
-  const p = $('#cyp'); p.className = p.className.replace(/\bk-\w+/g, '').trim() + ' k-' + k;
-  const cells = cyGrid(cyViewYr, cyViewMo);
-  const bandOf = ds => (c.days[ds] && c.days[ds].p) ? 'per' : m.pred.has(ds) ? 'pred' : m.fert.has(ds) ? 'fert' : '';
-  const bands = cells.map(x => x.pad ? '' : bandOf(x.ds));
-  const grid = cells.map((x, i) => {
-    if (x.pad) return `<span class="cm-c pad"><span class="n">${x.n}</span></span>`;
-    const b = bands[i], rec = c.days[x.ds] || {};
-    const nc = ['n', b === 'fert' && m.ovu.has(x.ds) ? 'ovu' : '', b !== 'per' && m.predStart.has(x.ds) ? 'pst' : '', x.ds === td ? 'td' : '', x.ds === cySelDate ? 'pick' : '', (rec.fl || (rec.sy && rec.sy.length)) ? 'sym' : ''].filter(Boolean).join(' ');
-    return `<button type="button" class="cm-c${b ? ' b-' + b : ''}${b && bands[i - 1] !== b ? ' bs' : ''}${b && bands[i + 1] !== b ? ' be' : ''}" data-a="cySel" data-d="${x.ds}" aria-label="${cyFmt(x.ds, { weekday: 'long', day: 'numeric', month: 'long' })}"><span class="${nc}">${x.n}</span></button>`;
-  }).join('');
-  const moT = cyFmt(cyViewYr + '-' + String(cyViewMo + 1).padStart(2, '0') + '-15', { month: 'long', year: cyViewYr === new Date().getFullYear() ? undefined : 'numeric' });
-  let leg = '', reg = '', hist = '';
-  if (ci) {
-    const lastEp = ci.eps[ci.eps.length - 1], win = m.wins.find(w => w.fe >= td) || m.wins[m.wins.length - 1];
-    leg = `<div class="cm-leg"><div class="cm-li" style="--lc:var(--ac)"><small>Period</small><b>${cyRange(lastEp.start, lastEp.end)}</b></div><div class="cm-li" style="--lc:#9b6bff"><small>Predicted fertile window</small><b>${cyRange(win.fs, win.fe)}</b></div><div class="cm-li" style="--lc:#6e3bc7"><small>Predicted ovulation</small><b>${cyFmt(win.ov, cyWDM)}</b></div><div class="cm-li" style="--lc:#c2335f"><small>Predicted next period</small><b>${cyFmt(ci.nextStart, cyWDM)}</b></div></div>`;
-    const gaps = []; for (let i = 1; i < ci.eps.length; i++) gaps.push(dDiff(ci.eps[i - 1].start, ci.eps[i].start));
-    const hasGap = gaps.length > 0, shift = hasGap ? gaps[gaps.length - 1] - ci.len : 0;
-    const pl = ok => `<span class="pl${ok ? '' : ' x'}">${ok ? 'Typical' : 'Atypical'}</span>`;
-    reg = `<div class="cyp-card cyp-reg"><h3>Cycle regularity</h3><div class="rg3"><div><small>Avg. cycle</small><b>${ci.len}<em>days</em></b>${pl(ci.len >= 21 && ci.len <= 35)}</div><div><small>Avg. period</small><b>${ci.perLen}<em>days</em></b>${pl(ci.perLen >= 2 && ci.perLen <= 7)}</div><div><small>Latest shift</small><b>${hasGap ? (shift > 0 ? '+' : '') + shift : '–'}<em>days</em></b>${hasGap ? pl(Math.abs(shift) <= 2) : '<span class="pl">Learning</span>'}</div></div></div>`;
-    const eps = [...ci.eps].reverse().slice(0, 6);
-    hist = `<div class="cyp-card"><h3 class="hh">Past periods</h3><div class="cy-hist">${eps.map((ep, idx) => { const prev = eps[idx + 1], cLen = prev ? dDiff(prev.start, ep.start) : null, pLen = dDiff(ep.start, ep.end) + 1; return `<div class="cy-hrow"><span><b>${cyFmt(ep.start, { day: 'numeric', month: 'short', year: 'numeric' })}</b> · ${pLen}d period</span><span style="display:flex;align-items:center;gap:6px"><small style="color:var(--mu);font-weight:700">${cLen ? cLen + 'd cycle' : 'Latest'}</small><button type="button" class="x" data-a="cyDelEp" data-s="${ep.start}" data-e="${ep.end}" aria-label="Delete this period" style="padding:2px 6px;font-size:13px">✕</button></span></div>`; }).join('')}</div></div>`;
-  }
-  $('#cyp-main').innerHTML = `<div class="cyp-hero"><div><h2>${title}</h2><div class="cyp-sub">${sub}</div></div><div class="cyp-mas">${cypMascot(k)}</div></div>
-    <div class="cyp-card"><div class="cm-hd"><button type="button" data-a="cyMo" data-d="-1" aria-label="Previous month">‹</button><b>${moT}</b><button type="button" data-a="cyMo" data-d="1" aria-label="Next month">›</button></div><div class="cm-g">${grid}</div>${leg}</div>
-    ${cySelDate ? cyDayCardHtml(td) : ''}${reg}${hist}<p class="cyp-note">Stored privately on this device. Estimates only, not medical advice.</p>`;
-}
-function cyRefresh() { if (cypOn) cypRenderMain(); else if (isOpen && cfg === SH.cyc) $('#sf').innerHTML = renderCycleSheetHtml(); }
-function cypOpen() {
-  const n = new Date(); cyViewYr = n.getFullYear(); cyViewMo = n.getMonth(); cySelDate = '';
-  cypOn = 1; cypRenderMain();
-  const p = $('#cyp'); p.removeAttribute('inert'); p.setAttribute('aria-hidden', 'false');
-  $('#cyp-main').scrollTop = 0; void p.offsetWidth; p.classList.add('on');
-  try { history.pushState({ cyp: 1 }, ''); } catch (_) {}
-  const bk = p.querySelector('.cyp-ib'); if (bk) bk.focus({ preventScroll: true });
-}
-function cypClose(fromPop) {
-  const steps = enOpen ? 2 : 1;
-  if (enOpen) cyEnClose(true);
-  cypOn = 0; const p = $('#cyp'); p.classList.remove('on'); p.setAttribute('inert', ''); p.setAttribute('aria-hidden', 'true'); cySelDate = '';
-  if (!fromPop) { if (history.state && history.state.cyp) { try { history.go(-steps); } catch (_) {} } const hb = $('#hd-cyc'); if (hb) hb.focus({ preventScroll: true }); }
-}
-function cyEnOpen() {
-  cyEnsureDays();
-  cyEnSel = new Set(Object.keys(S.cyc.days).filter(k => S.cyc.days[k] && S.cyc.days[k].p));
-  cyEnInit = [...cyEnSel].sort().join();
-  const n = new Date(); cyEnYr = n.getFullYear(); cyEnMo = n.getMonth();
-  enOpen = 1; cypRenderEnter();
-  const e = $('#cyp-en'); e.removeAttribute('inert'); void e.offsetWidth; e.classList.add('on');
-  try { history.pushState({ cyp: 2 }, ''); } catch (_) {}
-}
-function cyEnClose(fromPop) {
-  const was = enOpen; enOpen = 0; enDrag = null; const e = $('#cyp-en'); e.classList.remove('on'); e.setAttribute('inert', '');
-  if (was && !fromPop && history.state && history.state.cyp === 2) { try { history.back(); } catch (_) {} }
-}
-addEventListener('popstate', () => { const st = history.state; if (enOpen && !(st && st.cyp === 2)) cyEnClose(true); if (cypOn && !(st && st.cyp)) cypClose(true); });
-function cypRenderEnter() {
-  const first = new Date(cyEnYr, cyEnMo, 1);
-  const ttl = first.toLocaleDateString(undefined, { month: 'long', year: cyEnYr === new Date().getFullYear() ? undefined : 'numeric' });
-  const wds = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((w, i) => `<span${i === 0 ? ' class="su"' : ''}>${w}</span>`).join('');
-  $('#cyp-en').innerHTML = `<h2 class="en-t">Enter period</h2><div class="cyp-card en-card"><div class="cm-hd"><button type="button" data-a="cyEnMo" data-d="-1" aria-label="Previous month">‹</button><b>${ttl}</b><button type="button" data-a="cyEnMo" data-d="1" aria-label="Next month">›</button></div><div class="en-wd">${wds}</div><div class="en-grid" id="en-grid"></div></div><div class="en-act"><button type="button" data-a="cyEnCancel">Cancel</button><i></i><button type="button" id="en-save" data-a="cyEnSave">Save</button></div>`;
-  cypPaintEnter();
-}
-function cypPaintEnter() {
-  const td = localDay(), g = $('#en-grid'); if (!g) return;
-  g.innerHTML = cyGrid(cyEnYr, cyEnMo).map(x => {
-    const fut = !x.pad && x.ds > td, dis = x.pad || fut, sel = !x.pad && cyEnSel.has(x.ds), first = sel && !cyEnSel.has(dAdd(x.ds, -1));
-    return `<button type="button" class="en-d${x.pad ? ' pad' : ''}${fut ? ' fut' : ''}${sel ? (first ? ' s1' : ' s2') : ''}${x.ds === td ? ' td' : ''}" data-d="${x.ds}"${dis ? ' disabled' : ''} aria-pressed="${sel}"><span class="n">${x.n}</span></button>`;
-  }).join('');
-  const dirty = [...cyEnSel].sort().join() !== cyEnInit, sv = $('#en-save');
-  if (sv) { sv.classList.toggle('dis', !dirty); sv.disabled = !dirty; }
-}
-function cyEnApply(ds, mode) { if (mode === 'add') cyEnSel.add(ds); else cyEnSel.delete(ds); vib(6); cypPaintEnter(); }
-function cyEnSave() {
-  cyEnsureDays();
-  const snap = JSON.stringify(S.cyc), days = S.cyc.days;
-  Object.keys(days).forEach(k => { if (days[k] && days[k].p && !cyEnSel.has(k)) { delete days[k].p; delete days[k].fl; if (!Object.keys(days[k]).length) delete days[k]; } });
-  cyEnSel.forEach(k => { const r = days[k] || {}; r.p = 1; days[k] = r; });
-  S.cyc.on = 1; cySyncStarts();
-  save(); render(); cyEnClose(); cypRenderMain();
-  showToast('Period saved 💗', () => { S.cyc = JSON.parse(snap); save(); render(); cyRefresh(); });
-}
-document.addEventListener('pointerdown', e => {
-  const d = e.target.closest && e.target.closest('#cyp-en .en-d:not([disabled])'); if (!d) return;
-  const ds = d.dataset.d; enDrag = { mode: cyEnSel.has(ds) ? 'del' : 'add', last: ds };
-  try { $('#en-grid').setPointerCapture(e.pointerId); } catch (_) {}
-  cyEnApply(ds, enDrag.mode);
-});
-document.addEventListener('pointermove', e => {
-  if (!enDrag) return;
-  const el = document.elementFromPoint(e.clientX, e.clientY), d = el && el.closest && el.closest('#cyp-en .en-d:not([disabled])');
-  if (d && d.dataset.d !== enDrag.last) { enDrag.last = d.dataset.d; cyEnApply(d.dataset.d, enDrag.mode); }
-});
-['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => { enDrag = null; }));
-document.addEventListener('click', e => {
-  const d = e.target.closest && e.target.closest('#cyp-en .en-d:not([disabled])');
-  if (d && e.detail === 0) cyEnApply(d.dataset.d, cyEnSel.has(d.dataset.d) ? 'del' : 'add');
-});
-addEventListener('keydown', e => { if (e.key === 'Escape' && cypOn) { if (enOpen) cyEnClose(); else cypClose(); } });
-
 function renderCycleSheetHtml() {
   cyEnsureDays();
   const td = localDay();
@@ -5392,29 +5104,26 @@ document.addEventListener('click', e => {
   if (a === 'msdel') { S.sm.splice(+b.dataset.i, 1); save(); fdSearch(); return; }
   if (a === 'snd') { S.mute = S.mute ? 0 : 1; save(); if ($('#cfg_snd_lbl')) $('#cfg_snd_lbl').textContent = S.mute ? 'Off' : 'On'; showToast(S.mute ? 'Sounds muted 🔕' : 'Sounds & haptics on 🔔'); if (!S.mute) { beep(); } return; }
   if (a === 'gm') { S.gm = b.dataset.v; save(); $('#gm_ch').innerHTML = gmChips(); $('#gm_n').innerHTML = gmNote(); render(); return; }
-  if (a === 'cypClose') return cypClose();
-  if (a === 'cypToday') { const n = new Date(); cyViewYr = n.getFullYear(); cyViewMo = n.getMonth(); cySelDate = ''; return cypRenderMain(); }
-  if (a === 'cyEnter') return cyEnOpen();
-  if (a === 'cyEnCancel') return cyEnClose();
-  if (a === 'cyEnSave') return cyEnSave();
-  if (a === 'cyEnMo') { const dt = new Date(cyEnYr, cyEnMo + (+b.dataset.d), 1); cyEnYr = dt.getFullYear(); cyEnMo = dt.getMonth(); return cypRenderEnter(); }
-  if (a === 'cyOpen') return cypOpen();
+  if (a === 'cyOpen') {
+    const n = new Date();
+    cyViewYr = n.getFullYear(); cyViewMo = n.getMonth(); cySelDate = localDay();
+    return openSheet('cyc');
+  }
   if (a === 'cyToday') {
     const n = new Date();
     cyViewYr = n.getFullYear(); cyViewMo = n.getMonth(); cySelDate = localDay();
-    cyRefresh();
+    $('#sf').innerHTML = renderCycleSheetHtml();
     return;
   }
   if (a === 'cyMo') {
     const dt = new Date(cyViewYr, cyViewMo + (+b.dataset.d), 1);
     cyViewYr = dt.getFullYear(); cyViewMo = dt.getMonth();
-    cyRefresh();
+    $('#sf').innerHTML = renderCycleSheetHtml();
     return;
   }
   if (a === 'cySel') {
-    cySelDate = (cypOn && cySelDate === b.dataset.d) ? '' : b.dataset.d;
-    cyRefresh();
-    if (cypOn && cySelDate) { const dc = $('.cyp-daycard'); if (dc) dc.scrollIntoView({ block: 'nearest', behavior: RM && RM.matches ? 'auto' : 'smooth' }); }
+    cySelDate = b.dataset.d;
+    $('#sf').innerHTML = renderCycleSheetHtml();
     return;
   }
   if (a === 'cyTogPer') {
@@ -5427,12 +5136,12 @@ document.addEventListener('click', e => {
     } else {
       rec.p = 1; S.cyc.days[ds] = rec; S.cyc.on = 1;
     }
-    cySyncStarts();
+    S.cyc.starts = cyEpisodes().map(e => e.start);
     save(); render();
-    cyRefresh();
+    if (isOpen && cfg === SH.cyc) $('#sf').innerHTML = renderCycleSheetHtml();
     showToast(wasOn ? 'Removed period day' : 'Logged period day', () => {
       S.cyc = JSON.parse(snap); save(); render();
-      cyRefresh();
+      if (isOpen && cfg === SH.cyc) $('#sf').innerHTML = renderCycleSheetHtml();
     });
     return;
   }
@@ -5440,12 +5149,12 @@ document.addEventListener('click', e => {
     cyEnsureDays();
     const snap = JSON.stringify(S.cyc), ds = b.dataset.d;
     delete S.cyc.days[ds];
-    cySyncStarts();
+    S.cyc.starts = cyEpisodes().map(e => e.start);
     save(); render();
-    cyRefresh();
+    if (isOpen && cfg === SH.cyc) $('#sf').innerHTML = renderCycleSheetHtml();
     showToast('Cleared day', () => {
       S.cyc = JSON.parse(snap); save(); render();
-      cyRefresh();
+      if (isOpen && cfg === SH.cyc) $('#sf').innerHTML = renderCycleSheetHtml();
     });
     return;
   }
@@ -5458,12 +5167,12 @@ document.addEventListener('click', e => {
         if (!Object.keys(S.cyc.days[k]).length) delete S.cyc.days[k];
       }
     });
-    cySyncStarts();
+    S.cyc.starts = cyEpisodes().map(e => e.start);
     save(); render();
-    cyRefresh();
+    if (isOpen && cfg === SH.cyc) $('#sf').innerHTML = renderCycleSheetHtml();
     showToast('Removed period entry', () => {
       S.cyc = JSON.parse(snap); save(); render();
-      cyRefresh();
+      if (isOpen && cfg === SH.cyc) $('#sf').innerHTML = renderCycleSheetHtml();
     });
     return;
   }
@@ -5472,9 +5181,9 @@ document.addEventListener('click', e => {
     const ds = b.dataset.d, v = +b.dataset.v, rec = S.cyc.days[ds] || {};
     if (rec.fl === v) delete rec.fl; else { rec.fl = v; rec.p = 1; S.cyc.on = 1; }
     if (!Object.keys(rec).length) delete S.cyc.days[ds]; else S.cyc.days[ds] = rec;
-    cySyncStarts();
+    S.cyc.starts = cyEpisodes().map(e => e.start);
     save(); render();
-    cyRefresh();
+    $('#sf').innerHTML = renderCycleSheetHtml();
     return;
   }
   if (a === 'cySym') {
@@ -5485,7 +5194,7 @@ document.addEventListener('click', e => {
     if (arr.length) rec.sy = arr; else delete rec.sy;
     if (!Object.keys(rec).length) delete S.cyc.days[ds]; else S.cyc.days[ds] = rec;
     save();
-    cyRefresh();
+    $('#sf').innerHTML = renderCycleSheetHtml();
     return;
   }
 
