@@ -1,5 +1,5 @@
 /* Blushy service worker: offline app shell + font caching. Bump VERSION when you change index.html. */
-const VERSION = 'blushy-v43';
+const VERSION = 'blushy-v54';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png?v=4', './icons/icon-512.png?v=4', './icons/icon-maskable-512.png?v=4', './icons/apple-touch-icon.png?v=4'];
 
 self.addEventListener('install', e => {
@@ -24,16 +24,23 @@ self.addEventListener('fetch', e => {
   if (url.origin === location.origin) {
     if (req.mode === 'navigate') {
       // Network-first with no-cache so deploys show up; fall back to cached shell when offline or slow
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const tm = setTimeout(() => { if (ctrl) ctrl.abort(); }, 4000);
       e.respondWith(
-        Promise.race([fetch(req, { cache: 'no-cache' }), new Promise((_, rej) => setTimeout(rej, 4000))])
+        fetch(req, { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined })
           .then(res => {
+            clearTimeout(tm);
             if (res && res.ok) {
               const copy1 = res.clone(), copy2 = res.clone();
-              caches.open(VERSION).then(c => { c.put('./index.html', copy1); c.put('./', copy2); });
+              e.waitUntil(caches.open(VERSION).then(c => Promise.all([c.put('./index.html', copy1), c.put('./', copy2)])));
             }
             return res;
           })
-          .catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
+          .catch(() => {
+            clearTimeout(tm);
+            return caches.open(VERSION).then(c => c.match('./index.html').then(r => r || c.match('./')))
+              .then(r => r || caches.match('./index.html').then(x => x || caches.match('./')));
+          })
       );
       return;
     }
@@ -43,7 +50,7 @@ self.addEventListener('fetch', e => {
         fetch(req, { cache: 'no-cache' }).then(res => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(VERSION).then(c => c.put(req, copy));
+            e.waitUntil(caches.open(VERSION).then(c => c.put(req, copy)));
           }
           return res;
         }).catch(() => caches.match(req))
@@ -54,7 +61,7 @@ self.addEventListener('fetch', e => {
       caches.match(req).then(hit => hit || fetch(req).then(res => {
         if (res && res.ok) {
           const copy = res.clone();
-          caches.open(VERSION).then(c => c.put(req, copy));
+          e.waitUntil(caches.open(VERSION).then(c => c.put(req, copy)));
         }
         return res;
       }).catch(() => new Response('', { status: 503, statusText: 'Offline' })))
@@ -65,10 +72,14 @@ self.addEventListener('fetch', e => {
   if (FONT_HOSTS.includes(url.hostname)) {
     e.respondWith(caches.open(VERSION).then(c => c.match(req).then(hit => {
       const net = fetch(req).then(res => {
-        if (res && (res.ok || res.type === 'opaque')) c.put(req, res.clone());
+        if (res && (res.ok || res.type === 'opaque')) {
+          const copy = res.clone();
+          e.waitUntil(c.put(req, copy));
+        }
         return res;
       }).catch(() => hit);
-      return hit || net;
+      if (hit) { e.waitUntil(net); return hit; }
+      return net;
     })));
   }
   // everything else (YouTube etc.) goes straight to the network

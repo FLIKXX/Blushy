@@ -85,9 +85,14 @@
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
-html, body {
+html {
   height: 100%;
   height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+}
+body {
+  height: 100%;
   margin: 0;
   overflow: hidden;
 }
@@ -145,7 +150,6 @@ h1, h2, h3, .rc b, .hi-lbl, #grab b, .rt-big .nm b, .t-meta b, .nt b {
   display: flex;
   flex-direction: column;
   height: 100%;
-  height: 100dvh;
   max-width: 520px;
   margin: 0 auto;
 }
@@ -648,6 +652,8 @@ h3 {
   background: rgba(255, 92, 147, 0.10);
   color: var(--ac);
 }
+.note-pill[hidden] { display: none; }
+.ex-done-at { cursor: default; font-variant-numeric: tabular-nums; }
 
 
 
@@ -707,7 +713,7 @@ h3 {
   top: calc(16px + env(safe-area-inset-top, 0px));
   left: 50%;
   transform: translate(-50%, -22px);
-  z-index: 20;
+  z-index: 24;
   background: linear-gradient(135deg, var(--ac), var(--ok));
   color: #fff;
   padding: 9px 18px;
@@ -959,7 +965,7 @@ select option {
 #cfm {
   position: fixed;
   inset: 0;
-  z-index: 12;
+  z-index: 22;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1275,6 +1281,9 @@ select option {
 .rt-body .nm { cursor: pointer; }
 .rt-body .nm span { font-weight: 700; overflow-wrap: anywhere; }
 .rt-body .nm small { font-size: 12px; }
+.rt-lnk-meta { color: var(--ac) !important; font-weight: 800; }
+.rt-done-at { height: 24px; min-height: 24px; padding: 0 8px; font-size: 11px; margin-top: 4px; justify-self: start; }
+.chk.lnk:not(.on) { color: var(--ac); font-size: 15px; border-style: dashed; }
 .rt-prog {
   height: 5px;
   border-radius: 99px;
@@ -1556,9 +1565,6 @@ select option {
 .st-bd { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .st-bd span { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 99px; background: rgba(0, 0, 0, .05); color: var(--mu); filter: grayscale(1); opacity: .6; }
 .st-bd span.on { background: rgba(255, 92, 147, .14); color: var(--ac); filter: none; opacity: 1; }
-.cy-top { display: flex; align-items: baseline; justify-content: space-between; }
-.cy-top b { font: 700 24px 'Fredoka', system-ui, sans-serif; color: var(--ac); }
-.cy-top span { font-size: 13px; font-weight: 600; color: var(--mu); }
 
 .upd { position: fixed; left: 0; right: 0; margin: 0 auto; width: max-content; max-width: calc(100vw - 32px); bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 25; border: 0; border-radius: 99px; padding: 11px 18px; font: 700 14px 'Fredoka', system-ui, sans-serif; color: #fff; background: linear-gradient(135deg, #ff94b8, #ff5c93); box-shadow: 0 8px 22px rgba(255, 92, 147, .45); animation: updPop .45s cubic-bezier(.2, 1.35, .4, 1) both; }
 @keyframes updPop { from { transform: translateY(18px) scale(.88); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -2045,28 +2051,6 @@ select option {
 @keyframes cyPop { 0% { transform: scale(0.82); } 60% { transform: scale(1.14); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { #hd-cyc::before, #hd-cyc .cy-drop, #hd-cyc .cy-ic { animation: none !important; } }
 
-/* Real Cycle Tracking Calendar & Logger */
-.cy-hero { padding: 12px 14px; border-radius: 22px; background: linear-gradient(135deg, rgba(255, 230, 240, 0.85), rgba(242, 232, 255, 0.8)); border: 1.5px solid var(--edge); margin-bottom: 12px; }
-.cy-cal-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-.cy-cal-hd b { font: 700 15px 'Fredoka', sans-serif; color: var(--tx); }
-.cy-cal-hd button { border: 1px solid var(--sep); background: var(--fill); border-radius: 10px; width: 30px; height: 30px; font-weight: 800; color: var(--tx); }
-.cy-wds, .cy-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
-.cy-wds span { font-size: 10.5px; font-weight: 800; color: var(--mu); padding-bottom: 4px; }
-.cy-d { position: relative; height: 36px; border-radius: 12px; border: 1.5px solid transparent; background: rgba(255, 255, 255, 0.55); font-size: 12.5px; font-weight: 700; color: var(--tx); display: grid; place-content: center; padding: 0; }
-.cy-d.pad { background: none; pointer-events: none; }
-.cy-d.per { background: linear-gradient(135deg, var(--ac2), var(--ac)); color: #fff; box-shadow: 0 3px 10px rgba(255, 92, 147, 0.3); }
-.cy-d.pred { background: rgba(255, 92, 147, 0.12); border: 1.5px dashed var(--ac); color: var(--ac); }
-.cy-d.fert { background: rgba(176, 124, 255, 0.18); color: #6e3bc7; }
-.cy-d.ovu { background: rgba(176, 124, 255, 0.32); border-color: var(--ok); color: #5626ad; font-weight: 800; }
-.cy-d.td { box-shadow: inset 0 0 0 1.8px var(--tx); }
-.cy-d.sel { border-color: var(--tx) !important; transform: scale(1.06); z-index: 1; }
-.cy-d.sym::after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; opacity: 0.75; }
-.cy-leg { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 9px 0 12px; font-size: 11px; font-weight: 700; color: var(--mu); }
-.cy-leg span { display: inline-flex; align-items: center; gap: 4px; }
-.cy-leg i { width: 10px; height: 10px; border-radius: 4px; display: inline-block; }
-.cy-daybox { padding: 12px; border-radius: 20px; background: var(--fill); margin-bottom: 12px; }
-.cy-dayhd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-.cy-dayhd b { font-size: 13.5px; color: var(--tx); }
 .cy-hist { margin-top: 8px; }
 .cy-hrow { display: flex; align-items: center; justify-content: space-between; padding: 7px 2px; border-top: 1px dashed var(--sep); font-size: 12.5px; }
 .cy-hrow:first-child { border-top: 0; }
@@ -2127,7 +2111,6 @@ select option {
 .rg3 b em { font: 700 13px 'Nunito', system-ui, sans-serif; font-style: normal; color: var(--mu); margin-left: 3px; }
 .rg3 .pl { display: inline-block; margin-top: 9px; padding: 3px 12px; border-radius: 8px; font-size: 11.5px; font-weight: 800; background: rgba(155, 107, 255, 0.18); color: #5b2fb8; }
 .rg3 .pl.x { background: rgba(255, 154, 92, 0.22); color: #b3541a; }
-.cyp-card .cy-daybox { margin: 0; }
 .cyp-card h3.hh { margin: 0 8px 8px; font: 600 15px 'Fredoka', system-ui, sans-serif; }
 .cyp-note { margin: 6px 24px 0; font-size: 11px; font-weight: 600; text-align: center; color: var(--mu); }
 #cyp-cta { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; padding: 26px 0 calc(16px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--bg) 45%, transparent); pointer-events: none; }
@@ -2584,7 +2567,8 @@ select option {
 </div>
 
 <script>
-const APP_VER = 'v36';
+const APP_VER = 'v54';
+const nowTime12 = () => { const n = new Date(), h = n.getHours(); return ((h % 12) || 12) + ':' + String(n.getMinutes()).padStart(2, '0') + ' ' + (h >= 12 ? 'PM' : 'AM'); };
 const $ = s => document.querySelector(s),
       RM = matchMedia('(prefers-reduced-motion:reduce)');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)),
@@ -2687,7 +2671,7 @@ if (!S || typeof S !== 'object' || Array.isArray(S)) S = {};
 
 function sanitizeData(d) {
   const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
-  ['done', 'waters', 'notes', 'archive', 'rdone', 'skdone', 'cl', 'log', 'workouts', 'gentle', 'moods'].forEach(k => d[k] = obj(d[k]));
+  ['done', 'doneAt', 'waters', 'archive', 'rdone', 'rdoneAt', 'skdone', 'cl', 'log', 'workouts', 'gentle', 'moods'].forEach(k => d[k] = obj(d[k]));
   Object.keys(d.log).forEach(k => { d.log[k] = Array.isArray(d.log[k]) ? d.log[k].filter(e => e && Array.isArray(e.b) && e.b.length === 4 && e.b.every(v => typeof v === 'number') && typeof e.g === 'number' && typeof e.n === 'string') : []; });
   Object.keys(d.workouts).forEach(k => {
     const w = d.workouts[k];
@@ -2726,8 +2710,8 @@ function initOrMigrate() {
   const curWk = isoWeekKey(), curDay = new Date().toDateString(), todayIdx = wd();
   S.goal = S.goal === 1800 && S.v !== 4 ? 0 : (S.goal || 0);
   S.done = S.done || {};
+  S.doneAt = S.doneAt || {};
   S.waters = S.waters || {};
-  S.notes = S.notes || {};
   S.workouts = S.workouts || {};
   S.weights = Array.isArray(S.weights) ? S.weights : [];
   S.prof = S.prof && typeof S.prof === 'object' ? S.prof : {};
@@ -2747,6 +2731,7 @@ function initOrMigrate() {
   S.rp = S.sp = S.pd = S.mp = sharedDay;
   S.routine = Array.isArray(S.routine) ? S.routine : [];
   S.rdone = S.rdone && typeof S.rdone === 'object' && !Array.isArray(S.rdone) ? S.rdone : {};
+  S.rdoneAt = S.rdoneAt && typeof S.rdoneAt === 'object' && !Array.isArray(S.rdoneAt) ? S.rdoneAt : {};
   if (!Array.isArray(S.skin)) {
     const all = [0, 1, 2, 3, 4, 5, 6];
     S.skin = [
@@ -2772,11 +2757,11 @@ function roll() {
   const curWk = isoWeekKey(), curDay = new Date().toDateString(), todayIdx = wd();
   let changed = 0;
   if (S.wk && S.wk !== curWk) {
-    S.lw = weekSummary(); S.lw.wk = S.wk; setTimeout(() => showToast('Your weekly summary is ready 📊'), 2500);
-    S.archive[S.wk] = { done: { ...S.done }, log: { ...S.log }, waters: { ...S.waters }, rdone: { ...S.rdone }, skdone: { ...S.skdone }, moods: { ...S.moods }, gentle: { ...S.gentle } };
+    S.lw = weekSummary(S.wk); S.lw.wk = S.wk; setTimeout(() => showToast('Your weekly summary is ready 📊'), 2500);
+    S.archive[S.wk] = { done: { ...S.done }, doneAt: { ...S.doneAt }, log: { ...S.log }, waters: { ...S.waters }, rdone: { ...S.rdone }, rdoneAt: { ...S.rdoneAt }, skdone: { ...S.skdone }, moods: { ...S.moods }, gentle: { ...S.gentle } };
     const archKeys = Object.keys(S.archive).sort();
     while (archKeys.length > 8) delete S.archive[archKeys.shift()];
-    S.done = {}; S.waters = {}; S.log = {}; S.rdone = {}; S.skdone = {}; S.moods = {}; S.gentle = {};
+    S.done = {}; S.doneAt = {}; S.waters = {}; S.log = {}; S.rdone = {}; S.rdoneAt = {}; S.skdone = {}; S.moods = {}; S.gentle = {};
     S.wk = curWk;
     changed = 1;
   }
@@ -2916,8 +2901,8 @@ const PR = [
   { t: 'Sat · Abs & Light Cardio (Repeat)', n: 'Rest 30–45 s', r: '30–45 s', rs: 40, e: AB_EX },
   { t: 'Sun · Active Recovery', n: 'No resistance training', r: 'None', rs: 30, nr: 1, e: [['Leisurely walk', 1, '20–30 min', 'Outdoors at an easy, conversational pace.'], ['Gentle stretching', 1, '5–10 min', 'Chest doorway stretch, hip flexor lunge, seated hamstring, and cat-cow.']] }
 ];
-const gKey = (day = wd()) => isoWeekKey() + '-' + day;
-const isGentle = (day = wd()) => !!(S.gentle && S.gentle[gKey(day)]);
+const gKey = (day = wd(), wk = isoWeekKey()) => wk + '-' + day;
+const isGentle = (day = wd(), wk = isoWeekKey()) => !!(S.gentle && S.gentle[gKey(day, wk)]);
 const GENTLE_PLAN = {
   t: 'Gentle Day · Rest & Flow',
   n: 'No pressure today',
@@ -2932,7 +2917,8 @@ const GENTLE_PLAN = {
 };
 const EX_PAIR = { 0: 3, 1: 4, 2: 5, 3: 0, 4: 1, 5: 2 };
 const getRawPlan = i => (S.workouts && S.workouts[i]) ? S.workouts[i] : PR[i];
-const getPlan = i => isGentle(i) ? GENTLE_PLAN : getRawPlan(i);
+const getPlan = (i, wk = isoWeekKey()) => isGentle(i, wk) ? GENTLE_PLAN : getRawPlan(i);
+const exKey = (day, j, plan = getPlan(day)) => (plan && plan.gentle ? 'g' : '') + day + '-' + j;
 const ensurePlan = i => {
   S.workouts = S.workouts || {};
   if (!S.workouts[i]) S.workouts[i] = { ...PR[i], e: PR[i].e.map(x => [...x]) };
@@ -3015,8 +3001,8 @@ let cur = 0, activeExIdx = -1, exSyncOn = false;
 function updateStatsOnly() {
   const D = getPlan(S.pd),
         tot = D.e.reduce((t, e) => t + e[1], 0),
-        dn = D.e.reduce((t, e, j) => t + Math.min(e[1], S.done[S.pd + '-' + j] || 0), 0),
-        burn = Math.round(D.e.reduce((a, e, j) => a + Math.min(e[1], S.done[S.pd + '-' + j] || 0) * kps(e[0], e[6]), 0));
+        dn = D.e.reduce((t, e, j) => t + Math.min(e[1], S.done[exKey(S.pd, j, D)] || 0), 0),
+        burn = Math.round(D.e.reduce((a, e, j) => a + Math.min(e[1], S.done[exKey(S.pd, j, D)] || 0) * kps(e[0], e[6]), 0));
 
   if ($('#c1')) {
     const perOpt = isPeriodDay(S.pd) && dn === 0;
@@ -3109,12 +3095,12 @@ function render() {
   if (exAddBtn) exAddBtn.style.display = gentleOn ? 'none' : '';
   if ($('#exl')) {
     $('#exl').innerHTML = D.e.length ? D.e.map((e, j) => {
-      const k = S.pd + '-' + j,
+      const k = exKey(S.pd, j, D),
             c = Math.min(e[1], S.done[k] || 0),
             all = c === e[1],
             hold = e[4] || 0,
             kc = kps(e[0], e[6]),
-            note = S.notes[k] || '';
+            doneAt = (all && S.doneAt && S.doneAt[k]) || '';
       return `<div class="row" data-ex-row="${j}">
         <button class="chk ${all ? 'on' : ''}" data-a="exAll" data-k="${j}" aria-label="Toggle all sets">${all ? '✓' : ''}</button>
         <div class="nm">
@@ -3124,7 +3110,7 @@ function render() {
           <div class="sets-wrap">
             <div class="sets">${Array.from({ length: e[1] }, (_, i) => `<button data-a="s" data-k="${j}" data-i="${i}" class="${i < c ? 'on' : ''}" aria-label="Set ${i + 1}">${i + 1}</button>`).join('')}</div>
             <button class="note-pill has" data-a="vid" data-k="${j}" aria-label="Watch demo video">▶ Watch</button>
-            ${gentleOn ? '' : `<button class="note-pill ${note ? 'has' : ''}" data-a="note" data-k="${j}">📝 ${note ? esc(note.length > 22 ? note.slice(0, 22) + '…' : note) : 'Note'}</button>`}
+            <span class="note-pill has ex-done-at"${doneAt ? '' : ' hidden'}>🕒 ${esc(doneAt)}</span>
             ${hold ? `<button class="tmr-btn" data-a="holdTmr" data-s="${hold}" data-l="${esc(e[0])}">⏱ ${hold}s</button>` : ''}
           </div>
         </div>
@@ -3240,12 +3226,12 @@ function renderDays() {
     let ok = false;
     if (cur === 0) {
       const l = rtList(i), dd = S.rdone[wk + '-' + i] || [];
-      ok = !!(l.length && l.every(r => rtHas(dd, r._chkId)));
+      ok = !!(l.length && l.every(r => rtIsDone(r, i, dd)));
     } else if (cur === 1) {
       const l = skFor(i), dd = S.skdone[skKey(i)] || [];
       ok = !!(l.length && l.every(r => dd.includes(r.id)));
     } else if (cur === 2) {
-      const p = getPlan(i), t = p.e.reduce((a, e) => a + e[1], 0), c = p.e.reduce((a, e, j) => a + Math.min(e[1], S.done[i + '-' + j] || 0), 0);
+      const p = getPlan(i), t = p.e.reduce((a, e) => a + e[1], 0), c = p.e.reduce((a, e, j) => a + Math.min(e[1], S.done[exKey(i, j, p)] || 0), 0);
       ok = isGentle(i) || isPeriodDay(i) || (t > 0 && c === t);
     } else if (cur === 3) {
       ok = ((S.log && S.log[i]) || []).length > 0;
@@ -3308,11 +3294,11 @@ const sync = () => {
   renderDays();
 };
 let lastCur = 0, prevTab = 0;
-const tabChanged = () => {
+const tabChanged = (keepDay = false) => {
   const changed = cur !== lastCur;
   if (cur !== 4) prevTab = cur;
   lastCur = cur;
-  if (changed) {
+  if (changed && !keepDay) {
     const t = wd();
     if (S.rp !== t || S.sp !== t || S.pd !== t || S.mp !== t) {
       S.rp = S.sp = S.pd = S.mp = t;
@@ -3325,13 +3311,13 @@ const settlePg = (r = 0.28, damp = 1) => {
   const target = -cur * W;
   if (Math.abs(P.x - target) > 0.5 || Math.abs(P.v) > 2) P.to(target, damp, r);
 };
-const go = i => {
+const go = (i, keepDay = false) => {
   if (i === cur) {
     if (i === 0) jumpNow(false);
     return;
   }
   cur = i;
-  tabChanged();
+  tabChanged(keepDay);
   sync();
   P.to(-i * W, 1, 0.28);
 };
@@ -3373,7 +3359,7 @@ pg.addEventListener('pointercancel', endPg);
 
 /* ---------- Bottom Sheet ---------- */
 const sh = $('#sheet'), scrim = $('#scrim'), grab = $('#grab');
-let H = 460, isOpen = 0, cfg, sd = null, activeNoteKey = '';
+let H = 460, isOpen = 0, cfg, sd = null;
 const SS = Spring(460, y => {
   sh.style.transform = `translate3d(0,${y}px,0)`;
   scrim.style.opacity = clamp(1 - y / H, 0, 1);
@@ -3491,10 +3477,11 @@ function moodPickerHtml(day = wd()) {
 function dailyGlow(day = wd()) {
   const wk = isoWeekKey(), gentle = isGentle(day);
   const rtL = rtList(day), rtD = S.rdone[wk + '-' + day] || [];
-  const rtPct = rtL.length ? rtL.filter(r => rtHas(rtD, r._chkId)).length / rtL.length : null;
+  const rtDn = rtL.filter(r => rtIsDone(r, day, rtD)).length;
+  const rtPct = rtL.length ? rtDn / rtL.length : null;
   const skL = skFor(day), skD = S.skdone[skKey(day)] || [];
   const skPct = skL.length ? skL.filter(r => skD.includes(r.id)).length / skL.length : null;
-  const p = getPlan(day), exTot = p.e.reduce((a, e) => a + e[1], 0), exDn = p.e.reduce((a, e, j) => a + Math.min(e[1], S.done[day + '-' + j] || 0), 0);
+  const p = getPlan(day), exTot = p.e.reduce((a, e) => a + e[1], 0), exDn = p.e.reduce((a, e, j) => a + Math.min(e[1], S.done[exKey(day, j, p)] || 0), 0);
   const perDay = isPeriodDay(day);
   const exPct = (gentle || perDay) ? 1 : (exTot ? exDn / exTot : null);
   const watPct = clamp((S.waters[day] || 0) / 8, 0, 1);
@@ -3504,7 +3491,7 @@ function dailyGlow(day = wd()) {
   const total = parts.length ? Math.round(parts.reduce((a, b) => a + b, 0) / parts.length * 100) : 0;
   return {
     total, gentle,
-    rt: { dn: rtL.filter(r => rtHas(rtD, r._chkId)).length, tot: rtL.length, pct: rtPct == null ? 100 : Math.round(rtPct * 100) },
+    rt: { dn: rtDn, tot: rtL.length, pct: rtPct == null ? 100 : Math.round(rtPct * 100) },
     sk: { dn: skL.filter(r => skD.includes(r.id)).length, tot: skL.length, pct: skPct == null ? 100 : Math.round(skPct * 100) },
     ex: { dn: exDn, tot: exTot, pct: exPct == null ? 100 : Math.round(exPct * 100) },
     wat: S.waters[day] || 0,
@@ -3518,23 +3505,23 @@ function updateGlowRing() {
   ringEl.style.strokeDashoffset = (100.53 * (1 - g.total / 100)).toFixed(2);
   pctEl.textContent = g.gentle ? '☁️' : (g.total >= 100 ? '✨' : g.total + '%');
 }
-function wkStats() {
-  let wk = 0, wa = 0, lg = 0, sk = 0, rt = 0, strk = 0; const t = wd(), wkey = isoWeekKey();
+function wkStats(wkey = isoWeekKey()) {
+  let wk = 0, wa = 0, lg = 0, sk = 0, rt = 0, strk = 0; const t = wd(), isCurWk = wkey === isoWeekKey();
   for (let i = 0; i < 7; i++) {
-    const P_i = getPlan(i), tot = P_i.e.reduce((a, e) => a + e[1], 0), dn = P_i.e.reduce((a, e, j) => a + Math.min(e[1], S.done[i + '-' + j] || 0), 0);
-    if (isGentle(i) || isPeriodDay(i) || (tot && dn >= (P_i.nr ? 1 : tot))) wk++;
+    const P_i = getPlan(i, wkey), tot = P_i.e.reduce((a, e) => a + e[1], 0), dn = P_i.e.reduce((a, e, j) => a + Math.min(e[1], S.done[exKey(i, j, P_i)] || 0), 0);
+    if (isGentle(i, wkey) || (isCurWk && isPeriodDay(i)) || (tot && dn >= (P_i.nr ? 1 : tot))) wk++;
     if ((S.waters[i] || 0) >= 8) wa++;
     if (((S.log && S.log[i]) || []).length) lg++;
-    const skL = skFor(i), skD = S.skdone[skKey(i)] || [];
+    const skL = skFor(i), skD = S.skdone[skKey(i, wkey)] || [];
     if (skL.length && skL.every(r => skD.includes(r.id))) sk++;
     const rtL = rtList(i), rtD = S.rdone[wkey + '-' + i] || [];
-    if (rtL.length && rtL.every(r => rtHas(rtD, r._chkId))) rt++;
+    if (rtL.length && rtL.every(r => rtIsDone(r, i, rtD, wkey))) rt++;
   }
   for (let i = t; i >= 0 && (S.waters[i] || 0) >= 8; i--) strk++;
   return { wk, wa, lg, sk, rt, strk };
 }
-function weekSummary() {
-  const st = wkStats(); let kc = 0, pr = 0, nd = 0;
+function weekSummary(wkey = isoWeekKey()) {
+  const st = wkStats(wkey); let kc = 0, pr = 0, nd = 0;
   for (let i = 0; i < 7; i++) { const L = (S.log && S.log[i]) || []; if (!L.length) continue; nd++; L.forEach(e => { kc += e.b[0] * e.g / 100; pr += e.b[1] * e.g / 100; }); }
   const cut = Date.now() - 8 * 864e5, ws = (S.weights || []).filter(x => new Date(x.d + 'T00:00:00').getTime() >= cut);
   return { workouts: st.wk, waterDays: st.wa, logDays: st.lg, skinDays: st.sk, rtDays: st.rt, avgK: nd ? Math.round(kc / nd) : 0, avgP: nd ? Math.round(pr / nd) : 0, dW: ws.length > 1 ? Math.round((ws[ws.length - 1].w - ws[0].w) * 10) / 10 : null };
@@ -3542,9 +3529,7 @@ function weekSummary() {
 const GMS = [['cut', 'Lose gently'], ['keep', 'Maintain'], ['gain', 'Build']];
 const gmChips = () => GMS.map(([v, l]) => `<button type="button" class="bm-chip ${(S.gm || 'keep') === v ? 'on' : ''}" data-a="gm" data-v="${v}">${l}</button>`).join('');
 const gmNote = () => `Auto goal: <b>${autoGoal().toLocaleString()} kcal</b>, an estimate from your height, weight, age and workouts. For bigger changes, talk to a doctor or dietitian.`;
-const CY_FLOWS = [[1, 'Spotting'], [2, 'Light'], [3, 'Medium'], [4, 'Heavy']];
-const CY_SYMS = ['Cramps', 'Fatigue', 'Bloating', 'Headache', 'Mood swings', 'Backache', 'Cravings', 'Tender'];
-let cyViewYr = new Date().getFullYear(), cyViewMo = new Date().getMonth(), cySelDate = '';
+let cyViewYr = new Date().getFullYear(), cyViewMo = new Date().getMonth();
 
 const dAdd = (dStr, n) => {
   const dt = new Date(dStr + 'T12:00:00');
@@ -3613,14 +3598,18 @@ function cyInfo(refDate = localDay()) {
     const mean = recentGaps.reduce((a, b) => a + b, 0) / recentGaps.length;
     sd = Math.round(Math.sqrt(recentGaps.reduce((a, g) => a + (g - mean) ** 2, 0) / recentGaps.length) * 10) / 10;
   }
-  const perLens = eps.slice(0, -1).map(e => clamp(dDiff(e.start, e.end) + 1, 2, 10)).slice(-6);
+  const tdNow = localDay();
+  const compEps = eps.filter((e, idx) => idx < eps.length - 1 || dDiff(e.end, tdNow) > 1);
+  const perLens = compEps.map(e => clamp(dDiff(e.start, e.end) + 1, 2, 10)).slice(-6);
   let perLen = c.basePer || 5;
   if (perLens.length) {
     let wSum = 0, wTot = 0;
     perLens.forEach((p, idx) => { const w = idx + 1; wSum += p * w; wTot += w; });
     perLen = clamp(Math.round(wSum / wTot), 2, 10);
   }
-  const lastEp = eps[eps.length - 1], lastStart = lastEp.start;
+  const activeEps = eps.filter(e => e.start <= refDate);
+  if (!activeEps.length) return null;
+  const lastEp = activeEps[activeEps.length - 1], lastStart = lastEp.start;
   const diff = dDiff(lastStart, refDate), day = diff + 1;
   const nextStart = dAdd(lastStart, len);
   const ovOff = cyOvOff(len), ovDay = ovOff + 1;
@@ -4059,15 +4048,6 @@ const SH = {
     after: () => wlSet('cg_k', S.goal || 0),
     ok: () => { const g = wlGet('cg_k'); S.goal = g; showToast(g ? 'Goal updated 🎯' : 'Using your auto goal 🎯'); }
   },
-  note: {
-    t: 'Exercise Note & Reps 📝',
-    p: [['Hit top reps 💪', 'Hit top reps 💪'], ['+2 reps vs last wk', '+2 reps vs last wk'], ['45s hold solid', '45s hold solid'], ['Clear', '']],
-    f: () => [{ l: 'Your progression note (saved across weeks)', p: 'e.g. 3x18 reps, used 5kg dumbbell', val: S.notes[activeNoteKey] || '' }],
-    ok: v => {
-      if (v[0]) S.notes[activeNoteKey] = v[0]; else delete S.notes[activeNoteKey];
-      showToast('Note saved 📝');
-    }
-  },
   ex: {
     t: 'Edit Exercise 💪',
     customHtml: () => {
@@ -4109,9 +4089,12 @@ const SH = {
           plan.e[activeExIdx] = [...item];
           const k = dayIdx + '-' + activeExIdx;
           if ((S.done[k] || 0) > sets) S.done[k] = sets;
+          if ((S.done[k] || 0) < sets) delete S.doneAt[k];
+          else if (!S.doneAt[k]) S.doneAt[k] = nowTime12();
         } else {
           plan.e.push([...item]);
         }
+        syncLinkDoneAt(dayIdx);
       };
       applyTo(S.pd, D);
       if (pair != null) applyTo(pair, ensurePlan(pair));
@@ -4171,12 +4154,6 @@ const SH = {
       showToast(FD.edit ? 'Updated ✨' : 'Added 🍓');
       if (!FD.edit) petReact('food');
     }
-  },
-  cyc: {
-    t: 'Cycle Tracker 🌸',
-    btn: 'Done',
-    customHtml: () => renderCycleSheetHtml(),
-    ok: () => {}
   },
   meas: {
     t: 'Body Measurements 📏',
@@ -4287,7 +4264,7 @@ const SH = {
     customHtml: () => {
       const td = wd(), g = dailyGlow(td), ci = cyInfo();
       const row = (ic, nm, sub, tab) => `<div class="gl-row" data-a="glowGo" data-i="${tab}"><span class="rt-ic">${ic}</span><div class="nm"><b>${nm}</b><small>${sub}</small></div><span style="color:var(--ac);font-weight:800;font-size:13px">Go ›</span></div>`;
-      const gSub = g.gentle ? 'Active · workout swapped to gentle rest & streak protected' : (ci && ci.day <= 4 ? `Period day ${ci.day} · soften today without breaking streaks` : 'Tired or low energy? Swap workout to rest & keep your streak');
+      const gSub = g.gentle ? 'Active · workout swapped to gentle rest & streak protected' : (ci && ci.onPeriod ? `Period day ${ci.day} · soften today without breaking streaks` : 'Tired or low energy? Swap workout to rest & keep your streak');
       return `<div style="text-align:center;margin-bottom:12px"><div style="font:700 32px 'Fredoka',sans-serif;color:var(--ac)">${g.gentle ? '☁️ ' : ''}${g.total}%</div><div style="font-size:12.5px;font-weight:700;color:var(--mu)">${g.gentle ? 'Gentle Day mode · taking it easy counts too 🤍' : (g.total >= 100 ? 'Full daily glow achieved! 🎉' : 'Tap any habit below to jump right in')}</div></div>
         <button type="button" class="gentle-tog ${g.gentle ? 'on' : ''}" data-a="gentleToggle" data-d="${td}">
           <div><b>☁️ Gentle Day Mode</b><small>${gSub}</small></div>
@@ -4325,13 +4302,13 @@ function renderGuided() {
   const el = $('#gw_body'); if (!el) return;
   const D = getPlan(S.pd);
   const tot = D.e.reduce((a, e) => a + e[1], 0);
-  const dn = D.e.reduce((a, e, j) => a + Math.min(e[1], S.done[S.pd + '-' + j] || 0), 0);
-  const nextIdx = D.e.findIndex((e, j) => (S.done[S.pd + '-' + j] || 0) < e[1]);
+  const dn = D.e.reduce((a, e, j) => a + Math.min(e[1], S.done[exKey(S.pd, j, D)] || 0), 0);
+  const nextIdx = D.e.findIndex((e, j) => (S.done[exKey(S.pd, j, D)] || 0) < e[1]);
   if (nextIdx === -1) {
     el.innerHTML = `<div class="gw-box"><span class="gw-step">All ${tot} sets complete 🎉</span><div class="gw-name">You crushed today’s workout! 💖</div><p class="gw-tip">Blushy Kitty is so proud of you. Hydrate and stretch gently!</p><button type="button" class="add" data-a="gwClose" style="width:100%;margin:6px 0 0">Done ✨</button></div>`;
     return;
   }
-  const ex = D.e[nextIdx], curSet = (S.done[S.pd + '-' + nextIdx] || 0) + 1, hold = ex[4] || 0;
+  const ex = D.e[nextIdx], curSet = (S.done[exKey(S.pd, nextIdx, D)] || 0) + 1, hold = ex[4] || 0;
   const resting = TMR.run && TMR.rem > 0;
   el.innerHTML = `<div class="m-bar" style="margin-bottom:10px"><i style="width:${Math.round(dn / Math.max(1, tot) * 100)}%;background:linear-gradient(90deg,var(--ac2),var(--ok))"></i></div>
     <div class="gw-box">
@@ -4430,7 +4407,10 @@ function petNudge() {
   const st = rtState();
   if (st.cur) {
     const done = S.rdone[isoWeekKey() + '-' + t] || [];
-    if (!rtHas(done, st.cur._chkId)) return { msg: `Time for ${st.cur.n}! I believe in you 🎀`, tab: 0, mood: 'cheer' };
+    if (!rtIsDone(st.cur, t, done)) {
+      const li = rtLinkInfo(st.cur, t);
+      return { msg: `Time for ${st.cur.n}! I believe in you 🎀`, tab: li ? li.tab : 0, mood: 'cheer' };
+    }
   }
   if (hr >= 10 && w < Math.min(8, Math.floor((hr - 7) / 2))) {
     return { msg: `Psst ${name}~ let’s sip some water together (${w}/8) 💧`, tab: 3, mood: 'cheer' };
@@ -4441,10 +4421,10 @@ function petNudge() {
   if (hr < 13 && amLeft) return { msg: `Morning glow time! ${amLeft} skincare step${amLeft > 1 ? 's' : ''} left 🧴`, tab: 1, mood: 'cheer' };
   if (hr >= 19 && pmLeft) return { msg: `Wind down with your night skincare, ${name} 🌙🧴`, tab: 1, mood: 'cheer' };
 
-  const p = getPlan(t), tot = p.e.reduce((a, e) => a + e[1], 0), dn = p.e.reduce((a, e, j) => a + Math.min(e[1], S.done[t + '-' + j] || 0), 0);
+  const p = getPlan(t), tot = p.e.reduce((a, e) => a + e[1], 0), dn = p.e.reduce((a, e, j) => a + Math.min(e[1], S.done[exKey(t, j, p)] || 0), 0);
   if (tot && dn < tot && !p.nr && hr >= 8 && hr <= 21) {
-    if (ci && ci.day <= 5) return { msg: `Period day ${ci.day} — move softly or switch on Gentle Day anytime 💗`, tab: 2, mood: 'cheer' };
-    const nextEx = p.e.find((e, j) => (S.done[t + '-' + j] || 0) < e[1]);
+    if (ci && ci.onPeriod) return { msg: `Period day ${ci.day} — move softly or switch on Gentle Day anytime 💗`, tab: 2, mood: 'cheer' };
+    const nextEx = p.e.find((e, j) => (S.done[exKey(t, j, p)] || 0) < e[1]);
     return { msg: dn === 0 ? `Ready for ${nextEx ? nextEx[0] : 'today’s workout'}? Even 1 set counts! 💪` : `You’re ${dn}/${tot} sets in — keep going, ${name} 💪`, tab: 2, mood: 'cheer' };
   }
   const ws = wkStats();
@@ -4558,18 +4538,26 @@ SH.pet = {
       <div class="pet-gears" id="pet_gears">${PET_GEARS.map(([id, lb, fn]) => { const ok = fn(); return `<button type="button" class="${(S.pet.gear || 'auto') === id ? 'sel' : ''} ${ok ? '' : 'lk'}" data-a="petGear" data-v="${id}">${ok ? lb : '🔒 ' + lb.replace(/^\S+\s/, '')}</button>`; }).join('')}</div>
       <p class="nt-note" style="margin:0 0 8px;text-align:center">Tip: drag Kitty anywhere on the screen so she never blocks a button 🎀</p>`;
   },
+  after: () => petUpdateSheet(),
   ok: () => {}
 };
 
 /* ---------- Daily Routine ---------- */
 const RT_EMO = ['🌅', '🛏️', '🪥', '🚿', '🧴', '💄', '💧', '☕', '🍵', '🥣', '🍳', '🥗', '💊', '🧘‍♀️', '💪', '🚶‍♀️', '📚', '💻', '💼', '📝', '🧹', '🧺', '🍎', '🛁', '💅', '🎧', '📱', '🌙', '😴', '🌸', '🎀', '✨'];
-const RT_STARTERS = [
-  { ic: '🪥', n: 'Brush & freshen up', s: '07:30', e: '07:45' },
-  { ic: '💧', n: 'Morning water', s: '08:00', e: '08:15' },
-  { ic: '🥗', n: 'Lunch break', s: '13:00', e: '13:45' },
-  { ic: '🌙', n: 'Wind down for sleep', s: '22:00', e: '22:30' }
+const RT_LINKS = [
+  ['', 'None', '', ''],
+  ['sk_am', '☀️ Morning Skincare', 'Morning Skincare', '🧴'],
+  ['sk_pm', '🌙 Night Skincare', 'Night Skincare', '🌙'],
+  ['sk', '✨ All Skincare', 'Daily Skincare', '✨'],
+  ['ex', '💪 Exercise', 'Daily Workout', '💪']
 ];
-let activeRt = null, rtEmo = '🌸', rtDays = [0, 1, 2, 3, 4, 5, 6], RTBUSY = false;
+const RT_STARTERS = [
+  { ic: '🧴', n: 'Morning Skincare', s: '07:30', e: '07:45', link: 'sk_am' },
+  { ic: '💧', n: 'Morning water', s: '08:00', e: '08:15' },
+  { ic: '💪', n: 'Daily Workout', s: '18:00', e: '18:30', link: 'ex' },
+  { ic: '🌙', n: 'Night Skincare', s: '22:00', e: '22:15', link: 'sk_pm' }
+];
+let activeRt = null, rtEmo = '🌸', rtDays = [0, 1, 2, 3, 4, 5, 6], rtLink = '', RTBUSY = false;
 const RTSEC = $('#rtpg');
 const RS = Spring(0, y => { if (RTSEC) RTSEC.scrollTop = y; });
 RTSEC.addEventListener('pointerdown', () => RS.stop(), { passive: true });
@@ -4593,7 +4581,7 @@ function rtList(day) {
     if (e <= s) e = r.e && TM.test(r.e) ? 1440 : s + 30;
     return { ...r, _s: s, _e: Math.min(e, 1440), _chkId: String(r.id), _carry: false };
   });
-  const pv = (day + 6) % 7, carry = S.routine.filter(r => rtOk(r) && r.d.includes(pv) && r.e && TM.test(r.e) && toMin(r.e) < toMin(r.s)).map(r => ({ ...r, s: '00:00', _s: 0, _e: toMin(r.e), _chkId: r.id + '-c', _carry: true }));
+  const pv = (day + 6) % 7, carry = S.routine.filter(r => rtOk(r) && r.d.includes(pv) && r.e && TM.test(r.e) && toMin(r.e) > 0 && toMin(r.e) < toMin(r.s)).map(r => ({ ...r, s: '00:00', _s: 0, _e: toMin(r.e), _chkId: r.id + '-c', _carry: true }));
   return own.concat(carry).sort((a, b) => a._s - b._s);
 }
 function rtState() {
@@ -4616,9 +4604,64 @@ function rtDayLbl(dl) {
 function setHTML(el, h) { if (el._h !== h) { el._h = h; el.innerHTML = h; } }
 const firstEmoji = s => { s = s.trim(); if (!s) return ''; if (window.Intl && Intl.Segmenter) { for (const g of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s)) return g.segment; } return Array.from(s)[0]; };
 const rtHas = (arr, chkId) => arr.some(x => String(x) === String(chkId));
+function syncLinkDoneAt(day, wk = isoWeekKey()) {
+  S.rdoneAt = S.rdoneAt || {};
+  const setOrDel = (tag, isDone) => {
+    const lk = wk + '-' + day + '-link-' + tag;
+    if (isDone) { if (!S.rdoneAt[lk]) S.rdoneAt[lk] = nowTime12(); }
+    else delete S.rdoneAt[lk];
+  };
+  const p = getPlan(day, wk), exTot = p.e.reduce((a, e) => a + e[1], 0);
+  const exDn = p.e.reduce((a, e, j) => a + Math.min(e[1], S.done[exKey(day, j, p)] || 0), 0);
+  setOrDel('ex', exTot > 0 && exDn >= exTot);
+  const allSk = skFor(day), skD = S.skdone[skKey(day, wk)] || [];
+  [['sk_am', allSk.filter(x => x.t === 'am')], ['sk_pm', allSk.filter(x => x.t === 'pm')], ['sk', allSk]].forEach(([tag, items]) => {
+    setOrDel(tag, items.length > 0 && items.every(x => skD.includes(x.id)));
+  });
+}
+function syncAllLinkDoneAt() { for (let d = 0; d < 7; d++) syncLinkDoneAt(d); }
+function prevIsoWeekKey(wk) {
+  const m = String(wk || '').match(/^(\d{4})-W(\d{2})$/);
+  if (!m) return isoWeekKey(new Date(Date.now() - 7 * 864e5));
+  const jan4 = new Date(+m[1], 0, 4);
+  const mon = new Date(jan4.getFullYear(), 0, 4 - ((jan4.getDay() + 6) % 7) + (+m[2] - 2) * 7);
+  return isoWeekKey(mon);
+}
+function rtLinkInfo(r, day, wk = isoWeekKey()) {
+  if (!r || !r.link) return null;
+  const fromPrevWk = !!(r._carry && day === 0);
+  const d = r._carry ? (day + 6) % 7 : day;
+  const srcWk = fromPrevWk ? prevIsoWeekKey(wk) : wk;
+  const arch = fromPrevWk ? (S.archive && S.archive[srcWk]) : null;
+  const doneSrc = fromPrevWk ? ((arch && arch.done) || {}) : S.done;
+  const skSrc = fromPrevWk ? ((arch && arch.skdone) || {}) : S.skdone;
+  const atSrc = fromPrevWk ? ((arch && arch.rdoneAt) || {}) : S.rdoneAt;
+  const genSrc = fromPrevWk ? ((arch && arch.gentle) || {}) : S.gentle;
+  const lk = srcWk + '-' + d + '-link-' + r.link;
+  if (r.link === 'ex') {
+    const p = (genSrc && genSrc[gKey(d, srcWk)]) ? GENTLE_PLAN : getRawPlan(d);
+    const tot = p.e.reduce((a, e) => a + e[1], 0);
+    const dn = p.e.reduce((a, e, j) => a + Math.min(e[1], doneSrc[exKey(d, j, p)] || 0), 0);
+    const done = tot > 0 && dn >= tot;
+    return { done, doneAt: done ? ((atSrc && atSrc[lk]) || '') : '', tab: 2, lbl: 'Exercise', status: done ? '🔗 Workout complete ✓' : `🔗 Exercise · ${dn}/${tot} sets` };
+  }
+  if (r.link === 'sk_am' || r.link === 'sk_pm' || r.link === 'sk') {
+    const allSk = skFor(d);
+    const items = r.link === 'sk' ? allSk : allSk.filter(x => x.t === (r.link === 'sk_am' ? 'am' : 'pm'));
+    const skD = skSrc[skKey(d, srcWk)] || [], tot = items.length, dn = items.filter(x => skD.includes(x.id)).length;
+    const done = tot > 0 && dn >= tot;
+    const lbl = r.link === 'sk_am' ? 'Morning Skincare' : r.link === 'sk_pm' ? 'Night Skincare' : 'Skincare';
+    return { done, doneAt: done ? ((atSrc && atSrc[lk]) || '') : '', tab: 1, lbl, status: !tot ? `🔗 ${lbl} · No steps` : (done ? `🔗 ${lbl} complete ✓` : `🔗 ${lbl} · ${dn}/${tot} steps`) };
+  }
+  return null;
+}
+function rtIsDone(r, day, doneArr, wk = isoWeekKey()) {
+  const li = rtLinkInfo(r, day, wk);
+  return li ? li.done : rtHas(doneArr || [], r._chkId);
+}
 function renderRoutine() {
   const st = rtState(), L = st.list, done = S.rdone[rdKey()] || [];
-  const total = L.length, dn = L.filter(r => rtHas(done, r._chkId)).length;
+  const total = L.length, dn = L.filter(r => rtIsDone(r, S.rp, done)).length;
   syncHeader();
 
   if (cur === 0) renderDays();
@@ -4626,14 +4669,21 @@ function renderRoutine() {
   let lab = '🎀 Daily routine', ic = '🌸', ttl = 'Plan your day', sub = 'Add your routines and see what’s happening right now.';
   if (S.routine.length && !total) { lab = WKF[S.rp]; ic = '🌿'; ttl = 'Nothing planned'; sub = 'This day is free. Add a routine if you like.'; }
   else if (total && !st.isToday) { lab = WKF[S.rp]; ic = '📅'; ttl = total + ' routine' + (total > 1 ? 's' : ''); sub = 'Tap ↩ Today to see what’s on right now.'; }
-  else if (st.cur) { lab = '🎀 Right now'; ic = st.cur.ic || '🌸'; ttl = st.cur.n; sub = 'until ' + t12(minStr(st.cur._e)) + ' · ' + durTxt(st.cur._e - st.now) + ' left'; }
+  else if (st.cur) {
+    lab = '🎀 Right now'; ic = st.cur.ic || '🌸'; ttl = st.cur.n;
+    const wraps = !st.cur._carry && st.cur.e && TM.test(st.cur.e) && toMin(st.cur.e) > 0 && toMin(st.cur.e) < st.cur._s;
+    sub = 'until ' + (wraps ? t12(st.cur.e) : t12(minStr(st.cur._e))) + ' · ' + durTxt(wraps ? (1440 - st.now) + toMin(st.cur.e) : (st.cur._e - st.now)) + ' left';
+  }
   else if (st.next) { lab = '✨ Up next'; ic = st.next.ic || '🌸'; ttl = st.next.n; sub = 'at ' + t12(st.next.s) + ' · in ' + durTxt(st.next._s - st.now); }
   else if (total) { lab = '🌙 Today'; ic = '🌙'; if (dn === total) { ttl = 'All done for today'; sub = 'Rest well, you did great ✨'; } else { ttl = 'Day is wrapping up'; sub = (total - dn) + ' not ticked yet'; } }
   if ($('#rthero')) {
     $('#rthero').style.display = S.routine.length ? '' : 'none';
     if (S.routine.length) {
-      const curChk = st.cur ? rtHas(done, st.cur._chkId) : false;
-      const heroChk = st.cur ? `<button class="chk ${curChk ? 'on' : ''}" data-a="rtChk" data-chk="${st.cur._chkId}" aria-label="Mark current routine done">${curChk ? '✓' : ''}</button>` : '';
+      const curLi = st.cur ? rtLinkInfo(st.cur, S.rp) : null;
+      const curChk = st.cur ? rtIsDone(st.cur, S.rp, done) : false;
+      const heroChk = st.cur ? (curLi
+        ? `<button class="chk lnk ${curChk ? 'on' : ''}" data-a="rtGoLink" data-i="${curLi.tab}" data-l="${esc(curLi.lbl)}" aria-label="Open ${esc(curLi.lbl)}">${curChk ? '✓' : '↗'}</button>`
+        : `<button class="chk ${curChk ? 'on' : ''}" data-a="rtChk" data-chk="${st.cur._chkId}" aria-label="Mark current routine done">${curChk ? '✓' : ''}</button>`) : '';
       $('#rthero').innerHTML = `<h3><span>${lab}</span><span>${total ? dn + ' / ' + total + ' done' : ''}</span></h3>
         <div class="rt-big"><div class="rt-bic">${esc(ic)}</div><div class="nm"><b>${esc(ttl)}</b><small>${esc(sub)}</small></div>${heroChk}</div>
         ${total ? `<div class="m-bar" style="margin-top:12px"><i style="width:${Math.round(dn / total * 100)}%;background:linear-gradient(90deg,var(--ac2),var(--ok))"></i></div>` : ''}`;
@@ -4641,19 +4691,24 @@ function renderRoutine() {
   }
 
   const row = r => {
-    const isDone = rtHas(done, r._chkId), isCur = !!(st.cur && st.cur._chkId === r._chkId), past = st.isToday && r._e <= st.now;
+    const li = rtLinkInfo(r, S.rp), isDone = li ? li.done : rtHas(done, r._chkId);
+    const doneAt = li ? li.doneAt : ((isDone && S.rdoneAt && S.rdoneAt[rdKey() + '-' + r._chkId]) || '');
+    const isCur = !!(st.cur && st.cur._chkId === r._chkId), past = st.isToday && r._e <= st.now;
     const f = fmt12(r.s), parts = [], dl = rtDayLbl(r.d);
     if (r.e) parts.push('until ' + t12(r.e));
     if (dl && !r._carry) parts.push(dl);
     const pct = isCur ? clamp(Math.round((st.now - r._s) / (r._e - r._s) * 100), 3, 100) : 0;
+    const chkBtn = li
+      ? `<button class="chk lnk ${isDone ? 'on' : ''}" data-a="rtGoLink" data-i="${li.tab}" data-l="${esc(li.lbl)}" aria-label="Open ${esc(li.lbl)}">${isDone ? '✓' : '↗'}</button>`
+      : `<button class="chk ${isDone ? 'on' : ''}" data-a="rtChk" data-chk="${r._chkId}" aria-label="Mark done">${isDone ? '✓' : ''}</button>`;
     return `<div class="rt-row ${isCur ? 'cur' : ''} ${past ? 'past' : ''}" data-rt="${r._chkId}">
       <div class="rt-time"><b>${f.t}</b><small>${f.ap}</small></div>
       <div class="rt-rail"><i></i></div>
       <div class="rt-body">
         ${isCur ? '<span class="rt-flag">🎀 Now</span>' : ''}
         <span class="rt-ic">${esc(r.ic || '🌸')}</span>
-        <div class="nm" data-a="rtEdit" data-id="${r.id}"><span class="${isDone ? 'fin' : ''}">${esc(r.n)}</span>${r.note ? `<small class="tp">${esc(r.note)}</small>` : ''}${parts.length ? `<small>${esc(parts.join(' · '))}</small>` : ''}${isCur ? `<div class="rt-prog"><i style="width:${pct}%"></i></div>` : ''}</div>
-        <button class="chk ${isDone ? 'on' : ''}" data-a="rtChk" data-chk="${r._chkId}" aria-label="Mark done">${isDone ? '✓' : ''}</button>
+        <div class="nm" data-a="rtEdit" data-id="${r.id}"><span class="${isDone ? 'fin' : ''}">${esc(r.n)}</span>${li ? `<small class="rt-lnk-meta">${esc(li.status)}</small>` : ''}${r.note ? `<small class="tp">${esc(r.note)}</small>` : ''}${parts.length ? `<small>${esc(parts.join(' · '))}</small>` : ''}${doneAt ? `<span class="note-pill has ex-done-at rt-done-at">🕒 ${esc(doneAt)}</span>` : ''}${isCur ? `<div class="rt-prog"><i style="width:${pct}%"></i></div>` : ''}</div>
+        ${chkBtn}
         <button class="x" data-a="rtDelRow" data-id="${r.id}" data-carry="${r._carry ? '1' : ''}" aria-label="Remove routine" style="margin-left:0">✕</button>
       </div>
     </div>`;
@@ -4760,18 +4815,20 @@ const cyUsualPer = ci => Math.max(2, Math.min(8, Math.max((ci && ci.perLen) || 0
 function cyMaps(ci) {
   const pred = new Set(), fert = new Set(), ovu = new Set(), predStart = new Set(), wins = [];
   if (ci) {
-    const usual = cyUsualPer(ci), last = ci.eps[ci.eps.length - 1].start, eps6 = ci.eps.slice(-6);
+    const stale = ci.day > 90, usual = cyUsualPer(ci), last = ci.eps[ci.eps.length - 1].start, eps6 = ci.eps.slice(-6);
     const starts = eps6.map((e, i) => { const g = eps6[i + 1] ? dDiff(e.start, eps6[i + 1].start) : 0; return [e.start, g >= 21 && g <= 45 ? g : ci.len]; });
-    for (let k = 1; k <= 6; k++) starts.push([dAdd(last, k * ci.len), ci.len]);
+    if (!stale) for (let k = 1; k <= 6; k++) starts.push([dAdd(last, k * ci.len), ci.len]);
     starts.forEach(([s, L]) => {
       const o = cyOvOff(L);
       for (let j = o - 5; j <= o; j++) fert.add(dAdd(s, j));
       ovu.add(dAdd(s, o));
       wins.push({ fs: dAdd(s, o - 5), fe: dAdd(s, o), ov: dAdd(s, o) });
     });
-    const le = ci.eps[ci.eps.length - 1];
-    if (le.end >= dAdd(localDay(), -1)) for (let j = 0; j < usual; j++) { const ds = dAdd(le.start, j); if (ds > le.end) pred.add(ds); }
-    for (let k = 1; k <= 6; k++) { const s = dAdd(last, k * ci.len); predStart.add(s); for (let j = 0; j < usual; j++) pred.add(dAdd(s, j)); }
+    if (!stale) {
+      const le = ci.eps[ci.eps.length - 1];
+      if (le.end >= dAdd(localDay(), -1)) for (let j = 0; j < usual; j++) { const ds = dAdd(le.start, j); if (ds > le.end) pred.add(ds); }
+      for (let k = 1; k <= 6; k++) { const s = dAdd(last, k * ci.len); predStart.add(s); for (let j = 0; j < usual; j++) pred.add(dAdd(s, j)); }
+    }
   }
   return { pred, fert, ovu, predStart, wins };
 }
@@ -4815,24 +4872,26 @@ function cypRenderMain() {
   const li = (lc, lb, v) => `<div class="cm-li" style="--lc:${lc}"><small>${lb}</small><b>${v}</b></div>`;
   let leg, reg, hist = '';
   if (ci) {
-    const lastEp = ci.eps[ci.eps.length - 1], win = m.wins.find(w => w.fe >= td) || m.wins[m.wins.length - 1];
-    leg = `<div class="cm-leg">${li('#ff4d7d', 'Period', cyRange(lastEp.start, lastEp.end))}${li('#4b3fa8', 'Predicted fertile window', cyRange(win.fs, win.fe))}${li('#7c5cff', 'Predicted ovulation', cyFmt(win.ov, cyWDM))}${li('#8a2b4d', 'Predicted next period', cyFmt(ci.nextStart, cyWDM))}</div>`;
+    const lastEp = ci.eps[ci.eps.length - 1], stale = ci.day > 90;
+    const win = !stale ? (m.wins.find(w => w.fe >= td) || m.wins[m.wins.length - 1]) : null;
+    leg = `<div class="cm-leg">${li('#ff4d7d', 'Period', cyRange(lastEp.start, lastEp.end))}${li('#4b3fa8', 'Predicted fertile window', win ? cyRange(win.fs, win.fe) : '–')}${li('#7c5cff', 'Predicted ovulation', win ? cyFmt(win.ov, cyWDM) : '–')}${li('#8a2b4d', 'Predicted next period', stale ? '–' : cyFmt(ci.nextStart, cyWDM))}</div>`;
     const gaps = []; for (let i = 1; i < ci.eps.length; i++) gaps.push(dDiff(ci.eps[i - 1].start, ci.eps[i].start));
     const hasGap = gaps.length > 0, shift = hasGap ? gaps[gaps.length - 1] - ci.len : 0;
     reg = `<div class="cyp-card cyp-reg"><h3>Cycle regularity</h3><div class="rg3"><div><small>Avg. cycle</small><b>${ci.len}<em>days</em></b>${pl(ci.len >= 21 && ci.len <= 35)}</div><div><small>Avg. period</small><b>${ci.perLen}<em>days</em></b>${pl(ci.perLen >= 2 && ci.perLen <= 7)}</div><div><small>Latest shift</small><b>${hasGap ? (shift > 0 ? '+' : '') + shift : '–'}<em>days</em></b>${hasGap ? pl(Math.abs(shift) <= 2) : pl(true, 'Learning')}</div></div></div>`;
-    const eps = [...ci.eps].reverse().slice(0, 6);
-    hist = `<div class="cyp-card"><h3 class="hh">Past periods</h3><div class="cy-hist">${eps.map((ep, idx) => { const prev = eps[idx + 1], cLen = prev ? dDiff(prev.start, ep.start) : null, pLen = dDiff(ep.start, ep.end) + 1; return `<div class="cy-hrow"><span><b>${cyFmt(ep.start, { day: 'numeric', month: 'short', year: 'numeric' })}</b> · ${pLen}d period</span><span style="display:flex;align-items:center;gap:6px"><small style="color:var(--mu);font-weight:700">${cLen ? cLen + 'd cycle' : 'Latest'}</small><button type="button" class="x" data-a="cyDelEp" data-s="${ep.start}" data-e="${ep.end}" aria-label="Delete this period" style="padding:2px 6px;font-size:13px">✕</button></span></div>`; }).join('')}</div></div>`;
+    const allRev = [...ci.eps].reverse();
+    hist = `<div class="cyp-card"><h3 class="hh">Past periods</h3><div class="cy-hist">${allRev.slice(0, 6).map((ep, idx) => { const prev = allRev[idx + 1], cLen = prev ? dDiff(prev.start, ep.start) : null, pLen = dDiff(ep.start, ep.end) + 1; return `<div class="cy-hrow"><span><b>${cyFmt(ep.start, { day: 'numeric', month: 'short', year: 'numeric' })}</b> · ${pLen}d period</span><span style="display:flex;align-items:center;gap:6px"><small style="color:var(--mu);font-weight:700">${cLen ? cLen + 'd cycle' : 'First logged'}</small><button type="button" class="x" data-a="cyDelEp" data-s="${ep.start}" data-e="${ep.end}" aria-label="Delete this period" style="padding:2px 6px;font-size:13px">✕</button></span></div>`; }).join('')}</div></div>`;
   } else {
     leg = `<div class="cm-leg">${li('#ff4d7d', 'Period', '–')}${li('#4b3fa8', 'Predicted fertile window', '–')}${li('#7c5cff', 'Predicted ovulation', '–')}${li('#8a2b4d', 'Predicted next period', '–')}</div>`;
     reg = `<div class="cyp-card cyp-reg"><h3>Cycle regularity</h3><div class="rg3"><div><small>Avg. cycle</small><b>–<em>days</em></b>${pl(true, 'Learning')}</div><div><small>Avg. period</small><b>–<em>days</em></b>${pl(true, 'Learning')}</div><div><small>Latest shift</small><b>–<em>days</em></b>${pl(true, 'Learning')}</div></div></div>`;
   }
+  const wds = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((w, i) => `<span${i === 0 ? ' class="su"' : ''}>${w}</span>`).join('');
   $('#cyp-main').innerHTML = `<div class="cyp-hero"><div><h2>${title}</h2><div class="cyp-sub">${sub}</div></div><div class="cyp-mas">${cypMascot(k)}</div></div>
-    <div class="cyp-card"><div class="cm-hd"><button type="button" data-a="cyMo" data-d="-1" aria-label="Previous month">‹</button><b>${moT}</b><button type="button" data-a="cyMo" data-d="1" aria-label="Next month">›</button></div><div class="cm-g">${grid}</div>${leg}</div>
+    <div class="cyp-card"><div class="cm-hd"><button type="button" data-a="cyMo" data-d="-1" aria-label="Previous month">‹</button><b>${moT}</b><button type="button" data-a="cyMo" data-d="1" aria-label="Next month">›</button></div><div class="en-wd">${wds}</div><div class="cm-g">${grid}</div>${leg}</div>
     ${reg}${hist}<p class="cyp-note">Stored privately on this device. Estimates only, not medical advice.</p>`;
 }
-function cyRefresh() { if (cypOn) cypRenderMain(); else if (isOpen && cfg === SH.cyc) $('#sf').innerHTML = renderCycleSheetHtml(); }
+function cyRefresh() { if (cypOn) cypRenderMain(); }
 function cypOpen() {
-  const n = new Date(); cyViewYr = n.getFullYear(); cyViewMo = n.getMonth(); cySelDate = '';
+  const n = new Date(); cyViewYr = n.getFullYear(); cyViewMo = n.getMonth();
   cypOn = 1; cypRenderMain();
   const p = $('#cyp'); p.removeAttribute('inert'); p.setAttribute('aria-hidden', 'false');
   $('#cyp-main').scrollTop = 0; void p.offsetWidth; p.classList.add('on');
@@ -4842,7 +4901,7 @@ function cypOpen() {
 function cypClose(fromPop) {
   const steps = enOpen ? 2 : 1;
   if (enOpen) cyEnClose(true);
-  cypOn = 0; const p = $('#cyp'); p.classList.remove('on'); p.setAttribute('inert', ''); p.setAttribute('aria-hidden', 'true'); cySelDate = '';
+  cypOn = 0; const p = $('#cyp'); p.classList.remove('on'); p.setAttribute('inert', ''); p.setAttribute('aria-hidden', 'true');
   if (!fromPop) { if (history.state && history.state.cyp) { try { history.go(-steps); } catch (_) {} } const hb = $('#hd-cyc'); if (hb) hb.focus({ preventScroll: true }); }
 }
 function cyEnOpen() {
@@ -4920,103 +4979,8 @@ document.addEventListener('click', e => {
   const d = e.target.closest && e.target.closest('#cyp-en .en-d:not([disabled])');
   if (d && e.detail === 0) cyEnApply(d.dataset.d, cyEnSel.has(d.dataset.d) ? 'del' : 'add');
 });
-addEventListener('keydown', e => { if (e.key === 'Escape' && cypOn) { if (enOpen) cyEnClose(); else cypClose(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && cypOn && !$('#cfm').classList.contains('on')) { if (enOpen) cyEnClose(); else cypClose(); } });
 
-function renderCycleSheetHtml() {
-  cyEnsureDays();
-  const td = localDay();
-  if (!cySelDate) cySelDate = td;
-  const ci = cyInfo(td);
-  const c = S.cyc;
-
-  // Build predicted sets for next 3 cycles
-  const predPer = new Set(), fertSet = new Set(), ovuSet = new Set();
-  if (ci) {
-    for (let k = 0; k < 3; k++) {
-      const pStart = dAdd(ci.nextStart, k * ci.len);
-      for (let j = 0; j < ci.perLen; j++) predPer.add(dAdd(pStart, j));
-      const fBase = k === 0 ? ci.eps[ci.eps.length - 1].start : dAdd(ci.eps[ci.eps.length - 1].start, k * ci.len);
-      for (let j = ci.ovDay - 6; j <= ci.ovDay - 1; j++) fertSet.add(dAdd(fBase, j));
-      ovuSet.add(dAdd(fBase, ci.ovDay - 1));
-    }
-  }
-
-  // Month calendar grid
-  const nowD = new Date();
-  const isCurMo = cyViewYr === nowD.getFullYear() && cyViewMo === nowD.getMonth();
-  const first = new Date(cyViewYr, cyViewMo, 1);
-  const startOffset = (first.getDay() + 6) % 7;
-  const daysInMo = new Date(cyViewYr, cyViewMo + 1, 0).getDate();
-  const moTitle = first.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
-  const pad = n => String(n).padStart(2, '0');
-  let cells = '<div class="cy-d pad"></div>'.repeat(startOffset);
-  for (let d = 1; d <= daysInMo; d++) {
-    const ds = `${cyViewYr}-${pad(cyViewMo + 1)}-${pad(d)}`;
-    const rec = c.days[ds] || {};
-    const isPer = !!rec.p;
-    const isPred = !isPer && predPer.has(ds);
-    const isOvu = !isPer && !isPred && ovuSet.has(ds);
-    const isFert = !isPer && !isPred && !isOvu && fertSet.has(ds);
-    const hasSym = !!(rec.fl || (rec.sy && rec.sy.length));
-    const cls = ['cy-d', isPer ? 'per' : isPred ? 'pred' : isOvu ? 'ovu' : isFert ? 'fert' : '', ds === td ? 'td' : '', ds === cySelDate ? 'sel' : '', hasSym ? 'sym' : ''].filter(Boolean).join(' ');
-    cells += `<button type="button" class="${cls}" data-a="cySel" data-d="${ds}">${d}</button>`;
-  }
-
-  // Selected day editor
-  const selRec = c.days[cySelDate] || {};
-  const selLbl = cySelDate === td ? 'Today' : new Date(cySelDate + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
-  const isFuture = cySelDate > td;
-  const hasAny = !!(selRec.p || selRec.fl || (selRec.sy && selRec.sy.length));
-
-  // Recent cycle history with 1-tap delete (✕)
-  const eps = ci ? [...ci.eps].reverse().slice(0, 6) : [];
-  const histHtml = eps.length ? `<div class="swp-l" style="margin-top:6px">Cycle history</div><div class="cy-hist">${eps.map((ep, idx) => {
-    const prevEp = eps[idx + 1];
-    const cLen = prevEp ? dDiff(prevEp.start, ep.start) : null;
-    const pLen = dDiff(ep.start, ep.end) + 1;
-    const lbl = new Date(ep.start + 'T12:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
-    return `<div class="cy-hrow"><span><b>${lbl}</b> · ${pLen}d period</span><span style="display:flex;align-items:center;gap:6px"><small style="color:var(--mu);font-weight:700">${cLen ? cLen + 'd cycle' : 'Latest'}</small><button type="button" class="x" data-a="cyDelEp" data-s="${ep.start}" data-e="${ep.end}" aria-label="Delete this period" style="padding:2px 6px;font-size:13px">✕</button></span></div>`;
-  }).join('')}</div>` : '';
-
-  const tdLogged = !!(c.days[td] && c.days[td].p);
-
-  return `<div class="cy-hero">
-      ${ci ? `<div class="cy-top"><b>Day ${ci.day} · ${ci.ph[0]}</b><span>${ci.onPeriod ? '💗 Workout optional' : (ci.late ? 'Period due' : 'Next in ' + ci.next + 'd')}</span></div>
-        <p class="nt-note" style="margin:4px 0 8px">${ci.ph[1]}</p>
-        <div class="nt-g" style="grid-template-columns:repeat(3,1fr);margin-bottom:8px">
-          <div class="nt"><small>Avg cycle</small><b>${ci.len} d</b><em>${ci.regLbl}</em></div>
-          <div class="nt"><small>Period</small><b>${ci.perLen} d</b><em>avg length</em></div>
-          <div class="nt"><small>Ovulation</small><b>Day ${ci.ovDay}</b><em>est.</em></div>
-        </div>`
-      : `<div style="text-align:center"><b style="font-family:'Fredoka',sans-serif;font-size:17px">Cycle Tracker</b><p class="nt-note" style="margin:4px 0 10px">Log period days below. Predictions adapt over time, and workouts automatically become optional on period days.</p></div>`}
-      <button type="button" class="add ${tdLogged ? 'alt' : ''}" data-a="cyTogPer" data-d="${td}" style="width:100%;margin:0;padding:10px 14px;font-size:13.5px">${tdLogged ? '✕ Undo today’s period log' : '＋ Period started today'}</button>
-    </div>
-    <div class="cy-cal-hd">
-      <button type="button" data-a="cyMo" data-d="-1" aria-label="Previous month">‹</button>
-      <div style="display:flex;align-items:center;gap:6px"><b>${moTitle}</b>${isCurMo ? '' : '<button type="button" class="note-pill" data-a="cyToday" style="height:24px;padding:0 8px;font-size:11px">Today</button>'}</div>
-      <button type="button" data-a="cyMo" data-d="1" aria-label="Next month">›</button>
-    </div>
-    <div class="cy-wds">${WK.map(w => `<span>${w[0]}</span>`).join('')}</div>
-    <div class="cy-grid">${cells}</div>
-    <div class="cy-leg">
-      <span><i style="background:var(--ac)"></i>Period</span>
-      <span><i style="border:1.5px dashed var(--ac);background:rgba(255,92,147,.12)"></i>Predicted</span>
-      <span><i style="background:rgba(176,124,255,.32)"></i>Fertile / Ovulation</span>
-    </div>
-    <div class="cy-daybox">
-      <div class="cy-dayhd">
-        <b>📅 ${selLbl}</b>
-        ${isFuture ? '<span style="font-size:11.5px;color:var(--mu);font-weight:700">Future date</span>' : `<div style="display:flex;gap:5px;align-items:center">${hasAny ? `<button type="button" class="note-pill" data-a="cyClearDay" data-d="${cySelDate}">Clear</button>` : ''}<button type="button" class="note-pill ${selRec.p ? 'has' : ''}" data-a="cyTogPer" data-d="${cySelDate}">${selRec.p ? '✓ Period day' : '＋ Period day'}</button></div>`}
-      </div>
-      ${isFuture ? '' : `
-      <div class="swp-l" style="margin:4px 0 6px">Flow</div>
-      <div class="chips" style="margin-bottom:8px">${CY_FLOWS.map(([v, lb]) => `<button type="button" class="chip ${selRec.fl === v ? 'sel' : ''}" data-a="cyFlow" data-d="${cySelDate}" data-v="${v}">${lb}</button>`).join('')}</div>
-      <div class="swp-l" style="margin:4px 0 6px">Symptoms</div>
-      <div class="chips" style="margin-bottom:0">${CY_SYMS.map(sy => `<button type="button" class="chip ${(selRec.sy || []).includes(sy) ? 'sel' : ''}" data-a="cySym" data-d="${cySelDate}" data-v="${sy}">${sy}</button>`).join('')}</div>`}
-    </div>
-    ${histHtml}
-    <p class="nt-note" style="margin:8px 0 0;font-size:11px;text-align:center">Stored privately on this device. Estimates only, not medical advice.</p>`;
-}
 SH.rt = {
   t: 'New routine',
   customHtml: () => {
@@ -5030,6 +4994,8 @@ SH.rt = {
         <label>Starts<input id="rt_s" type="time" value="${r ? esc(r.s) : ''}"></label>
         <label>Ends (optional)<input id="rt_e" type="time" value="${r && r.e ? esc(r.e) : ''}"></label>
       </div>
+      <div class="swp-l">Auto-sync with (no double logging ✨)</div>
+      <div class="chips" id="rt_link">${RT_LINKS.map(([v, lb]) => `<button type="button" class="chip ${rtLink === v ? 'sel' : ''}" data-a="rtLink" data-v="${v}">${lb}</button>`).join('')}</div>
       <div class="swp-l">Icon (pick one or type any emoji)</div>
       <div class="chips" id="rt_emo">${RT_EMO.map(e => `<button type="button" class="chip ${e === rtEmo && !customIc ? 'sel' : ''}" data-a="rtEmo" data-v="${e}" style="font-size:18px;padding:5px 9px">${e}</button>`).join('')}</div>
       <label>Custom emoji (optional)<input id="rt_cemo" placeholder="e.g. 🎀 or 🍓" maxlength="12" value="${esc(customIc)}"></label>
@@ -5049,9 +5015,10 @@ SH.rt = {
     if (!s) { showToast('Pick a start time'); return false; }
     if (e && toMin(e) === toMin(s)) { showToast('End time must differ from the start'); return false; }
     if (!rtDays.length) { showToast('Pick at least one day'); return false; }
-    const obj = { n: n.slice(0, 40), note: note.slice(0, 80), ic: cemo || rtEmo, s, e: e || '', d: [...rtDays].sort((a, b) => a - b) };
+    const obj = { n: n.slice(0, 40), note: note.slice(0, 80), ic: cemo || rtEmo, s, e: e || '', d: [...rtDays].sort((a, b) => a - b), link: rtLink || '' };
     const r = activeRt != null ? S.routine.find(x => String(x.id) === String(activeRt)) : null;
     if (r) Object.assign(r, obj); else S.routine.push({ id: Date.now(), ...obj });
+    if (obj.link) syncAllLinkDoneAt();
     showToast(r ? 'Routine updated 🌸' : 'Routine added ✨');
   }
 };
@@ -5060,7 +5027,7 @@ SH.rt = {
 const SK_EMO = ['🧼', '💧', '🧴', '☀️', '🧪', '🫧', '🎭', '👁️', '💋', '🌸', '🌙', '✨'];
 let activeSk = null, skEmo = '🧴', skWhen = 'am', skDays = [0, 1, 2, 3, 4, 5, 6];
 const skOk = r => r && r.id != null && typeof r.n === 'string' && Array.isArray(r.d) && (r.t === 'am' || r.t === 'pm' || r.t === 'wk');
-const skKey = day => isoWeekKey() + '-' + day;
+const skKey = (day, wk = isoWeekKey()) => wk + '-' + day;
 const skWkKey = () => isoWeekKey() + '-wk';
 const skFor = day => S.skin.filter(r => skOk(r) && (r.t === 'am' || r.t === 'pm') && r.d.includes(day));
 const skWeekly = () => S.skin.filter(r => skOk(r) && r.t === 'wk');
@@ -5153,6 +5120,7 @@ SH.sk = {
     const obj = { n: n.slice(0, 40), note: note.slice(0, 60), ic: cemo || skEmo, t: skWhen, d: [...skDays].sort((a, b) => a - b) };
     const r = activeSk != null ? S.skin.find(x => String(x.id) === String(activeSk)) : null;
     if (r) Object.assign(r, obj); else S.skin.push({ id: Date.now(), ...obj });
+    syncAllLinkDoneAt();
     showToast(r ? 'Step updated 🌸' : 'Step added ✨');
   }
 };
@@ -5247,6 +5215,7 @@ document.addEventListener('click', e => {
     const k = gKey(day);
     S.gentle = S.gentle || {};
     if (S.gentle[k]) delete S.gentle[k]; else S.gentle[k] = 1;
+    syncLinkDoneAt(day);
     save(); render(); petRenderDock();
     if (isOpen && cfg === SH.glow) openSheet('glow');
     if (isOpen && cfg === SH.pet) openSheet('pet');
@@ -5285,11 +5254,13 @@ document.addEventListener('click', e => {
   if (a === 'gwClose') return closeSheet();
   if (a === 'gwSkipRest') { stopTmr(); renderGuided(); return; }
   if (a === 'gwDone') {
-    const D = getPlan(S.pd), exIdx = +b.dataset.k, k = S.pd + '-' + exIdx;
+    const D = getPlan(S.pd), exIdx = +b.dataset.k, k = exKey(S.pd, exIdx, D);
     const prev = S.done[k] || 0, maxS = D.e[exIdx][1];
     if (prev < maxS) {
       S.done[k] = prev + 1;
-      const allWkDone = D.e.every((e, j) => (S.done[S.pd + '-' + j] || 0) >= e[1]);
+      if (S.done[k] >= maxS) S.doneAt[k] = nowTime12();
+      syncLinkDoneAt(S.pd);
+      const allWkDone = D.e.every((e, j) => (S.done[exKey(S.pd, j, D)] || 0) >= e[1]);
       petReact('ex', allWkDone);
       if (!D.nr && !allWkDone) startTmr(S.rest > 0 ? S.rest : (D.rs || 45), 'Rest · ' + D.e[exIdx][0]);
       else if (allWkDone) stopTmr();
@@ -5450,98 +5421,37 @@ document.addEventListener('click', e => {
   if (a === 'snd') { S.mute = S.mute ? 0 : 1; save(); if ($('#cfg_snd_lbl')) $('#cfg_snd_lbl').textContent = S.mute ? 'Off' : 'On'; showToast(S.mute ? 'Sounds muted 🔕' : 'Sounds & haptics on 🔔'); if (!S.mute) { beep(); } return; }
   if (a === 'gm') { S.gm = b.dataset.v; save(); $('#gm_ch').innerHTML = gmChips(); $('#gm_n').innerHTML = gmNote(); render(); return; }
   if (a === 'cypClose') return cypClose();
-  if (a === 'cypToday') { const n = new Date(); cyViewYr = n.getFullYear(); cyViewMo = n.getMonth(); cySelDate = ''; return cypRenderMain(); }
+  if (a === 'cypToday') { const n = new Date(); cyViewYr = n.getFullYear(); cyViewMo = n.getMonth(); return cypRenderMain(); }
   if (a === 'cyEnter') return cyEnOpen();
   if (a === 'cyEnCancel') return cyEnClose();
   if (a === 'cyEnSave') return cyEnSave();
   if (a === 'cyEnMo') { const dt = new Date(cyEnYr, cyEnMo + (+b.dataset.d), 1); cyEnYr = dt.getFullYear(); cyEnMo = dt.getMonth(); return cypRenderEnter(); }
   if (a === 'cyOpen') return cypOpen();
-  if (a === 'cyToday') {
-    const n = new Date();
-    cyViewYr = n.getFullYear(); cyViewMo = n.getMonth(); cySelDate = localDay();
-    cyRefresh();
-    return;
-  }
   if (a === 'cyMo') {
     const dt = new Date(cyViewYr, cyViewMo + (+b.dataset.d), 1);
     cyViewYr = dt.getFullYear(); cyViewMo = dt.getMonth();
     cyRefresh();
     return;
   }
-  if (a === 'cySel') {
-    cySelDate = (cypOn && cySelDate === b.dataset.d) ? '' : b.dataset.d;
-    cyRefresh();
-    return;
-  }
-  if (a === 'cyTogPer') {
-    cyEnsureDays();
-    const snap = JSON.stringify(S.cyc);
-    const ds = b.dataset.d, rec = S.cyc.days[ds] || {}, wasOn = !!rec.p;
-    if (wasOn) {
-      delete rec.p; delete rec.fl;
-      if (!Object.keys(rec).length) delete S.cyc.days[ds]; else S.cyc.days[ds] = rec;
-    } else {
-      rec.p = 1; S.cyc.days[ds] = rec; S.cyc.on = 1;
-    }
-    cySyncStarts();
-    save(); render();
-    cyRefresh();
-    showToast(wasOn ? 'Removed period day' : 'Logged period day', () => {
-      S.cyc = JSON.parse(snap); save(); render();
-      cyRefresh();
-    });
-    return;
-  }
-  if (a === 'cyClearDay') {
-    cyEnsureDays();
-    const snap = JSON.stringify(S.cyc), ds = b.dataset.d;
-    delete S.cyc.days[ds];
-    cySyncStarts();
-    save(); render();
-    cyRefresh();
-    showToast('Cleared day', () => {
-      S.cyc = JSON.parse(snap); save(); render();
-      cyRefresh();
-    });
-    return;
-  }
   if (a === 'cyDelEp') {
     cyEnsureDays();
-    const snap = JSON.stringify(S.cyc), st = b.dataset.s, en = b.dataset.e;
-    Object.keys(S.cyc.days).forEach(k => {
-      if (k >= st && k <= en && S.cyc.days[k]) {
-        delete S.cyc.days[k].p; delete S.cyc.days[k].fl;
-        if (!Object.keys(S.cyc.days[k]).length) delete S.cyc.days[k];
-      }
-    });
-    cySyncStarts();
-    save(); render();
-    cyRefresh();
-    showToast('Removed period entry', () => {
-      S.cyc = JSON.parse(snap); save(); render();
+    const st = b.dataset.s, en = b.dataset.e;
+    askConfirm(`Remove period (${cyRange(st, en)}) from your history?`, () => {
+      const snap = JSON.stringify(S.cyc);
+      Object.keys(S.cyc.days).forEach(k => {
+        if (k >= st && k <= en && S.cyc.days[k]) {
+          delete S.cyc.days[k].p; delete S.cyc.days[k].fl;
+          if (!Object.keys(S.cyc.days[k]).length) delete S.cyc.days[k];
+        }
+      });
+      cySyncStarts();
+      save(); render();
       cyRefresh();
+      showToast('Removed period entry', () => {
+        S.cyc = JSON.parse(snap); save(); render();
+        cyRefresh();
+      });
     });
-    return;
-  }
-  if (a === 'cyFlow') {
-    cyEnsureDays();
-    const ds = b.dataset.d, v = +b.dataset.v, rec = S.cyc.days[ds] || {};
-    if (rec.fl === v) delete rec.fl; else { rec.fl = v; rec.p = 1; S.cyc.on = 1; }
-    if (!Object.keys(rec).length) delete S.cyc.days[ds]; else S.cyc.days[ds] = rec;
-    cySyncStarts();
-    save(); render();
-    cyRefresh();
-    return;
-  }
-  if (a === 'cySym') {
-    cyEnsureDays();
-    const ds = b.dataset.d, sy = b.dataset.v, rec = S.cyc.days[ds] || {};
-    const arr = rec.sy || [], ix = arr.indexOf(sy);
-    if (ix >= 0) arr.splice(ix, 1); else arr.push(sy);
-    if (arr.length) rec.sy = arr; else delete rec.sy;
-    if (!Object.keys(rec).length) delete S.cyc.days[ds]; else S.cyc.days[ds] = rec;
-    save();
-    cyRefresh();
     return;
   }
 
@@ -5569,11 +5479,11 @@ document.addEventListener('click', e => {
       if (target < 0 || target >= plan.e.length || activeExIdx >= plan.e.length) return;
       const tmp = plan.e[activeExIdx]; plan.e[activeExIdx] = plan.e[target]; plan.e[target] = tmp;
       const k1 = dayIdx + '-' + activeExIdx, k2 = dayIdx + '-' + target;
-      const d1 = S.done[k1], d2 = S.done[k2], n1 = S.notes[k1], n2 = S.notes[k2];
+      const d1 = S.done[k1], d2 = S.done[k2], t1 = S.doneAt[k1], t2 = S.doneAt[k2];
       if (d2 != null) S.done[k1] = d2; else delete S.done[k1];
       if (d1 != null) S.done[k2] = d1; else delete S.done[k2];
-      if (n2 != null) S.notes[k1] = n2; else delete S.notes[k1];
-      if (n1 != null) S.notes[k2] = n1; else delete S.notes[k2];
+      if (t2 != null) S.doneAt[k1] = t2; else delete S.doneAt[k1];
+      if (t1 != null) S.doneAt[k2] = t1; else delete S.doneAt[k2];
     };
     swapDay(S.pd, D);
     const pair = exSyncOn ? EX_PAIR[S.pd] : null;
@@ -5588,19 +5498,20 @@ document.addEventListener('click', e => {
       const delDay = (dayIdx, plan) => {
         if (activeExIdx < 0 || activeExIdx >= plan.e.length) return;
         plan.e.splice(activeExIdx, 1);
-        const newDone = {}, newNotes = {};
+        const newDone = {}, newDoneAt = {};
         plan.e.forEach((_, idx) => {
           const oldIdx = idx >= activeExIdx ? idx + 1 : idx;
           if (S.done[dayIdx + '-' + oldIdx]) newDone[idx] = S.done[dayIdx + '-' + oldIdx];
-          if (S.notes[dayIdx + '-' + oldIdx]) newNotes[idx] = S.notes[dayIdx + '-' + oldIdx];
+          if (S.doneAt[dayIdx + '-' + oldIdx]) newDoneAt[idx] = S.doneAt[dayIdx + '-' + oldIdx];
         });
         Object.keys(S.done).forEach(k => { if (k.startsWith(dayIdx + '-')) delete S.done[k]; });
-        Object.keys(S.notes).forEach(k => { if (k.startsWith(dayIdx + '-')) delete S.notes[k]; });
+        Object.keys(S.doneAt).forEach(k => { if (k.startsWith(dayIdx + '-')) delete S.doneAt[k]; });
         Object.keys(newDone).forEach(idx => S.done[dayIdx + '-' + idx] = newDone[idx]);
-        Object.keys(newNotes).forEach(idx => S.notes[dayIdx + '-' + idx] = newNotes[idx]);
+        Object.keys(newDoneAt).forEach(idx => S.doneAt[dayIdx + '-' + idx] = newDoneAt[idx]);
       };
       delDay(S.pd, ensurePlan(S.pd));
-      if (pair != null) delDay(pair, ensurePlan(pair));
+      syncLinkDoneAt(S.pd);
+      if (pair != null) { delDay(pair, ensurePlan(pair)); syncLinkDoneAt(pair); }
       save(); render(); closeSheet(); showToast('Exercise removed 🗑️');
     });
     return;
@@ -5609,7 +5520,8 @@ document.addEventListener('click', e => {
     askConfirm('Reset ' + WK[S.pd] + '’s workout back to the default plan?', () => {
       if (S.workouts) delete S.workouts[S.pd];
       Object.keys(S.done).forEach(k => { if (k.startsWith(S.pd + '-')) delete S.done[k]; });
-      Object.keys(S.notes).forEach(k => { if (k.startsWith(S.pd + '-')) delete S.notes[k]; });
+      Object.keys(S.doneAt).forEach(k => { if (k.startsWith(S.pd + '-')) delete S.doneAt[k]; });
+      syncLinkDoneAt(S.pd);
       save(); render(); showToast('Workout reset ↺');
     });
     return;
@@ -5632,7 +5544,7 @@ document.addEventListener('click', e => {
       petReact('sk', skAllDone);
       showToast(tGrp === 'am' ? 'Morning skincare done ✨' : 'Night skincare done 🌙');
     }
-    save(); renderSkin(); updateGlowRing();
+    syncLinkDoneAt(S.sp); save(); renderSkin(); renderRoutine(); updateGlowRing();
     return;
   }
   if (a === 'skChk') {
@@ -5643,7 +5555,7 @@ document.addEventListener('click', e => {
       const skAllDone = skFor(S.sp).every(x => L.includes(x.id));
       petReact('sk', skAllDone);
     }
-    save(); renderSkin(); updateGlowRing();
+    syncLinkDoneAt(S.sp); save(); renderSkin(); renderRoutine(); updateGlowRing();
     return;
   }
   if (a === 'skWkChk') {
@@ -5678,7 +5590,7 @@ document.addEventListener('click', e => {
     askConfirm('Delete this skincare step?', () => {
       S.skin = S.skin.filter(x => String(x.id) !== String(activeSk));
       Object.keys(S.skdone).forEach(k => { S.skdone[k] = (S.skdone[k] || []).filter(x => String(x) !== String(activeSk)); });
-      save(); renderSkin(); closeSheet(); showToast('Step deleted');
+      syncAllLinkDoneAt(); save(); renderSkin(); renderRoutine(); updateGlowRing(); closeSheet(); showToast('Step deleted');
     });
     return;
   }
@@ -5701,11 +5613,11 @@ document.addEventListener('click', e => {
     const removed = S.skin.splice(idx, 1)[0];
     const doneBackup = JSON.parse(JSON.stringify(S.skdone || {}));
     Object.keys(S.skdone).forEach(k => { S.skdone[k] = (S.skdone[k] || []).filter(x => String(x) !== String(delId)); });
-    save(); renderSkin(); updateGlowRing();
+    syncAllLinkDoneAt(); save(); renderSkin(); renderRoutine(); updateGlowRing();
     showToast('Removed ' + removed.n, () => {
       S.skin.splice(Math.min(idx, S.skin.length), 0, removed);
       S.skdone = doneBackup;
-      save(); renderSkin(); updateGlowRing();
+      syncAllLinkDoneAt(); save(); renderSkin(); renderRoutine(); updateGlowRing();
     });
     return;
   }
@@ -5713,29 +5625,57 @@ document.addEventListener('click', e => {
   if (a === 'rtStarter') {
     const st = RT_STARTERS[i];
     if (!st) return;
-    const item = { id: Date.now(), n: st.n, note: '', ic: st.ic, s: st.s, e: st.e, d: [0, 1, 2, 3, 4, 5, 6] };
+    const item = { id: Date.now(), n: st.n, note: '', ic: st.ic, s: st.s, e: st.e, d: [0, 1, 2, 3, 4, 5, 6], link: st.link || '' };
     S.routine.push(item);
+    if (item.link) syncAllLinkDoneAt();
     save(); renderRoutine(); updateGlowRing();
-    showToast('Added ' + st.n, () => {
+    showToast('Added ' + st.n + (st.link ? ' 🔗' : ''), () => {
       S.routine = S.routine.filter(x => x.id !== item.id);
       save(); renderRoutine(); updateGlowRing();
     });
     return;
   }
-  if (a === 'rtAdd') { activeRt = null; rtEmo = '🌸'; rtDays = [0, 1, 2, 3, 4, 5, 6]; SH.rt.t = 'New routine'; return openSheet('rt'); }
+  if (a === 'rtAdd') { activeRt = null; rtEmo = '🌸'; rtDays = [0, 1, 2, 3, 4, 5, 6]; rtLink = ''; SH.rt.t = 'New routine'; return openSheet('rt'); }
   if (a === 'rtEdit') {
     const r = S.routine.find(x => String(x.id) === b.dataset.id);
     if (!r) return;
-    activeRt = r.id; rtEmo = r.ic || '🌸'; rtDays = [...r.d]; SH.rt.t = 'Edit routine';
+    activeRt = r.id; rtEmo = r.ic || '🌸'; rtDays = [...r.d]; rtLink = r.link || ''; SH.rt.t = 'Edit routine';
     return openSheet('rt');
+  }
+  if (a === 'rtLink') {
+    rtLink = b.dataset.v || '';
+    document.querySelectorAll('#rt_link .chip').forEach(x => x.classList.toggle('sel', x === b));
+    const def = RT_LINKS.find(x => x[0] === rtLink);
+    if (def && def[2]) {
+      const ni = $('#rt_n');
+      if (ni && !ni.value.trim()) ni.value = def[2];
+      if (def[3]) {
+        rtEmo = def[3];
+        if ($('#rt_cemo')) $('#rt_cemo').value = '';
+        document.querySelectorAll('#rt_emo .chip').forEach(x => x.classList.toggle('sel', x.dataset.v === rtEmo));
+      }
+    }
+    return;
+  }
+  if (a === 'rtGoLink') {
+    go(i, true);
+    render();
+    if (b.dataset.l) showToast('Synced with ' + b.dataset.l + ' 🔗');
+    return;
   }
   if (a === 'profBack') return go(prevTab);
   if (a === 'rtChk') {
     const cid = b.dataset.chk, k = rdKey(), L = S.rdone[k] = S.rdone[k] || [], ix = L.findIndex(x => String(x) === String(cid));
-    if (ix >= 0) L.splice(ix, 1); else {
-      L.push(cid); showToast('Lovely, done 💖');
+    S.rdoneAt = S.rdoneAt || {};
+    if (ix >= 0) {
+      L.splice(ix, 1);
+      delete S.rdoneAt[k + '-' + cid];
+    } else {
+      L.push(cid);
+      S.rdoneAt[k + '-' + cid] = nowTime12();
+      showToast('Lovely, done 💖');
       const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2);
-      const rtAllDone = rtList(S.rp).every(x => rtHas(L, x._chkId));
+      const rtAllDone = rtList(S.rp).every(x => rtIsDone(x, S.rp, L));
       petReact('rt', rtAllDone);
     }
     save(); renderRoutine(); updateGlowRing();
@@ -5777,42 +5717,44 @@ document.addEventListener('click', e => {
     return;
   }
   if (a === 'rtDel') {
-    askConfirm('Delete this routine?', () => {
+    const target = S.routine.find(x => String(x.id) === String(activeRt));
+    const msg = target ? `Delete "${target.n}" from your routines?` : 'Delete this routine?';
+    askConfirm(msg, () => {
       S.routine = S.routine.filter(x => String(x.id) !== String(activeRt));
       Object.keys(S.rdone).forEach(k => { S.rdone[k] = (S.rdone[k] || []).filter(x => String(x) !== String(activeRt) && String(x) !== activeRt + '-c'); });
-      save(); renderRoutine(); closeSheet(); showToast('Routine deleted');
+      Object.keys(S.rdoneAt || {}).forEach(k => { if (k.endsWith('-' + activeRt) || k.endsWith('-' + activeRt + '-c')) delete S.rdoneAt[k]; });
+      save(); renderRoutine(); updateGlowRing(); closeSheet(); showToast('Routine deleted');
     });
     return;
   }
   if (a === 'rtDelRow') {
     const delId = b.dataset.id, idx = S.routine.findIndex(x => String(x.id) === String(delId));
     if (idx < 0) return;
-    const doDel = () => {
-      const removed = S.routine.splice(idx, 1)[0];
-      const doneBackup = JSON.parse(JSON.stringify(S.rdone || {}));
+    const itemName = S.routine[idx].n;
+    const msg = b.dataset.carry === '1'
+      ? `"${itemName}" carries over from yesterday. Remove it from your schedule?`
+      : `Remove "${itemName}" from your routines?`;
+    askConfirm(msg, () => {
+      const curIdx = S.routine.findIndex(x => String(x.id) === String(delId));
+      if (curIdx < 0) return;
+      const removed = S.routine.splice(curIdx, 1)[0];
+      const doneBackup = JSON.parse(JSON.stringify(S.rdone || {})), atBackup = JSON.parse(JSON.stringify(S.rdoneAt || {}));
       Object.keys(S.rdone).forEach(k => { S.rdone[k] = (S.rdone[k] || []).filter(x => String(x) !== String(delId) && String(x) !== delId + '-c'); });
+      Object.keys(S.rdoneAt || {}).forEach(k => { if (k.endsWith('-' + delId) || k.endsWith('-' + delId + '-c')) delete S.rdoneAt[k]; });
       save(); renderRoutine(); updateGlowRing();
       showToast('Removed ' + removed.n, () => {
-        S.routine.splice(Math.min(idx, S.routine.length), 0, removed);
+        S.routine.splice(Math.min(curIdx, S.routine.length), 0, removed);
         S.rdone = doneBackup;
+        S.rdoneAt = atBackup;
         save(); renderRoutine(); updateGlowRing();
       });
-    };
-    if (b.dataset.carry === '1') {
-      askConfirm('This routine carries over from yesterday. Remove it from your schedule?', doDel);
-    } else doDel();
+    });
     return;
   }
   if (a === 'tab') return go(i);
   if (a === 'g') return openSheet('goal');
   if (a === 'wt') return openSheet('wt');
   if (a === 'cfg') return openSheet('cfg');
-  if (a === 'note') {
-    activeNoteKey = S.pd + '-' + b.dataset.k;
-    const ex = getPlan(S.pd).e[+b.dataset.k];
-    SH.note.t = ex ? ex[0] : 'Exercise Note 📝';
-    return openSheet('note');
-  }
   if (a === 'expFile') {
     S.lastBackup = Date.now(); save();
     const n = new Date(), pad = x => String(x).padStart(2, '0');
@@ -5871,13 +5813,17 @@ document.addEventListener('click', e => {
   }
 
   if (a === 'exAll') {
-    const D = getPlan(S.pd), k = S.pd + '-' + b.dataset.k, max = D.e[+b.dataset.k][1];
+    const D = getPlan(S.pd), k = exKey(S.pd, +b.dataset.k, D), max = D.e[+b.dataset.k][1];
     const markingDone = S.done[k] !== max;
     S.done[k] = markingDone ? max : 0;
     if (markingDone) {
-      const allWkDone = D.e.every((e, j) => (S.done[S.pd + '-' + j] || 0) >= e[1]);
+      S.doneAt[k] = nowTime12();
+      const allWkDone = D.e.every((e, j) => (S.done[exKey(S.pd, j, D)] || 0) >= e[1]);
       petReact('ex', allWkDone);
+    } else {
+      delete S.doneAt[k];
     }
+    syncLinkDoneAt(S.pd);
     save(); render();
     return;
   }
@@ -5885,28 +5831,33 @@ document.addEventListener('click', e => {
     const D = getPlan(S.pd);
     let exIdx = +b.dataset.k, setIdx = i;
     if (a === 'nextSet') {
-      exIdx = D.e.findIndex((e, j) => (S.done[S.pd + '-' + j] || 0) < e[1]);
+      exIdx = D.e.findIndex((e, j) => (S.done[exKey(S.pd, j, D)] || 0) < e[1]);
       if (exIdx === -1) return;
-      setIdx = S.done[S.pd + '-' + exIdx] || 0;
+      setIdx = S.done[exKey(S.pd, exIdx, D)] || 0;
     }
-    const k = S.pd + '-' + exIdx, prev = S.done[k] || 0;
+    const k = exKey(S.pd, exIdx, D), prev = S.done[k] || 0;
     if (setIdx + 1 <= prev) {
       S.done[k] = setIdx;
     } else {
       S.done[k] = setIdx + 1;
       const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2);
-      const allWkDone = D.e.every((e, j) => (S.done[S.pd + '-' + j] || 0) >= e[1]);
+      const allWkDone = D.e.every((e, j) => (S.done[exKey(S.pd, j, D)] || 0) >= e[1]);
       petReact('ex', allWkDone);
-      if (!D.cir && !D.nr && !(exIdx === D.e.length - 1 && setIdx + 1 === D.e[exIdx][1])) startTmr(S.rest > 0 ? S.rest : (D.rs || 45), 'Rest · ' + D.e[exIdx][0]);
+      if (!D.cir && !D.nr && !allWkDone) startTmr(S.rest > 0 ? S.rest : (D.rs || 45), 'Rest · ' + D.e[exIdx][0]);
+      else if (allWkDone) stopTmr();
     }
     const nowC = S.done[k] || 0, maxS = D.e[exIdx][1], all = nowC === maxS;
+    if (all) { if (!S.doneAt[k]) S.doneAt[k] = nowTime12(); }
+    else delete S.doneAt[k];
+    syncLinkDoneAt(S.pd);
     const row = document.querySelector(`[data-ex-row="${exIdx}"]`);
     if (row) {
-      const chk = row.querySelector('.chk'), title = row.querySelector('.ex-title');
+      const chk = row.querySelector('.chk'), title = row.querySelector('.ex-title'), tmEl = row.querySelector('.ex-done-at');
       if (chk) { chk.classList.toggle('on', all); chk.textContent = all ? '✓' : ''; }
       if (title) title.classList.toggle('fin', all);
+      if (tmEl) { tmEl.hidden = !(all && S.doneAt[k]); if (all && S.doneAt[k]) tmEl.textContent = '🕒 ' + S.doneAt[k]; }
       row.querySelectorAll('.sets button').forEach((sb, idx) => sb.classList.toggle('on', idx < nowC));
-      save(); updateStatsOnly(); renderExtras();
+      save(); renderRoutine(); updateStatsOnly(); renderExtras();
       return;
     }
   }
@@ -6048,10 +5999,11 @@ document.addEventListener('change', async e => {
     try { localStorage.setItem(K + '.bak', JSON.stringify(S)); } catch (e) {}
     S = data;
     initOrMigrate();
+    roll();
     const tIdx = wd();
     S.rp = S.sp = S.pd = S.mp = tIdx;
     applyPalette(S.palette);
-    save(); render(); closeSheet();
+    save(); render(); petRenderDock(); petSyncPos(); closeSheet();
     showToast('Backup restored 🎉');
   });
 });
@@ -6110,19 +6062,21 @@ let petDragged = false, petSyncPos = () => {};
     if (onLeft) { dock.style.left = cx + 'px'; dock.style.right = 'auto'; }
     else { dock.style.right = Math.max(8, vw - cx - 64) + 'px'; dock.style.left = 'auto'; }
   }
-  petSyncPos = () => { if (S.pet && S.pet.pos) applyPetPos(S.pet.pos); };
+  petSyncPos = () => {
+    if (S.pet && S.pet.pos) applyPetPos(S.pet.pos);
+    else { dock.classList.remove('left'); dock.style.top = dock.style.left = dock.style.right = dock.style.bottom = ''; }
+  };
   petSyncPos();
   addEventListener('resize', petSyncPos);
   let pd = null;
   btn.addEventListener('pointerdown', e => {
     const r = btn.getBoundingClientRect();
     pd = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: r.left, oy: r.top, moved: false };
-    btn.setPointerCapture(e.pointerId);
   });
   btn.addEventListener('pointermove', e => {
     if (!pd || e.pointerId !== pd.id) return;
     const dx = e.clientX - pd.sx, dy = e.clientY - pd.sy;
-    if (!pd.moved && Math.hypot(dx, dy) > 8) { pd.moved = true; btn.classList.add('drag'); }
+    if (!pd.moved && Math.hypot(dx, dy) > 8) { pd.moved = true; btn.classList.add('drag'); btn.setPointerCapture(e.pointerId); }
     if (!pd.moved) return;
     applyPetPos({ x: pd.ox + dx, y: pd.oy + dy });
   });
